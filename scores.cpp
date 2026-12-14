@@ -1,0 +1,184 @@
+/**
+ * @file scores.cpp
+ * @brief gestion des scores persistant à l'aide du tp13
+ * @author Ransac Arthur
+ * @date 2026-12-13
+ */
+
+#include <scores.h>
+#include <fstream>
+#include <iostream>
+#include <labyrinthe.h> // pour utiliser les certaines fonction de chargement et lecture de fichier yaml
+                        // qui peuvent fonctionner pour le chargement des scores
+#include <affichage.h>
+#include <algorithm>
+
+/*
+ * le chargement des scores vérifie plein d'erreur et récupère
+ *  le plus de scores valide possible sans s'arréter à la première erreur
+ */
+vector<score> chargerScores (const string & nomFichier)
+{
+
+    ifstream ifs;
+    ifs.open(nomFichier);
+    vector<score> VecScore;
+
+    if (!ifs.is_open())
+        return VecScore;
+
+    string ligneCourante;
+
+    // verif first line
+    getline(ifs, ligneCourante);
+    if (ligneCourante != "scores:")
+    {
+        cout << "fichier corompu aucun score lu" << endl;
+        return VecScore;
+    }
+
+
+    for (getline(ifs, ligneCourante) ;!ifs.eof(); getline(ifs, ligneCourante))
+    {
+        // pseudo
+        if (estCorrompu("  - pseudo", ligneCourante)) continue;
+        string pseudo = ligneCourante.substr(ligneCourante.find(':')+2);
+
+        // nbCoup
+        unsigned nbCoup;
+        if (!recupUnsignedNbrDepuisLigne(nbCoup, ifs, "    nbCoups")) continue;
+
+        // niveau
+        getline(ifs, ligneCourante);
+        if ( ifs.eof() || estCorrompu("    niveau", ligneCourante) ) continue;
+        string niveau = ligneCourante.substr(ligneCourante.find(':')+2);
+
+        VecScore.push_back(score{pseudo,nbCoup,niveau});
+
+    }
+
+    return VecScore;
+}
+
+
+void ajouterScore (vector<score> & listeScores, const score & nouveauScore)
+{
+    listeScores.push_back(score{nouveauScore.pseudo, nouveauScore.nbCoups, nouveauScore.niveau});
+}
+
+bool sauvegarderScores (const string & nomFichier, const vector<score> & listeScores)
+{
+
+    ofstream ofs;
+    ofs.open(nomFichier);
+    if (!ofs.is_open())
+    {
+        cout << "le fichier n'existe pas" << endl;
+        return false;
+    }
+
+    ofs << "scores:" << endl;
+    for (const score & cel : listeScores)
+    {
+        ofs << "  - pseudo: " << cel.pseudo << endl;
+        ofs << "    nbCoups: " << cel.nbCoups << endl;
+        ofs << "    niveau: " << cel.niveau << endl;
+    }
+
+    return true;
+}
+
+
+bool comparePourTrieNbCoup(score s1, score s2)
+{
+    return s1.nbCoups < s2.nbCoups;
+}
+
+void triListeScore(vector<score> & listeScores)
+{
+    sort(listeScores.begin(), listeScores.end(), comparePourTrieNbCoup);
+    listeScores.resize(10);
+}
+
+
+string recupStringDepuisScore(const string & choixParam, const unsigned index, const vector<score> & listeScores)
+{
+    if (choixParam == "Pseudo: ")
+        return listeScores[index-1].pseudo;
+    if(choixParam == "NbCoup: ")
+        return to_string(listeScores[index-1].nbCoups);
+    if (choixParam == "Niveau: ")
+        return listeScores[index-1].niveau;
+    else
+        return "Pseudo: "; // on sait jamais que ça crash pas le prgm
+}
+
+void afficherLigneDepuisScore(const string & choixParam, const vector<score> & listeScores)
+{
+    // affichage ligne nbCoups
+    vector<string> Text (listeScores.size()+1);
+    Text[0] = choixParam;
+    vector<unsigned> borduresW (11,2);
+    borduresW.resize(listeScores.size()+1);
+    vector<unsigned> borduresH (11,1);
+    borduresH.resize(listeScores.size()+1);
+    vector<unsigned> couleursFond {kMagenta,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc};
+    couleursFond.resize(listeScores.size()+1);
+    vector<unsigned> couleursPolice (11,kNoir);
+    couleursPolice.resize(listeScores.size()+1);
+    for (unsigned i (1); i<Text.size(); ++i)
+    {
+        // la faut voir !!!
+        string TmpVar = recupStringDepuisScore(choixParam,i,listeScores);
+        if (TmpVar.size()%2==0)
+            TmpVar+=" ";
+        if (TmpVar.size() > kTailleMaxDuPseudo)
+            TmpVar.resize(kTailleMaxDuPseudo); // toncature du pseudo
+        Text[i] = TmpVar;
+        borduresW[i] = (kTailleMaxDuPseudo-TmpVar.size())/2; // taille pseudo fonctionne tjr car c'est la taille des boxs en gros
+    }
+    afficherPlusieursBoxCoteACote(Text,borduresW,borduresH,couleursPolice,couleursFond);
+}
+
+
+
+
+void afficherTop10 (const vector<score> & listeScores)
+{
+    clearScreen();
+    // faut trouver les meilleurs doit afficher proprement
+    {
+
+        // affichage la ligne des rangs
+        vector<string> rangsTexte (listeScores.size());
+        vector<unsigned> couleursFond {kJaune,kCyan,kMagenta,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc};
+        couleursFond.resize(listeScores.size());
+        vector<unsigned> borduresW (10,5);
+        borduresW.resize(listeScores.size());
+        vector<unsigned> borduresH (10,1);
+        borduresH.resize(listeScores.size());
+        vector<unsigned> couleursPolice (10,kNoir);
+        couleursPolice.resize(listeScores.size());
+
+        for (unsigned i (0);i<rangsTexte.size();++i)
+        {
+            string rang;
+            string stri = to_string(i+1);
+            if (i == 0)
+                rang = stri+"er";
+            else
+                rang = stri+"em";
+            rangsTexte[i] = rang;
+        }
+        afficherPlusieursBoxCoteACote(rangsTexte,borduresW,borduresH,couleursPolice,couleursFond, "             ");
+    }
+
+
+    afficherLigneDepuisScore("Pseudo: ",listeScores);
+    afficherLigneDepuisScore("NbCoup: ",listeScores);
+    afficherLigneDepuisScore("Niveau: ",listeScores);
+
+}
+
+
+

@@ -1,0 +1,31 @@
+#ifndef JEU_H
+#define JEU_H
+
+/**
+ * @file jeu.h
+ * @brief header des fonctions qui gère le jeu
+ * @author Ransac Arthur
+ * @date 2026-12-10
+ */
+
+#include <type.h>
+#include <constantes.h>
+#include <iostream>
+
+using namespace std;
+
+
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup, const parametres & params);
+void initMatVide (matrice2D & mat, unsigned nbLigne, unsigned nbColumn );
+void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
+             position & positionJoueur, position & posDrapeau, const parametres & params);
+void actualiseJoueur(matrice2D & mat, position & pos, int x, int y, const parametres & params);
+bool operator==(const position & p1, const position & p2);
+map<string, char> chargerConfigYAML (const string & nomFichier,
+                    const map<string, char> & configDefaut);
+void initParams (parametres & params, const string & nomFichierConfig);
+
+void LancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores);
+void LancerModeAleatoire(const parametres & params, vector<score> & ListeScores);
+
+#endif // JEU_H

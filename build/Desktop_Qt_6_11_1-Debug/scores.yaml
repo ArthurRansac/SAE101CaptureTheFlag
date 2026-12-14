@@ -1,0 +1,31 @@
+scores:
+  - pseudo: eazeaz
+    nbCoups: 8
+    niveau: rand7x7
+  - pseudo: z
+    nbCoups: 8
+    niveau: rand7x7
+  - pseudo: dilan
+    nbCoups: 12
+    niveau: rand7x7
+  - pseudo: dadaeaze
+    nbCoups: 12
+    niveau: rand7x7
+  - pseudo: eaz
+    nbCoups: 12
+    niveau: rand7x7
+  - pseudo: wtf
+    nbCoups: 12
+    niveau: rand7x7
+  - pseudo: ezaeazeaz
+    nbCoups: 12
+    niveau: rand7x7
+  - pseudo: ee
+    nbCoups: 12
+    niveau: rand7x7
+  - pseudo: ila
+    nbCoups: 12
+    niveau: rand7x7
+  - pseudo: Aliceeeeeeeeeeeee
+    nbCoups: 18
+    niveau: niveau1.yaml

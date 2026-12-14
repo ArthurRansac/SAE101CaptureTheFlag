@@ -1,0 +1,51 @@
+#ifndef TYPE_H
+#define TYPE_H
+
+/**
+ * @file type.h
+ * @brief header des différentes type custom du projet
+ * @author Ransac Arthur
+ * @date 2026-12-10
+ */
+
+#include <vector>
+#include <constantes.h>
+
+using namespace std;
+
+
+struct position
+{
+    unsigned abscisse;
+    unsigned ordonnee;
+}; // un type représentant une coordonnée dans la grille
+
+typedef vector <char> ligne; // un type représentant une ligne de la grille
+typedef vector <ligne> matrice2D; // un type représentant la grille
+
+// courskToucheSelectDefaut
+struct parametres {
+    char toucheHaut   = kToucheHautDefaut;   // ex: 'z'
+    char toucheBas    = kToucheBasDefaut;    // ex: 's'
+    char toucheGauche = kToucheGaucheDefaut; // ex: 'a'
+    char toucheDroite = kToucheDroiteDefaut; // ex: 'e'
+    char toucheSelect = kToucheSelectDefaut;
+
+    char symboleJoueur  = kSymboleJoueur1;
+    char symboleDrapeau = kSymboleArrivee;
+    char symboleMur     = kMur;
+    char symboleVide    = kEmpty;
+
+    unsigned couleurJoueur  = kRouge;
+    unsigned couleurDrapeau = kBleu;
+    unsigned couleurMur     = kMagenta;
+};
+
+struct score
+{
+    string pseudo;
+    unsigned nbCoups;
+    string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
+};
+
+#endif // TYPE_H

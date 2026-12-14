@@ -1,0 +1,55 @@
+#ifndef CONSTANTES_H
+#define CONSTANTES_H
+
+/**
+ * @file constantes.h
+ * @brief header des différentes constantes du projet
+ * @author Ransac Arthur
+ * @date 2026-12-10
+ */
+
+
+#include <string>
+#include <map>
+using namespace std;
+
+const unsigned kReset   (0);
+const unsigned kNoir    (30);
+const unsigned kRouge   (31);
+const unsigned kVert    (32);
+const unsigned kJaune   (33);
+const unsigned kBleu    (34);
+const unsigned kMagenta (35);
+const unsigned kCyan    (36);
+const unsigned kBlanc   (97);
+const unsigned kCouleurSelection = kJaune;
+
+const char kMur    = '#';
+const char kEmpty = ' ';
+const char kSymboleJoueur1 = 'X';
+const char kSymboleArrivee = 'O';
+
+const char kToucheHautDefaut = 'z';
+const char kToucheBasDefaut = 's';
+const char kToucheGaucheDefaut = 'q';
+const char kToucheDroiteDefaut = 'd';
+const char kToucheSelectDefaut = 'h';
+
+const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi
+
+const vector<string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
+const vector<string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne", "revenir au menu pricipal"};
+
+const map<string, char> kConfigDefaut =
+{
+    {"toucheHaut",     kToucheHautDefaut},
+    {"toucheBas",      kToucheBasDefaut},
+    {"toucheGauche",   kToucheGaucheDefaut},
+    {"toucheDroite",   kToucheDroiteDefaut},
+    {"symboleJoueur",  kSymboleJoueur1},
+    {"symboleDrapeau", kSymboleArrivee}
+};
+
+
+
+#endif // CONSTANTES_H

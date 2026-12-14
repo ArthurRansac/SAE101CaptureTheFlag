@@ -1,0 +1,14 @@
+<map id="scores.h" name="scores.h">
+<area shape="rect" id="Node000001" title="header pour les différentes fonctions qui gère le score persistant avec fichier yaml" alt="" coords="33,5,109,31"/>
+<area shape="rect" id="Node000002" href="$type_8h.html" title="header des différentes type custom du projet" alt="" coords="75,79,137,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,30,97,65,92,67,75,32"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,68,177"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="71,32,45,139,40,138,66,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,106,59,144,55,140,93,102"/>
+<area shape="rect" id="Node000004" href="$constantes_8h.html" title="header des différentes constantes du projet" alt="" coords="92,152,197,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="115,103,134,139,130,141,110,106"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="75,225,134,251"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="140,179,120,215,116,212,136,176"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="158,225,209,251"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="153,176,173,212,168,215,149,179"/>
+</map>

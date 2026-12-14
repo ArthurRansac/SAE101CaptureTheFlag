@@ -1,0 +1,18 @@
+<map id="menu_principal.cpp" name="menu_principal.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="103,5,253,31"/>
+<area shape="rect" id="Node000002" href="$menu__principal_8h.html" title=" " alt="" coords="5,79,140,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,33,102,73,100,69,160,28"/>
+<area shape="rect" id="Node000003" href="$constantes_8h.html" title="header des différentes constantes du projet" alt="" coords="125,225,231,251"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,31,181,211,175,211,175,31"/>
+<area shape="rect" id="Node000006" href="$affichage_8h.html" title="header de l&#39;affichage" alt="" coords="216,79,311,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="193,29,241,68,237,72,190,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="110,299,169,324"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="174,252,154,288,150,285,169,250"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="193,299,243,324"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="187,250,207,285,202,288,182,252"/>
+<area shape="rect" id="Node000007" href="$type_8h.html" title="header des différentes type custom du projet" alt="" coords="232,152,295,177"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="266,104,266,138,261,138,261,104"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="251,179,204,219,201,214,248,175"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="255,225,317,251"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="270,177,281,211,276,213,265,178"/>
+</map>

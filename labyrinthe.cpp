@@ -1,0 +1,248 @@
+/**
+ * @file labyrinthe.cpp
+ * @brief création du labyrinthe
+ * @author Alain Casali
+ * @date ?
+ */
+
+#include <labyrinthe.h>
+#include <constantes.h>
+#include <random>
+#include <stack>
+#include <algorithm>
+#include <type.h>
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <jeu.h>
+
+
+
+
+void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & posDrapeau, const parametres & params) {
+    // 1. Initialiser toute la grille avec des murs
+    labyrinthe.assign(nbLignes, ligne(nbColonnes, params.symboleMur));
+
+    // Moteur aléatoire standard
+    std::random_device generateurMateriel;
+    std::mt19937 moteurAleatoire(generateurMateriel());
+
+    // Déplacements cardinaux (haut, bas, gauche, droite) de 2 cases
+    const int deltaOrdonnee[4] = {-2, 2, 0, 0};
+    const int deltaAbscisse[4] = {0, 0, -2, 2};
+
+    // 2. Point de départ pour creuser (abscisse = 1, ordonnee = 1)
+    position depart = {nbColonnes-1, 1};
+    labyrinthe[depart.ordonnee][depart.abscisse] = params.symboleVide;
+
+    std::stack<position> pile;
+    pile.push(depart);
+
+    // 3. Boucle principale de retour sur trace (Backtracking)
+    while (!pile.empty()) {
+        position actuelle = pile.top();
+        vector<int> directions = {0, 1, 2, 3};
+        std::shuffle(directions.begin(), directions.end(), moteurAleatoire);
+
+        bool aAvance = false;
+
+        for (int dir : directions) {
+            int nouvelleOrdonnee = static_cast<int>(actuelle.ordonnee) + deltaOrdonnee[dir];
+            int nouvelleAbscisse = static_cast<int>(actuelle.abscisse) + deltaAbscisse[dir];
+
+            // Si la case à distance 2 est valide et n'a pas encore été visitée (est un mur)
+            if (estValide(nouvelleOrdonnee, nouvelleAbscisse, nbLignes, nbColonnes) &&
+                labyrinthe[nouvelleOrdonnee][nouvelleAbscisse] == params.symboleMur) {
+
+                unsigned murOrdonnee = static_cast<unsigned>(static_cast<int>(actuelle.ordonnee) + deltaOrdonnee[dir] / 2);
+                unsigned murAbscisse = static_cast<unsigned>(static_cast<int>(actuelle.abscisse) + deltaAbscisse[dir] / 2);
+
+                // Abattre le mur intermédiaire
+                labyrinthe[murOrdonnee][murAbscisse] = params.symboleVide;
+
+                // Ouvrir la nouvelle case
+                position suivante = {
+                    static_cast<unsigned>(nouvelleAbscisse),
+                    static_cast<unsigned>(nouvelleOrdonnee)
+                };
+                labyrinthe[suivante.ordonnee][suivante.abscisse] = params.symboleVide;
+
+                pile.push(suivante);
+                aAvance = true;
+                break;
+            }
+        }
+
+        // Si aucune direction n'est possible, on dépile
+        if (!aAvance) {
+            pile.pop();
+        }
+    }
+
+    // 4. Placer l'entrée (E) en haut et la sortie (S) en bas
+    labyrinthe[0][nbColonnes-1] = kSymboleJoueur1;
+
+    // Cherche un passage ouvert sur l'avant-dernière ligne pour percer la sortie
+    for (int col = static_cast<int>(nbColonnes) - 2; col >= 1; --col) {
+        if (labyrinthe[nbLignes - 2][col] == params.symboleVide) {
+            labyrinthe[nbLignes - 1][col] = params.symboleDrapeau;
+            posDrapeau.abscisse = col;
+            posDrapeau.ordonnee = nbLignes-1 ;
+            break;
+        }
+    }
+}
+
+
+// partie pour initialisé le labyrinthe depuis un fichier yaml
+/**
+ * @file labyrinthe.cpp
+ * @brief création du labyrinthe à partir d'un fichier yaml, aide du tp13
+ * @author Arthur Ransac
+ * @date ?
+ */
+
+bool placerUnElementDansMat(matrice2D & mat, const position & posElem, const char symbol)
+{
+    if ( (posElem.ordonnee > mat.size()) || (posElem.abscisse > mat[0].size()) ) // utilisation de mat[0] car il devrait y avoir au moins 1x1
+    {
+        cout << "le fichier est corrompu" << endl;
+        return false;
+    }
+
+    mat[posElem.ordonnee][posElem.abscisse] = symbol;
+    return true;
+}
+
+
+bool recupUnePosition(position & pos,ifstream & ifs)
+{
+    string ligne;
+
+    getline(ifs, ligne);
+    // vérification
+    if (estCorrompu("  ordonnee", ligne))
+        return false;
+    pos.ordonnee = stoi(ligne.substr(ligne.find(':')+2));
+
+    getline(ifs, ligne);
+    // vérification
+    if (estCorrompu("  abscisse", ligne))
+        return false;
+    pos.abscisse = stoi(ligne.substr(ligne.find(':')+2));
+
+    return true;
+}
+
+bool recupUnsignedNbrDepuisLigne(unsigned & n,ifstream & ifs, const string prefix)
+{
+    string ligne;
+    getline(ifs, ligne);
+    // vérification
+    if (estCorrompu(prefix, ligne))
+        return false;
+    n = unsigned(stoi(ligne.substr(ligne.find(':')+2))); // > 0
+
+    return true;
+}
+
+bool rempliMat(const unsigned nbrL, const unsigned nbrC,ifstream & ifs, matrice2D & mat, const parametres & params)
+{
+
+    /* on remplit la matrice en évitant tout débordement mais sans return false si jamais on a des lignes pas de la bonne taille
+    dans ce cas la on remplit la ligne de vide pour garder la labyrinthe jouable et de bonne taille
+    on s'arrete si jamais c'est la fin du fichier donc
+    */
+    string ligne;
+    getline(ifs, ligne);
+    unsigned i (0);
+    for (; (i < nbrL && !ifs.eof() && ligne.size() == nbrC+2) ; ++i ) // +2 car on substr après pour éviter faire plusieurs fois
+    {
+        //cout << i << ligne << endl;
+        ligne = ligne.substr(2);
+        for (unsigned j (0) ; j < nbrC ; ++j)
+        {
+            if (ligne[j] == '#')
+                mat[i][j] = params.symboleMur;
+            else  // on prend en compte tt le reste comme vide on va pas faire une erreur pour ça
+                mat[i][j] = params.symboleVide;
+        }
+        getline(ifs, ligne);
+    }
+    if (i != nbrL)  // si on arrive à la fin de la boucle c'est que tt va bien
+    {
+        cout << "le fichier est corrompu" << endl;
+        return false;
+    }
+    return true;
+}
+
+bool initJeuFichier (const string & nomFichier,
+                    matrice2D & mat,
+                    position & posJoueur,
+                    position & posDrapeau,
+                    const parametres & params)
+{
+    /*
+     * va initialiser si on a les bon nom (ex: si <JOueur> au lieu de <joueur:> on accepte pas).
+     * les bon espacement avant et après le ':' qui est le caratere de séparation, et bon type (évite pas trop les négatif)
+     * il faut garder l'ordre sans sauter de ligne :
+     *  nbLignes: 7
+        nbColonnes: 11
+        joueur:
+          ordonnee: 1
+          abscisse: 1
+        drapeau:
+          ordonnee: 5
+          abscisse: 9
+        grille:
+          ...
+     */
+    ifstream ifs;
+    ifs.open(nomFichier);
+    if (!ifs.is_open())
+    {
+        cout << "le fichier existe pas " << endl;
+        return false;
+    }
+
+    string ligneCourante;
+    // nbr ligne
+    unsigned nbrL;
+    if (!recupUnsignedNbrDepuisLigne(nbrL, ifs , "nbLignes"))
+        return false;
+
+    // nbr colonnes
+    unsigned nbrC;
+    if (!recupUnsignedNbrDepuisLigne(nbrC, ifs , "nbColonnes"))
+        return false;
+
+    // joueur
+    getline(ifs, ligneCourante);
+    if (estCorrompu("joueur", ligneCourante) || !recupUnePosition(posJoueur, ifs))
+        return false;
+
+    // drapeau
+    getline(ifs, ligneCourante);
+    if (estCorrompu("drapeau", ligneCourante) || !recupUnePosition(posDrapeau, ifs))
+        return false;
+
+    // grille chargement
+    getline(ifs, ligneCourante);
+    if (estCorrompu("grille", ligneCourante))
+        return false;
+    initMatVide(mat,nbrL,nbrC);
+    if (!rempliMat(nbrL, nbrC, ifs, mat,  params))
+        return false;
+
+    // placement du joueur
+    //vérification de la position
+    placerUnElementDansMat(mat, posJoueur, params.symboleJoueur);
+    placerUnElementDansMat(mat, posDrapeau, params.symboleDrapeau);
+
+    ifs.close();
+
+    return true;
+
+}
+
