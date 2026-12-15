@@ -26,7 +26,8 @@ using namespace std;
 
 
 /**
- * @brief La boucle principale du jeu
+ * @brief La boucle principale du jeu qui lance le menu principal et charge depuis les fichier config le reste est donc géré par le menu principal
+ * @return 0 si pas d'erreur
  */
 int main () {
 

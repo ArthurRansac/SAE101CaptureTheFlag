@@ -1,8 +1,8 @@
 /**
  * @file labyrinthe.cpp
- * @brief création du labyrinthe
- * @author Alain Casali
- * @date ?
+ * @brief création du labyrinthe à partir d'un fichier yaml, aide du tp13
+ * @author Arthur Ransac
+ * @date 10/12/2026
  */
 
 #include <labyrinthe.h>
@@ -18,7 +18,9 @@
 
 
 
-
+/**
+ * @author Alain Casali
+ */
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & posDrapeau, const parametres & params) {
     // 1. Initialiser toute la grille avec des murs
     labyrinthe.assign(nbLignes, ligne(nbColonnes, params.symboleMur));
@@ -94,14 +96,14 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
 }
 
 
-// partie pour initialisé le labyrinthe depuis un fichier yaml
-/**
- * @file labyrinthe.cpp
- * @brief création du labyrinthe à partir d'un fichier yaml, aide du tp13
- * @author Arthur Ransac
- * @date 10/12/2026
- */
 
+/**
+ * @brief permet tout en évitant les erreurs de position qui dépasse la matrice de placer un symbole dans une case
+ * @param mat la grille de notre labyrtinthe
+ * @param posElem la position de l'élément à placer
+ * @param symbol le symbol qui va être donner à cet élement
+ * @return vrai si on arrive à placer l'élement et faux sinon donc la position récupérer dans le fichier yaml est fausse
+ */
 bool placerUnElementDansMat(matrice2D & mat, const position & posElem, const char symbol)
 {
     if ( (posElem.ordonnee > mat.size()) || (posElem.abscisse > mat[0].size()) ) // utilisation de mat[0] car il devrait y avoir au moins 1x1
@@ -114,11 +116,18 @@ bool placerUnElementDansMat(matrice2D & mat, const position & posElem, const cha
     return true;
 }
 
-
+/**
+ * @brief permet de récupérer une position dans un fichier yaml avec la notation abscisse: 123  tout en gérant les erreurs potentiels
+ *                                                                               ordonnee: 123
+ * @param pos une position qui va recevoir les élements
+ * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
+ * @return vrai si l'extraction de la position fonctionne faut sinon
+ * @bug ne prend pas en compte si la valeurs associé est pas un chiffre
+ */
 bool recupUnePosition(position & pos,ifstream & ifs)
 {
     string ligne;
-
+    // on peut pas utiliser recupUnsignedNbrDepuisLigne car il prend un ifs pour récup la prochaine ligne donc pas compatible
     getline(ifs, ligne);
     // vérification
     if (estCorrompu("  ordonnee", ligne))
@@ -134,6 +143,14 @@ bool recupUnePosition(position & pos,ifstream & ifs)
     return true;
 }
 
+/**
+ * @brief permet de récupérer un nombre entier naturel sur la prochaine ligne avec vérification du prefix mais pas du type prefix: 123
+ * @param n une référence de la variable qui va recevoir l'entier naturel récupéré
+ * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
+ * @param prefix une string pour comparer la première partie de la ligne du fichier yaml pour éviter des erreurs
+ * @return vrai si l'extraction du nombre entier fonctionne faut sinon
+ * @bug ne prend pas en compte si la valeurs associé est pas un chiffre
+ */
 bool recupUnsignedNbrDepuisLigne(unsigned & n,ifstream & ifs, const string prefix)
 {
     string ligne;
@@ -146,13 +163,19 @@ bool recupUnsignedNbrDepuisLigne(unsigned & n,ifstream & ifs, const string prefi
     return true;
 }
 
+/**
+ * @brief on remplit la matrice en évitant tout débordement mais sans return false si jamais on a des lignes pas de la bonne taille
+    dans ce cas la on remplit la ligne de vide pour garder la labyrinthe jouable et de bonne taille
+    on s'arrete si jamais c'est la fin du fichier
+ * @param nbrL le nombre de ligne de la grille donné dans plus tôt dans le fichier
+ * @param nbrL le nombre de colonne de la grille donné dans plus tôt dans le fichier
+ * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
+ * @param mat la matrice qui a déjà les bone dimension
+ * @param params la config récupérer depuis config.yaml pour pouvoir récupérer les symboles associés au mur et au vide (plus tard ennemi et autre)
+ * @return vrai si on a réussi à écrire chaque le bon nombre de ligne sinon faux
+ */
 bool rempliMat(const unsigned nbrL, const unsigned nbrC,ifstream & ifs, matrice2D & mat, const parametres & params)
 {
-
-    /* on remplit la matrice en évitant tout débordement mais sans return false si jamais on a des lignes pas de la bonne taille
-    dans ce cas la on remplit la ligne de vide pour garder la labyrinthe jouable et de bonne taille
-    on s'arrete si jamais c'est la fin du fichier donc
-    */
     string ligne;
     getline(ifs, ligne);
     unsigned i (0);
@@ -177,6 +200,28 @@ bool rempliMat(const unsigned nbrL, const unsigned nbrC,ifstream & ifs, matrice2
     return true;
 }
 
+/**
+ * @brief     va initialiser si on a les bon nom (ex: si <JOueur> au lieu de <joueur:> on accepte pas).
+ *            les bon espacement avant et après le ':' qui est le caratere de séparation, et bon type (évite pas trop les négatif)
+ *            il faut garder l'ordre sans sauter de ligne :
+ *       nbLignes: 7
+ *       nbColonnes: 11
+ *       joueur:
+ *         ordonnee: 1
+ *         abscisse: 1
+ *       drapeau:
+ *         ordonnee: 5
+ *         abscisse: 9
+ *       grille:
+ *         ...
+ *
+ * @param nomFichier le nombre de ligne de la grille donné dans plus tôt dans le fichier
+ * @param mat la grille du jeu qui va être initialisé et rempli depuis le fichier niveauX.yaml
+ * @param posJoueur la position du joueur qui va être modifié avec le fichier niveauX.yaml
+ * @param posDrapeau la position du drapeau qui va être modifié avec le fichier niveauX.yaml
+ * @param params la config récupérer depuis config.yaml pour pouvoir la transférer à différentes fonctions qui en on besoin
+ * @return vrai si on a réussi chargé depuis le fichier on peut donc lancer le jeu sinon faux et on redemande un nom de fichier
+ */
 bool initJeuFichier (const string & nomFichier,
                     matrice2D & mat,
                     position & posJoueur,
