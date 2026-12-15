@@ -40,6 +40,8 @@ const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo 
 const vector<string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
 const vector<string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne", "revenir au menu pricipal"};
 
+const vector<string> TextsNomFichiersCampagne {"campagne/niveau1.yaml", "campagne/niveau2.yaml", "campagne/niveau3.yaml", "campagne/niveau4.yaml", "campagne/niveau5.yaml"};
+
 const map<string, char> kConfigDefaut =
 {
     {"toucheHaut",     kToucheHautDefaut},

@@ -156,7 +156,7 @@ void initParams (parametres & params, const string & nomFichierConfig)
 }
 
 
-void LancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
+void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
 {
     couleurPolice (kNoir);
     couleurFond(kBlanc);
@@ -186,11 +186,42 @@ void LancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     niveau = "rand" + to_string(nbrC) + 'x' + to_string(nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
 
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
-    LancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
+    lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
 
 }
 
-void LancerModeDepuisFichier(const parametres & params, vector<score> & ListeScores)
+
+void lancerModeCampagne(const parametres & params, vector<score> & ListeScores)
+{
+    couleurPolice (kNoir);
+    couleurFond(kBlanc);
+
+    matrice2D mat;
+    position joueur;
+    position drapeau;
+
+
+    clearScreen();
+
+
+    for (const string & nomFichier : TextsNomFichiersCampagne)
+    {
+        ushort nbCoups (0); // on reset bien le nombre de coup à chaque lancement de niveau
+
+        // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur mode à voir.
+        if (!initJeuFichier(nomFichier, mat, joueur, drapeau, params))
+        {
+            cout << "le fichier " << nomFichier << " est corrompu" << "on passe au prochaine niveau de la campagne" ;
+            continue;
+        }
+        lancementJeuOriginal(mat,joueur,drapeau, nbCoups, nomFichier,params, ListeScores);
+    }
+    cout << "bien joueur vous avez réussi la campagne" << endl;
+
+
+}
+
+void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeScores)
 {
 
     couleurPolice (kNoir);
@@ -207,6 +238,7 @@ void LancerModeDepuisFichier(const parametres & params, vector<score> & ListeSco
     bool loadSucces = false;
     for (;!loadSucces;)
     {
+
         string nomFichier;
         cout << "donner le nom du fichier pour le load:" << endl;
         cin >> nomFichier;
@@ -215,36 +247,52 @@ void LancerModeDepuisFichier(const parametres & params, vector<score> & ListeSco
     }
 
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur mode à voir.
-    LancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
+    lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
 
 }
 
 
-void GestionCycleJourNuit(unsigned & compteurCoup, bool & estJour)
+void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour, unsigned & rayonBrouillardDeGuerre)
 {
     if (compteurCoup%10 == 0)
     {
         estJour = !(estJour != false);
     }
+    if (estJour)
+        rayonBrouillardDeGuerre = 3;
+    else
+        rayonBrouillardDeGuerre = 1;
 }
 
-void LancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores)
+
+void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour)
 {
-    clearScreen();
-    afficheMatrice2D(mat, params);
+    cout << "niveau : " << niveau << endl;
+    afficheMatrice2D(mat, params, rayonBrouillardDeGuerre, joueur);
+    cout << "nb coup: " << nbCoups << endl;
+    //cout << "compteurJourNuit :" << compteurCoup << endl;
+    cout << "est Jour: " << estJour << endl;
+}
+
+void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores)
+{
+    unsigned rayonBrouillardDeGuerre (3);
     bool estJour = true;
+    clearScreen();
+    afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params, rayonBrouillardDeGuerre,estJour);
+
+
     unsigned compteurCoup (0); // car le nbCoups va être réduit ou modifié en fonction de pénalités donc il faut un autre compteur
     for (;!(joueur == drapeau);)
     {
 
         char c =getch();
         bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup);
-        GestionCycleJourNuit(compteurCoup, estJour);
+        gestionCycleJourNuit(compteurCoup, estJour, rayonBrouillardDeGuerre);
         clearScreen();
-        afficheMatrice2D(mat, params);
-        cout << "nb coup: " << nbCoups << endl;
-        //cout << "compteurJourNuit :" << compteurCoup << endl;
-        cout << "est Jour: " << estJour << endl;
+        afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params,rayonBrouillardDeGuerre,estJour);
+
     }
     clearScreen();
     cout << "gagné" << endl;

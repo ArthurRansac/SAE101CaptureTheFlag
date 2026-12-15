@@ -191,14 +191,20 @@ bool GestionMenuChoixMode(const string choix,const parametres & params, vector<s
     clearScreen();
     if (choix == TextsBoutonModeJeu[0])
     {
-        // lancement du jeu
-        LancerModeAleatoire(params,ListeScores);
+        // lancement du jeu en mode aléatoire
+        lancerModeAleatoire(params,ListeScores);
         return false;
     }
     if (choix == TextsBoutonModeJeu[1])
     {
-        // lancement du jeu
-        LancerModeDepuisFichier(params,ListeScores);
+        // lancement du jeu en chargement depuis fichier
+        lancerModeDepuisFichier(params,ListeScores);
+        return false;
+    }
+    if (choix == TextsBoutonModeJeu[2])
+    {
+        // lancemnt du jeu en mode campagne
+        lancerModeCampagne(params, ListeScores);
         return false;
     }
     if (choix == TextsBoutonModeJeu[3])

@@ -12,6 +12,7 @@
 #include <termios.h>
 #include <unistd.h>
 #include <algorithm>
+#include <cmath> // abs
 
 using namespace std;
 
@@ -54,7 +55,7 @@ void couleurFond (const unsigned & coul) // changement des couleurs du fond sur 
         cout << "\033[" << coul+10 <<"m";
 }
 
-void afficheMatrice2D (const matrice2D & mat, const parametres & params)
+void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur)
 {
     cout << '|';
     for (unsigned k (0); k < mat[0].size(); k = k + 1)  // on peut se premettre de mettre k[0] car tout les la grille est rectangulaire
@@ -73,7 +74,13 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params)
             else if (mat[i][j] == params.symboleDrapeau)
                 couleurPolice(params.couleurDrapeau);
             couleurFond(kBlanc);
-            cout << mat[i][j];
+            if (unsigned(abs(int(posJoueur.ordonnee)-int(i))+abs(int(posJoueur.abscisse)-int(j))) <= rayonBrouillardDeGuerre)
+                cout << mat[i][j];
+            else
+            {
+                couleurPolice(kReset);
+                cout << '@';
+            }
             couleurPolice(kReset);
             couleurFond(kBlanc);
         }
@@ -85,6 +92,8 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params)
         cout << "-";
     cout << '|' << endl;
 }
+
+
 
 // permet d'afficher de manière modulaire et stylé du texte pour faire des zones de texte ou des boutons
 void afficherDansUneBox(const string Ktext, const unsigned KbordureW,const unsigned KbordureH, const unsigned KcoulPolice, const unsigned KcoulFond)

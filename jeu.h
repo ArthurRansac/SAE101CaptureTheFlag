@@ -24,8 +24,11 @@ bool operator==(const position & p1, const position & p2);
 map<string, char> chargerConfigYAML (const string & nomFichier,
                     const map<string, char> & configDefaut);
 void initParams (parametres & params, const string & nomFichierConfig);
-void GestionCycleJourNuit(unsigned & compteurCoup, bool & estJour);
-void LancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores);
-void LancerModeAleatoire(const parametres & params, vector<score> & ListeScores);
-
+void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour);
+void lancerModeCampagne(const parametres & params, vector<score> & ListeScores);
+void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores);
+void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores);
+void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeScores);
+void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour);
 #endif // JEU_H
