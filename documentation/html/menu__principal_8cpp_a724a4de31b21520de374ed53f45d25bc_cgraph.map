@@ -1,0 +1,11 @@
+<map id="afficheSelectionModeDeJeu" name="afficheSelectionModeDeJeu">
+<area shape="rect" id="Node000001" title="affiche et gère le menu complet de choix des modes de jeu et les fait de revenir au menu principal" alt="" coords="5,80,205,105"/>
+<area shape="rect" id="Node000002" href="$menu__principal_8cpp.html#a9d6cfa8f3e36dc0da1dd072620c489ce" title="permet d&#39;afficher de manière dynamique les touches load depuis le fichier config.yaml ou la config de..." alt="" coords="253,5,472,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,77,253,39,285,31,286,36,254,45,141,82"/>
+<area shape="rect" id="Node000003" href="$menu__principal_8cpp.html#afde8537096283a1c94292e661595f37e" title="permet de faire bouger en fonction des touches appuyée le curseur avec un système de retours au début..." alt="" coords="304,55,421,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,80,290,72,291,77,206,85"/>
+<area shape="rect" id="Node000004" href="$menu__principal_8cpp.html#a1f080aed55e6c1fe46522e877f87a08b" title="gère la selection d&#39;un mode de jeu entre &lt;aléatoire&gt;, &lt;chargement depuis fichier&gt;,..." alt="" coords="272,104,453,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="206,99,258,104,258,110,205,105"/>
+<area shape="rect" id="Node000005" href="$affichage_8cpp.html#af3facad10e05defa48d45b46eb9ebe7e" title="Fonction POSIX pour lire un caractère sans Entrée et sans l&#39;afficher." alt="" coords="333,153,392,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="143,103,254,138,321,155,319,160,253,143,142,108"/>
+</map>

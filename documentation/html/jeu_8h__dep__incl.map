@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="header des fonctions qui gère le jeu" alt="" coords="240,5,327,31"/>
 <area shape="rect" id="Node000002" href="$jeu_8cpp.html" title="le fonctionnement du jeu (joueur et initialisation) à l&#39;aide du tp13/10" alt="" coords="5,79,108,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,37,94,81,93,76,233,32"/>
-<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html" title="création du labyrinthe" alt="" coords="132,79,280,104"/>
+<area shape="rect" id="Node000003" href="$labyrinthe_8cpp.html" title="création du labyrinthe à partir d&#39;un fichier yaml, aide du tp13" alt="" coords="132,79,280,104"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="263,42,220,80,217,76,259,38"/>
 <area shape="rect" id="Node000004" href="$main_8cpp.html" title="Point d&#39;entrée principal de l&#39;application. aide du tp13/10." alt="" coords="305,79,419,104"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="308,38,351,76,347,80,304,42"/>

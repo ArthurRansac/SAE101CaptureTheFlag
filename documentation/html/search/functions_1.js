@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['bougejeton_0',['bougejeton',['../jeu_8cpp.html#a9c4734b69668b6e32e17afa07029313b',1,'bougeJeton(matrice2D &amp;mat, char deplacement, position &amp;pos, ushort &amp;nbCoup, const parametres &amp;params):&#160;jeu.cpp'],['../jeu_8h.html#a9c4734b69668b6e32e17afa07029313b',1,'bougeJeton(matrice2D &amp;mat, char deplacement, position &amp;pos, ushort &amp;nbCoup, const parametres &amp;params):&#160;jeu.cpp']]]
+  ['chargerscores_0',['chargerscores',['../scores_8cpp.html#a0490ac0797b841ff30a29f9259702cb1',1,'chargerScores(const string &amp;nomFichier):&#160;scores.cpp'],['../scores_8h.html#a0490ac0797b841ff30a29f9259702cb1',1,'chargerScores(const string &amp;nomFichier):&#160;scores.cpp']]],
+  ['comparepourtrienbcoup_1',['comparepourtrienbcoup',['../scores_8cpp.html#a6a76e7ade82be2e743bdc8f968f95441',1,'comparePourTrieNbCoup(score s1, score s2):&#160;scores.cpp'],['../scores_8h.html#a6a76e7ade82be2e743bdc8f968f95441',1,'comparePourTrieNbCoup(score s1, score s2):&#160;scores.cpp']]]
 ];

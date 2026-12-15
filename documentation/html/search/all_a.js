@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['nbcoups_0',['nbCoups',['../structscore.html#af467760f3e2483f80f93e66e1150632a',1,'score']]],
-  ['niveau_1',['niveau',['../structscore.html#ac7462a8217bf7106db04ccb6f04f3cde',1,'score']]]
+  ['recupstringdepuisscore_0',['recupstringdepuisscore',['../scores_8cpp.html#a11a313ae7d9874c25c21462998ac428f',1,'recupStringDepuisScore(const string &amp;choixParam, const unsigned index, const vector&lt; score &gt; &amp;listeScores):&#160;scores.cpp'],['../scores_8h.html#a11a313ae7d9874c25c21462998ac428f',1,'recupStringDepuisScore(const string &amp;choixParam, const unsigned index, const vector&lt; score &gt; &amp;listeScores):&#160;scores.cpp']]],
+  ['recupuneposition_1',['recupUnePosition',['../labyrinthe_8cpp.html#a05b0c18e79a004f8a9ad8fb75eb8c3d1',1,'labyrinthe.cpp']]],
+  ['recupunsignednbrdepuisligne_2',['recupunsignednbrdepuisligne',['../labyrinthe_8cpp.html#aa4533ce49b7c9611800d33d260afe305',1,'recupUnsignedNbrDepuisLigne(unsigned &amp;n, ifstream &amp;ifs, const string prefix):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#aa4533ce49b7c9611800d33d260afe305',1,'recupUnsignedNbrDepuisLigne(unsigned &amp;n, ifstream &amp;ifs, const string prefix):&#160;labyrinthe.cpp']]],
+  ['remplimat_3',['remplimat',['../labyrinthe_8cpp.html#af648b0f2886f05d44edcb83543c19ec6',1,'rempliMat(const unsigned nbrL, const unsigned nbrC, ifstream &amp;ifs, matrice2D &amp;mat, const parametres &amp;params):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#af648b0f2886f05d44edcb83543c19ec6',1,'rempliMat(const unsigned nbrL, const unsigned nbrC, ifstream &amp;ifs, matrice2D &amp;mat, const parametres &amp;params):&#160;labyrinthe.cpp']]]
 ];

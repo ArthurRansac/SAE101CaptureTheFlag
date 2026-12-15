@@ -1,0 +1,9 @@
+<map id="menuPrincipal" name="menuPrincipal">
+<area shape="rect" id="Node000001" title="la boucle principale qui permet de se deplacer dans les boutons du menu jusqua selectionner un bouton" alt="" coords="5,55,120,80"/>
+<area shape="rect" id="Node000002" href="$menu__principal_8cpp.html#a9d6cfa8f3e36dc0da1dd072620c489ce" title="permet d&#39;afficher de manière dynamique les touches load depuis le fichier config.yaml ou la config de..." alt="" coords="168,5,387,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,52,167,39,204,31,205,36,169,45,116,57"/>
+<area shape="rect" id="Node000003" href="$menu__principal_8cpp.html#afde8537096283a1c94292e661595f37e" title="permet de faire bouger en fonction des touches appuyée le curseur avec un système de retours au début..." alt="" coords="219,55,336,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="120,65,205,65,205,70,120,70"/>
+<area shape="rect" id="Node000004" href="$affichage_8cpp.html#af3facad10e05defa48d45b46eb9ebe7e" title="Fonction POSIX pour lire un caractère sans Entrée et sans l&#39;afficher." alt="" coords="248,104,307,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="119,77,235,104,234,110,118,83"/>
+</map>

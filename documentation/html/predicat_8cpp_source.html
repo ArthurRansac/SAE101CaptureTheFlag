@@ -94,12 +94,12 @@ $(document).ready(function() { init_codefold(0); });
 <div class="foldopen" id="foldopen00021" data-start="{" data-end="}">
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="labyrinthe_8h.html#a64c17f157ab6c3072cf326bc2cab78fc">   21</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="predicat_8cpp.html#abbea7e5f61fc4eab318e3d35872f9f8c">estCorrompu</a>(<span class="keyword">const</span> <span class="keywordtype">string</span> strCheck,<span class="keywordtype">string</span> &amp; ligneCourante)</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordtype">string</span> <a class="code hl_typedef" href="type_8h.html#a802a32abb1788c2ccbe1cb88a3d56ea0">ligne</a> = ligneCourante;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordtype">size_t</span> pos2point = <a class="code hl_typedef" href="type_8h.html#a802a32abb1788c2ccbe1cb88a3d56ea0">ligne</a>.find(<span class="charliteral">&#39;:&#39;</span>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordtype">string</span> ligne = ligneCourante;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordtype">size_t</span> pos2point = ligne.find(<span class="charliteral">&#39;:&#39;</span>);</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">if</span> (pos2point &gt; strCheck.size()+2)</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>; <span class="comment">// si on a pas de &#39;:&#39; dans la ligne au bon spot (indulgent) voir aucun &#39;:&#39;</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_typedef" href="type_8h.html#a802a32abb1788c2ccbe1cb88a3d56ea0">ligne</a>.resize(pos2point);</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">if</span> (<a class="code hl_typedef" href="type_8h.html#a802a32abb1788c2ccbe1cb88a3d56ea0">ligne</a> != strCheck)</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    ligne.resize(pos2point);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">if</span> (ligne != strCheck)</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    {</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    }</div>
@@ -116,9 +116,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
 <div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="predicat_8cpp.html#ac7c396ad5668bff1b8618b841885376c">   50</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="predicat_8cpp.html#ac7c396ad5668bff1b8618b841885376c">isStringDigit</a>(<span class="keyword">const</span> <span class="keywordtype">string</span> &amp; <a class="code hl_typedef" href="type_8h.html#a802a32abb1788c2ccbe1cb88a3d56ea0">ligne</a>)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="predicat_8cpp.html#ac7c396ad5668bff1b8618b841885376c">   50</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="predicat_8cpp.html#ac7c396ad5668bff1b8618b841885376c">isStringDigit</a>(<span class="keyword">const</span> <span class="keywordtype">string</span> &amp; ligne)</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">for</span> (<span class="keywordtype">char</span> car : <a class="code hl_typedef" href="type_8h.html#a802a32abb1788c2ccbe1cb88a3d56ea0">ligne</a>)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">for</span> (<span class="keywordtype">char</span> car : ligne)</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    {</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordflow">if</span> (!isdigit(car)) <span class="comment">// peut être voir si des + ou moins au début marche aussi si besoin,  on prend tt façon pas les float ici</span></div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -130,7 +130,6 @@ $(document).ready(function() { init_codefold(0); });
 <div class="ttc" id="apredicat_8cpp_html_abbea7e5f61fc4eab318e3d35872f9f8c"><div class="ttname"><a href="predicat_8cpp.html#abbea7e5f61fc4eab318e3d35872f9f8c">estCorrompu</a></div><div class="ttdeci">bool estCorrompu(const string strCheck, string &amp;ligneCourante)</div><div class="ttdoc">dans un fichier yaml de type str: ? va permettre de verifier tout seul si le str est le bon et que le...</div><div class="ttdef"><b>Definition</b> <a href="predicat_8cpp_source.html#l00021">predicat.cpp:21</a></div></div>
 <div class="ttc" id="apredicat_8cpp_html_ac7c396ad5668bff1b8618b841885376c"><div class="ttname"><a href="predicat_8cpp.html#ac7c396ad5668bff1b8618b841885376c">isStringDigit</a></div><div class="ttdeci">bool isStringDigit(const string &amp;ligne)</div><div class="ttdoc">permet une extension de la fonction isdigit qui fonctionne que sur les char pour fonctionner sur les ...</div><div class="ttdef"><b>Definition</b> <a href="predicat_8cpp_source.html#l00050">predicat.cpp:50</a></div></div>
 <div class="ttc" id="apredicat_8h_html"><div class="ttname"><a href="predicat_8h.html">predicat.h</a></div><div class="ttdoc">header des différents fonction prédicat qui peuvent être utile dans plusieurs fichiés</div></div>
-<div class="ttc" id="atype_8h_html_a802a32abb1788c2ccbe1cb88a3d56ea0"><div class="ttname"><a href="type_8h.html#a802a32abb1788c2ccbe1cb88a3d56ea0">ligne</a></div><div class="ttdeci">vector&lt; char &gt; ligne</div><div class="ttdef"><b>Definition</b> <a href="type_8h_source.html#l00023">type.h:23</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

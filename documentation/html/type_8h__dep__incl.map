@@ -10,7 +10,7 @@
 <area shape="poly" id="edge20_Node000001_Node000005" title=" " alt="" coords="579,17,664,20,760,30,845,47,878,60,900,77,906,91,900,106,879,121,847,135,769,155,768,150,845,130,877,117,896,102,901,91,896,80,875,65,844,52,759,35,664,26,578,22"/>
 <area shape="rect" id="Node000008" href="$jeu_8h.html" title="header des fonctions qui gère le jeu" alt="" coords="799,79,885,104"/>
 <area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="578,30,799,78,798,83,577,35"/>
-<area shape="rect" id="Node000009" href="$labyrinthe_8cpp.html" title="création du labyrinthe" alt="" coords="793,152,941,177"/>
+<area shape="rect" id="Node000009" href="$labyrinthe_8cpp.html" title="création du labyrinthe à partir d&#39;un fichier yaml, aide du tp13" alt="" coords="793,152,941,177"/>
 <area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="578,16,668,19,770,28,819,36,862,46,896,59,920,77,926,87,927,98,918,119,902,138,885,154,881,150,899,135,914,116,921,97,921,89,916,80,894,64,860,51,818,41,770,33,668,24,578,22"/>
 <area shape="rect" id="Node000010" href="$labyrinthe_8h.html" title="header des différentes fonction pour générer le labyrinthe" alt="" coords="450,79,583,104"/>
 <area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="519,44,519,79,514,79,514,44"/>

@@ -1,0 +1,24 @@
+<map id="GestionMenuPrincipal" name="GestionMenuPrincipal">
+<area shape="rect" id="Node000001" title="si on appuie sur la touche pour selectionner notre choix dans le menu principal, alors c&#39;est ici que ..." alt="" coords="5,153,169,179"/>
+<area shape="rect" id="Node000002" href="$menu__principal_8cpp.html#a724a4de31b21520de374ed53f45d25bc" title="affiche et gère le menu complet de choix des modes de jeu et les fait de revenir au menu principal" alt="" coords="217,104,417,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,151,244,130,245,135,148,156"/>
+<area shape="rect" id="Node000007" href="$menu__principal_8cpp.html#aa230075dfc9179329e48fd6cdac81cea" title="une fonction intermédiaire qui permet l&#39;affichage à l&#39;aide d&#39;autre fonction du menu du classement,..." alt="" coords="247,177,387,203"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="170,172,234,179,233,184,169,177"/>
+<area shape="rect" id="Node000003" href="$menu__principal_8cpp.html#a9d6cfa8f3e36dc0da1dd072620c489ce" title="permet d&#39;afficher de manière dynamique les touches load depuis le fichier config.yaml ou la config de..." alt="" coords="471,5,690,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,102,394,71,464,39,491,31,493,37,466,45,396,75,341,106"/>
+<area shape="rect" id="Node000004" href="$menu__principal_8cpp.html#afde8537096283a1c94292e661595f37e" title="permet de faire bouger en fonction des touches appuyée le curseur avec un système de retours au début..." alt="" coords="522,55,639,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="385,101,508,78,509,83,386,107"/>
+<area shape="rect" id="Node000005" href="$menu__principal_8cpp.html#a1f080aed55e6c1fe46522e877f87a08b" title="gère la selection d&#39;un mode de jeu entre &lt;aléatoire&gt;, &lt;chargement depuis fichier&gt;,..." alt="" coords="490,104,671,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="418,114,476,114,476,119,418,119"/>
+<area shape="rect" id="Node000006" href="$affichage_8cpp.html#af3facad10e05defa48d45b46eb9ebe7e" title="Fonction POSIX pour lire un caractère sans Entrée et sans l&#39;afficher." alt="" coords="551,153,610,179"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="386,127,538,155,537,161,385,132"/>
+<area shape="poly" id="edge11_Node000007_Node000006" title=" " alt="" coords="387,181,537,167,538,172,388,186"/>
+<area shape="rect" id="Node000008" href="$menu__principal_8cpp.html#a598a3b54c1ad22c0b342e8188167ef7f" title="affiche une box avec les indication pour revenir au menu principal notamment le fait d&#39;appuyer sur n&#39;..." alt="" coords="465,203,696,228"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="388,194,452,200,451,206,387,199"/>
+<area shape="rect" id="Node000009" href="$scores_8cpp.html#a22652578a517e77aa4a632d02788137b" title="fonction ayant pour but d&#39;afficher un top 10 des score dans un tableau et avec des couleurs" alt="" coords="526,252,635,277"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="354,200,466,237,513,248,512,254,465,242,352,205"/>
+<area shape="rect" id="Node000010" href="$scores_8cpp.html#a508d409526f1024a8cf5cd2b08ede249" title="permet d&#39;afficher une ligne du classement en fonction d&#39;un choix d&#39;un des attributs de score" alt="" coords="744,252,931,277"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="636,262,730,262,730,267,636,267"/>
+<area shape="rect" id="Node000011" href="$scores_8cpp.html#a11a313ae7d9874c25c21462998ac428f" title="permet en fonction d&#39;un choix entre les différents attributs de score de le récupérer et de le passer..." alt="" coords="979,252,1156,277"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="931,262,965,262,965,267,931,267"/>
+</map>

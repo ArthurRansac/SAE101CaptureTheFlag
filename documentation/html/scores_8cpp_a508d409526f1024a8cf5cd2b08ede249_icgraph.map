@@ -1,0 +1,11 @@
+<map id="afficherLigneDepuisScore" name="afficherLigneDepuisScore">
+<area shape="rect" id="Node000001" title="permet d&#39;afficher une ligne du classement en fonction d&#39;un choix d&#39;un des attributs de score" alt="" coords="665,5,852,31"/>
+<area shape="rect" id="Node000002" href="$scores_8cpp.html#a22652578a517e77aa4a632d02788137b" title="fonction ayant pour but d&#39;afficher un top 10 des score dans un tableau et avec des couleurs" alt="" coords="508,5,617,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="652,21,618,21,618,15,652,15"/>
+<area shape="rect" id="Node000003" href="$menu__principal_8cpp.html#aa230075dfc9179329e48fd6cdac81cea" title="une fonction intermédiaire qui permet l&#39;affichage à l&#39;aide d&#39;autre fonction du menu du classement,..." alt="" coords="320,5,460,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="494,21,460,21,460,15,494,15"/>
+<area shape="rect" id="Node000004" href="$menu__principal_8cpp.html#ac9d717ad39a6e4536a6922fc5a80f245" title="si on appuie sur la touche pour selectionner notre choix dans le menu principal, alors c&#39;est ici que ..." alt="" coords="108,5,272,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="306,21,272,21,272,15,306,15"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="La boucle principale du jeu qui lance le menu principal et charge depuis les fichier config le reste ..." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="afficheTop10Menu" name="afficheTop10Menu">
+<area shape="rect" id="Node000001" title="une fonction intermédiaire qui permet l&#39;affichage à l&#39;aide d&#39;autre fonction du menu du classement,..." alt="" coords="5,55,145,80"/>
+<area shape="rect" id="Node000002" href="$menu__principal_8cpp.html#a598a3b54c1ad22c0b342e8188167ef7f" title="affiche une box avec les indication pour revenir au menu principal notamment le fait d&#39;appuyer sur n&#39;..." alt="" coords="193,5,424,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,52,193,39,233,31,234,36,194,45,135,57"/>
+<area shape="rect" id="Node000003" href="$scores_8cpp.html#a22652578a517e77aa4a632d02788137b" title="fonction ayant pour but d&#39;afficher un top 10 des score dans un tableau et avec des couleurs" alt="" coords="254,55,363,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,65,240,65,240,70,146,70"/>
+<area shape="rect" id="Node000006" href="$affichage_8cpp.html#af3facad10e05defa48d45b46eb9ebe7e" title="Fonction POSIX pour lire un caractère sans Entrée et sans l&#39;afficher." alt="" coords="279,104,338,129"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="137,77,266,105,265,110,136,83"/>
+<area shape="rect" id="Node000004" href="$scores_8cpp.html#a508d409526f1024a8cf5cd2b08ede249" title="permet d&#39;afficher une ligne du classement en fonction d&#39;un choix d&#39;un des attributs de score" alt="" coords="472,55,659,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="364,65,458,65,458,70,364,70"/>
+<area shape="rect" id="Node000005" href="$scores_8cpp.html#a11a313ae7d9874c25c21462998ac428f" title="permet en fonction d&#39;un choix entre les différents attributs de score de le récupérer et de le passer..." alt="" coords="707,55,884,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="659,65,693,65,693,70,659,70"/>
+</map>

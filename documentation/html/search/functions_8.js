@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
-  ['menuprincipal_1',['menuprincipal',['../menu__principal_8cpp.html#a6ebf80d3520b6392e7a4eee4fdbf9d54',1,'menuPrincipal(const parametres &amp;params):&#160;menu_principal.cpp'],['../menu__principal_8h.html#a6ebf80d3520b6392e7a4eee4fdbf9d54',1,'menuPrincipal(const parametres &amp;params):&#160;menu_principal.cpp']]]
+  ['sauvegarderscores_0',['sauvegarderscores',['../scores_8cpp.html#a489e73da3a02d8d4fa0a08ddf805bbc3',1,'sauvegarderScores(const string &amp;nomFichier, const vector&lt; score &gt; &amp;listeScores):&#160;scores.cpp'],['../scores_8h.html#a489e73da3a02d8d4fa0a08ddf805bbc3',1,'sauvegarderScores(const string &amp;nomFichier, const vector&lt; score &gt; &amp;listeScores):&#160;scores.cpp']]]
 ];

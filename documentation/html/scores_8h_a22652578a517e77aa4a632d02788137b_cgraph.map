@@ -1,0 +1,7 @@
+<map id="afficherTop10" name="afficherTop10">
+<area shape="rect" id="Node000001" title="fonction ayant pour but d&#39;afficher un top 10 des score dans un tableau et avec des couleurs" alt="" coords="5,5,115,31"/>
+<area shape="rect" id="Node000002" href="$scores_8cpp.html#a508d409526f1024a8cf5cd2b08ede249" title="permet d&#39;afficher une ligne du classement en fonction d&#39;un choix d&#39;un des attributs de score" alt="" coords="163,5,349,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,15,149,15,149,21,115,21"/>
+<area shape="rect" id="Node000003" href="$scores_8cpp.html#a11a313ae7d9874c25c21462998ac428f" title="permet en fonction d&#39;un choix entre les différents attributs de score de le récupérer et de le passer..." alt="" coords="397,5,575,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,15,383,15,383,21,350,21"/>
+</map>

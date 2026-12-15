@@ -1,0 +1,11 @@
+<map id="recupStringDepuisScore" name="recupStringDepuisScore">
+<area shape="rect" id="Node000001" title="permet en fonction d&#39;un choix entre les différents attributs de score de le récupérer et de le passer..." alt="" coords="797,5,975,31"/>
+<area shape="rect" id="Node000002" href="$scores_8cpp.html#a508d409526f1024a8cf5cd2b08ede249" title="permet d&#39;afficher une ligne du classement en fonction d&#39;un choix d&#39;un des attributs de score" alt="" coords="563,5,749,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="783,21,750,21,750,15,783,15"/>
+<area shape="rect" id="Node000003" href="$scores_8cpp.html#a22652578a517e77aa4a632d02788137b" title="fonction ayant pour but d&#39;afficher un top 10 des score dans un tableau et avec des couleurs" alt="" coords="405,5,515,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="549,21,515,21,515,15,549,15"/>
+<area shape="rect" id="Node000004" href="$menu__principal_8cpp.html#aa230075dfc9179329e48fd6cdac81cea" title="une fonction intermédiaire qui permet l&#39;affichage à l&#39;aide d&#39;autre fonction du menu du classement,..." alt="" coords="217,5,357,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="391,21,358,21,358,15,391,15"/>
+<area shape="rect" id="Node000005" href="$menu__principal_8cpp.html#ac9d717ad39a6e4536a6922fc5a80f245" title="si on appuie sur la touche pour selectionner notre choix dans le menu principal, alors c&#39;est ici que ..." alt="" coords="5,5,169,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="203,21,169,21,169,15,203,15"/>
+</map>
