@@ -20,15 +20,17 @@ using namespace std;
 
 
 /**
- * @brief permet de gérer les déplacement du joueur en gérant les débordements et les collisions, Et l'incrémentation du nombre de coup et du compteur pour le cycle jour nuit
+ * @brief permet de gérer les déplacement du joueur en gérant les débordements et les collisions, Et l'incrémentation du nombre de coup et
+ *  du compteur pour le cycle jour nuit et gestion de l'ouverture des portes
  * @param mat la grille de notre labyrtinthe
  * @param deplacement le caractère appuyer par l'utilisateur
  * @param posJoueur position du joueur
  * @param nbCoup nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
  * @param compteurCoup pour compter vraiment le nombre de coup / déplacement contrairement à nbCoup
+ * @param nbrCle le nombre de cle posséder par le joueur pour pouvoir savoir si on peut passer la porte et transférer à actualiseJoueur
  */
-void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup)
+void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup,unsigned & nbrCle)
 {
     // on a 4 cas
 
@@ -36,9 +38,20 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
     {
         if (posJoueur.ordonnee > 0 && (mat[posJoueur.ordonnee-1][posJoueur.abscisse] != params.symboleMur) )
         {
-            actualiseJoueur(mat, posJoueur, 0, -1, params);
-            ++nbCoup;
-            ++compteurCoup;
+
+            if ( mat[posJoueur.ordonnee-1][posJoueur.abscisse] == params.symbolePorte && nbrCle > 0 )
+            {
+                --nbrCle;
+                actualiseJoueur(mat, posJoueur, 0, -1, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
+            else if (mat[posJoueur.ordonnee-1][posJoueur.abscisse] != params.symbolePorte)
+            {
+                actualiseJoueur(mat, posJoueur, 0, -1, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
         }
 
     }
@@ -46,29 +59,58 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
     {
         if (posJoueur.ordonnee < mat.size()-1 && (mat[posJoueur.ordonnee+1][posJoueur.abscisse] != params.symboleMur) )
         {
-            actualiseJoueur(mat, posJoueur, 0, 1, params);
-            ++nbCoup;
-            ++compteurCoup;
-
+            if ( mat[posJoueur.ordonnee+1][posJoueur.abscisse] == params.symbolePorte && nbrCle > 0 )
+            {
+                --nbrCle;
+                actualiseJoueur(mat, posJoueur, 0, +1, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
+            else if (mat[posJoueur.ordonnee+1][posJoueur.abscisse] != params.symbolePorte)
+            {
+                actualiseJoueur(mat, posJoueur, 0, +1, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
         }
     }
     else if (deplacement == params.toucheGauche)
     {
         if (posJoueur.abscisse > 0 && (mat[posJoueur.ordonnee][posJoueur.abscisse-1] != params.symboleMur) )
         {
-            actualiseJoueur(mat, posJoueur, -1, 0, params);
-            ++nbCoup;
-            ++compteurCoup;
-
+            if ( mat[posJoueur.ordonnee][posJoueur.abscisse-1] == params.symbolePorte && nbrCle > 0 )
+            {
+                --nbrCle;
+                actualiseJoueur(mat, posJoueur, -1, 0, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
+            else if ( mat[posJoueur.ordonnee][posJoueur.abscisse-1] != params.symbolePorte)
+            {
+                actualiseJoueur(mat, posJoueur, -1, 0, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
         }
     }
     else if (deplacement == params.toucheDroite)
     {
         if (posJoueur.abscisse < mat[0].size()-1 && (mat[posJoueur.ordonnee][posJoueur.abscisse+1] != params.symboleMur) )
         {
-            actualiseJoueur(mat, posJoueur, 1, 0, params);
-            ++nbCoup;
-            ++compteurCoup;
+            if ( mat[posJoueur.ordonnee][posJoueur.abscisse+1] == params.symbolePorte && nbrCle > 0 )
+            {
+                --nbrCle;
+                actualiseJoueur(mat, posJoueur, +1, 0, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
+            else if ( mat[posJoueur.ordonnee][posJoueur.abscisse+1] != params.symbolePorte)
+            {
+                actualiseJoueur(mat, posJoueur, +1, 0, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
+
 
         }
     }
@@ -120,25 +162,21 @@ void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
  * @param x le décalage du joueur en abscisse pour se prochaine position
  * @param y le décalage du joueur en ordonnée pour se prochaine position
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param nbrCle incrémenter de 1 si jamais on marche sur une cle et avance et fait disparaitre la cle
  */
-void actualiseJoueur(matrice2D & mat, position & posJoueur, int x, int y, const parametres & params)
+void actualiseJoueur(matrice2D & mat, position & posJoueur, int x, int y, const parametres & params, unsigned & nbrCle)
 {
+    // verif si on est sur une cle
+    if (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] == params.symboleCle)
+    {
+        // rajoute 1 cle
+        ++nbrCle;
+    }
     mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleVide;
     posJoueur.ordonnee += y;
     posJoueur.abscisse += x;
     mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleJoueur;
 }
-
-/**
- * @brief permet la comparaison de 2 postion pour savoir si elle son égal
- * @param p1 position 1
- * @param p2 position 2
- * @return vrai si p1 est p2 sont ont les mêmes abscisse et ordonée faux sinon
- */
-bool operator==(const position & p1, const position & p2){
-    return p1.abscisse==p2.abscisse && p1.ordonnee==p2.ordonnee;
-}
-
 
 /**
  * @brief permet crée une map / dictionnaire cle: valeur depuis un fichier config.yaml
@@ -221,26 +259,10 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     // choix
     string niveau;
 
-    /*
-    unsigned nbrL;
-    unsigned nbrC;
-    string Tmp;
-
-    cout << "donner le nbr de ligne(impaire):";
-    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
-        cout << "faut donner un nbr impaire enft" << endl;
-    nbrL = unsigned(stoi(Tmp));
-
-    cout << "donner le nbr de colonne(impaire):";
-    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
-        cout << "faut donner un nbr impaire enft" << endl;
-    nbrC = unsigned(stoi(Tmp));
-    */
-
 
     initMat(mat, params.nbrL, params.nbrC, joueur, drapeau, params);
     niveau = "rand" + to_string(params.nbrC) + 'x' + to_string(params.nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
-
+    AjouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur);
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
     lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
 }
@@ -329,9 +351,9 @@ void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour, unsigned & ra
         estJour = !(estJour != false);
     }
     if (estJour)
-        rayonBrouillardDeGuerre = 3;
+        rayonBrouillardDeGuerre = kRayonBrouillardDeGuerreJourDefaut;
     else
-        rayonBrouillardDeGuerre = 1;
+        rayonBrouillardDeGuerre = kRayonBrouillardDeGuerreNuitDefaut;
 }
 
 /**
@@ -346,13 +368,15 @@ void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour, unsigned & ra
  * @param ListeScores pour être transféré dans la fonction lancementJeuOriginal
  */
 void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
-                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour)
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCLe)
 {
     cout << "niveau : " << niveau << endl;
     afficheMatrice2D(mat, params, rayonBrouillardDeGuerre, joueur);
     cout << "nb coup: " << nbCoups << endl;
     //cout << "compteurJourNuit :" << compteurCoup << endl;
     cout << "est Jour: " << estJour << endl;
+    cout << "nbr cle: " << nbrCLe << endl;
+
 }
 
 /**
@@ -366,10 +390,11 @@ void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const 
  */
 void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores)
 {
-    unsigned rayonBrouillardDeGuerre (3);
+    unsigned rayonBrouillardDeGuerre = kRayonBrouillardDeGuerreJourDefaut;
+    unsigned nbrCle = 0;
     bool estJour = true;
-    clearScreen();
-    afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params, rayonBrouillardDeGuerre,estJour);
+    //clearScreen();
+    afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params, rayonBrouillardDeGuerre,estJour,nbrCle);
 
 
     unsigned compteurCoup (0); // car le nbCoups va être réduit ou modifié en fonction de pénalités donc il faut un autre compteur
@@ -377,10 +402,10 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
     {
 
         char c =getch();
-        bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup);
+        bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup, nbrCle);
         gestionCycleJourNuit(compteurCoup, estJour, rayonBrouillardDeGuerre);
         clearScreen();
-        afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params,rayonBrouillardDeGuerre,estJour);
+        afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params,rayonBrouillardDeGuerre,estJour,nbrCle);
 
     }
     clearScreen();
@@ -402,3 +427,4 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
 
     afficherTop10(ListeScores);
 }
+

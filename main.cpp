@@ -18,7 +18,7 @@
 #include <scores.h>
 #include <predicat.h>
 #include <menu_principal.h>
-
+#include <chemin.h>
 
 using namespace std;
 
@@ -34,6 +34,31 @@ int main () {
     // charger les parametres depuis yaml
     parametres params;
     initParams(params, "config.yaml");
+
+
+    /*
+    // debug chemin
+    bool initJeuFichier (const string & nomFichier,
+                        matrice2D & mat,
+                        position & posJoueur,
+                        position & posDrapeau,
+                        const parametres & params);
+    matrice2D mat;
+    initMatVide(mat,9,7);
+    position joueur;
+    position drapeau;
+    initJeuFichier("debugChemin.yaml", mat, joueur, drapeau, params);
+
+    position chercher {7,2};
+    char tmp = mat[chercher.ordonnee][chercher.abscisse];
+    mat[chercher.ordonnee][chercher.abscisse] = 'W';
+    afficheMatrice2D(mat,params,1000,joueur);
+    mat[chercher.ordonnee][chercher.abscisse] = tmp;
+
+    cout << chercheSiIlExisteUnCheminEntrePointAetB(params,mat,joueur, chercher) << endl;
+    */
+
+
     // chager les scores
     vector<score> ListeScores;
     ListeScores = chargerScores("scores.yaml");

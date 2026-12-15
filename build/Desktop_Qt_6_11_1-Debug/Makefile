@@ -53,6 +53,7 @@ OBJECTS_DIR   = ./
 ####### Files
 
 SOURCES       = ../../affichage.cpp \
+		../../chemin.cpp \
 		../../jeu.cpp \
 		../../labyrinthe.cpp \
 		../../main.cpp \
@@ -60,6 +61,7 @@ SOURCES       = ../../affichage.cpp \
 		../../predicat.cpp \
 		../../scores.cpp 
 OBJECTS       = affichage.o \
+		chemin.o \
 		jeu.o \
 		labyrinthe.o \
 		main.o \
@@ -297,6 +299,7 @@ DIST          = /opt/Qt-6.11/6.11.1/gcc_64/mkspecs/features/spec_pre.prf \
 		/opt/Qt-6.11/6.11.1/gcc_64/mkspecs/features/yacc.prf \
 		/opt/Qt-6.11/6.11.1/gcc_64/mkspecs/features/lex.prf \
 		../../../../tp10.pro affichage.h \
+		chemin.h \
 		constantes.h \
 		jeu.h \
 		labyrinthe.h \
@@ -304,6 +307,7 @@ DIST          = /opt/Qt-6.11/6.11.1/gcc_64/mkspecs/features/spec_pre.prf \
 		predicat.h \
 		scores.h \
 		type.h ../../affichage.cpp \
+		../../chemin.cpp \
 		../../jeu.cpp \
 		../../labyrinthe.cpp \
 		../../main.cpp \
@@ -832,10 +836,18 @@ affichage.o: ../../affichage.cpp ../../affichage.h \
 		../../constantes.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o affichage.o ../../affichage.cpp
 
+chemin.o: ../../chemin.cpp ../../chemin.h \
+		../../type.h \
+		../../constantes.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o chemin.o ../../chemin.cpp
+
 jeu.o: ../../jeu.cpp ../../jeu.h \
 		../../type.h \
 		../../constantes.h \
-		../../labyrinthe.h
+		../../labyrinthe.h \
+		../../affichage.h \
+		../../predicat.h \
+		../../scores.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o jeu.o ../../jeu.cpp
 
 labyrinthe.o: ../../labyrinthe.cpp ../../labyrinthe.h \
@@ -850,13 +862,17 @@ main.o: ../../main.cpp ../../constantes.h \
 		../../jeu.h \
 		../../labyrinthe.h \
 		../../scores.h \
-		../../predicat.h
+		../../predicat.h \
+		../../menu_principal.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
 
 menu_principal.o: ../../menu_principal.cpp ../../menu_principal.h \
+		../../type.h \
 		../../constantes.h \
 		../../affichage.h \
-		../../type.h
+		../../scores.h \
+		../../jeu.h \
+		../../predicat.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o menu_principal.o ../../menu_principal.cpp
 
 predicat.o: ../../predicat.cpp ../../predicat.h

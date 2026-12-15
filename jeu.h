@@ -15,12 +15,11 @@
 using namespace std;
 
 
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup, const parametres & params, unsigned & compteurCoup);
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup, const parametres & params, unsigned & compteurCoup, unsigned & nbrCle);
 void initMatVide (matrice2D & mat, unsigned nbLigne, unsigned nbColumn );
 void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
              position & positionJoueur, position & posDrapeau, const parametres & params);
-void actualiseJoueur(matrice2D & mat, position & pos, int x, int y, const parametres & params);
-bool operator==(const position & p1, const position & p2);
+void actualiseJoueur(matrice2D & mat, position & pos, int x, int y, const parametres & params, unsigned & nbrCle);
 map<string, char> chargerConfigYAML (const string & nomFichier,
                     const map<string, char> & configDefaut);
 void initParams (parametres & params, const string & nomFichierConfig);
@@ -30,5 +29,5 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
 void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores);
 void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeScores);
 void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
-                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour);
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle);
 #endif // JEU_H

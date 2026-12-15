@@ -31,4 +31,9 @@ bool initJeuFichier (const string & nomFichier,
                     position & posDrapeau,
                     const parametres & params);
 
+bool a1VoisinOuPlus(const matrice2D & mat,const position & pos, const parametres & params);
+
+void AjouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & params,const position & posJoueur);
+
+
 #endif // LABYRINTHE_H

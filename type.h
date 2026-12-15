@@ -35,6 +35,8 @@ struct parametres {
     char symboleDrapeau = kSymboleArrivee;
     char symboleMur     = kMur;
     char symboleVide    = kEmpty;
+    char symboleCle     = kCle;
+    char symbolePorte   = kPorte;
 
     unsigned couleurJoueur  = kRouge;
     unsigned couleurDrapeau = kBleu;
@@ -42,6 +44,8 @@ struct parametres {
 
     unsigned nbrL = kNbrLigneDefaut;
     unsigned nbrC = kNbrColonneDefaut;
+
+
 };
 
 struct score

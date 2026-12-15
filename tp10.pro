@@ -5,6 +5,7 @@ CONFIG -= qt
 
 SOURCES += \
         affichage.cpp \
+        chemin.cpp \
         jeu.cpp \
         labyrinthe.cpp \
         main.cpp \
@@ -16,6 +17,7 @@ QMAKE_CXXFLAGS += -Wall -Wextra -pedantic
 
 HEADERS += \
     affichage.h \
+    chemin.h \
     constantes.h \
     jeu.h \
     labyrinthe.h \

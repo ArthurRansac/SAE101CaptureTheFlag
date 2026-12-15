@@ -95,6 +95,7 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
             else
             {
                 couleurPolice(kReset);
+                couleurFond(kBlanc);
                 cout << '@';
             }
             couleurPolice(kReset);

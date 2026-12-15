@@ -41,6 +41,16 @@ bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonne
             abscisse > 0 && abscisse < static_cast<int>(nbColonnes) - 1);
 }
 
+/**
+ * @brief permet la comparaison de 2 postion pour savoir si elle son égal
+ * @param p1 position 1
+ * @param p2 position 2
+ * @return vrai si p1 est p2 sont ont les mêmes abscisse et ordonée faux sinon
+ */
+bool operator==(const position & p1, const position & p2)
+{
+    return p1.abscisse==p2.abscisse && p1.ordonnee==p2.ordonnee;
+}
 
 /**
  * @brief permet une extension de la fonction isdigit qui fonctionne que sur les char pour fonctionner sur les strings

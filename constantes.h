@@ -28,6 +28,8 @@ const char kMur    = '#';
 const char kEmpty = ' ';
 const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
+const char kCle = 'K';
+const char kPorte = 'P';
 
 const char kToucheHautDefaut = 'z';
 const char kToucheBasDefaut = 's';
@@ -35,8 +37,12 @@ const char kToucheGaucheDefaut = 'q';
 const char kToucheDroiteDefaut = 'd';
 const char kToucheSelectDefaut = 'h';
 
-const unsigned kNbrLigneDefaut = 5;
-const unsigned kNbrColonneDefaut = 5;
+
+const unsigned kNbrLigneDefaut = 15;
+const unsigned kNbrColonneDefaut = 31;
+const unsigned kNbrPorteMax = 8;
+const unsigned kRayonBrouillardDeGuerreJourDefaut = 300;
+const unsigned kRayonBrouillardDeGuerreNuitDefaut = 100;
 
 const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi
 

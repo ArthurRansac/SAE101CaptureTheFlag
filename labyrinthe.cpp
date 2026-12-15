@@ -15,8 +15,9 @@
 #include <iostream>
 #include <string>
 #include <jeu.h>
-
-
+#include <affichage.h>
+#include <chemin.h>
+#include <cmath>
 
 /**
  * @author Alain Casali
@@ -230,21 +231,7 @@ bool initJeuFichier (const string & nomFichier,
                     position & posDrapeau,
                     const parametres & params)
 {
-    /*
-     * va initialiser si on a les bon nom (ex: si <JOueur> au lieu de <joueur:> on accepte pas).
-     * les bon espacement avant et après le ':' qui est le caratere de séparation, et bon type (évite pas trop les négatif)
-     * il faut garder l'ordre sans sauter de ligne :
-     *  nbLignes: 7
-        nbColonnes: 11
-        joueur:
-          ordonnee: 1
-          abscisse: 1
-        drapeau:
-          ordonnee: 5
-          abscisse: 9
-        grille:
-          ...
-     */
+
     ifstream ifs;
     ifs.open(nomFichier);
     if (!ifs.is_open())
@@ -290,7 +277,104 @@ bool initJeuFichier (const string & nomFichier,
 
     ifs.close();
 
-    return true;
+    return true;/**
+ * @brief permet de récupérer un nombre entier naturel sur la prochaine ligne avec vérification du prefix mais pas du type prefix: 123
+ * @param n une référence de la variable qui va recevoir l'entier naturel récupéré
+ * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
+ * @param prefix une string pour comparer la première partie de la ligne du fichier yaml pour éviter des erreurs
+ * @return vrai si l'extraction du nombre entier fonctionne faut sinon
+ * @bug ne prend pas en compte si la valeurs associé est pas un chiffre
+ */
 
+}
+
+/**
+ * @brief permet de regarder tout les voisins d'une position dans la grille du labyrinthe en évitant tout débordement et de voir si il y a au moins 1 qui est vide
+ * @param mat la grille du jeu pour trouver les voisins
+ * @param pos la position d'ou l'on part pour regarder les voisins
+ * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
+ * @return vrai si on trouve au moins 1 Voisin sinon faux
+ */
+bool a1VoisinOuPlus(const matrice2D & mat,const position & pos, const parametres & params)
+{
+    if (pos.abscisse+1 < mat[0].size() && mat[pos.ordonnee][pos.abscisse+1] == params.symboleVide) // case à droite
+        return true;
+    if (int(pos.abscisse)-1 > 0 && mat[pos.ordonnee][pos.abscisse-1] == params.symboleVide) // case à gauche
+        return true;
+    if (pos.ordonnee+1 < mat.size() && mat[pos.ordonnee+1][pos.abscisse] == params.symboleVide ) // case en bas
+        return true;
+    if (int(pos.ordonnee)-1 > 0 && mat[pos.ordonnee-1][pos.abscisse] == params.symboleVide) // case en haut
+        return true;
+    return false;
+}
+
+/**
+ * @brief permet d'ajouter un nombre de couple cle porte avec chaque cle qui peut ourvir une fois n'importe qu'elle porte on gère la vérification du bon fonctionement du labyrinthe,
+ *  en vérifiant à chaque fois que aucune porte ne bloque le chemin sans avoir une clé pour l'ouvrir avant
+ * @param mat la grille du jeu / labyrinthe
+ * @param posJoueur la position du joueur sur la grille
+ * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
+ */
+void AjouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & params,const position & posJoueur)
+{
+    // vérifier qu'il y a du vide dans le labyrinthe
+    unsigned CompteurVide = 0;
+    for (const vector<char> & cel: mat)
+        for (const char & car : cel)
+        {
+            if (car == params.symboleVide)
+            {
+                CompteurVide += 1; // on est censé avoir accés à toute les zones de vide d'après la génération aléatoire et pour les niveau
+                                   //il faut éviter que du vide soit inacessible au pire on aura des portes inacessible
+            }
+        }
+    if (CompteurVide == 0)
+        return; // on a pas la place pour mettre des portes potentiels
+
+    // choisir le nombre de porte max en fonction de la taille de la matrice
+    unsigned nbrPorte = (int(sqrt(CompteurVide)/5+1)); // permet d'avoir un chiffre en fonction de la taille de la matrice et le
+    if (nbrPorte > kNbrPorteMax) nbrPorte = kNbrPorteMax;// recadré pour avoir max 4 porte à générer car sinon c abuseee
+
+    //cout << "debug: " << nbrPorteMax << endl;
+    //afficheMatrice2D(mat,params,1000,posJoueur);
+    cout << "peut prendre qlq temps à générer les " << nbrPorte << " porte." << endl;
+    if (nbrPorte == 0)
+        return;
+    unsigned nbrPorteDejaAjoute (0);
+    // ajouter les portes
+
+
+    matrice2D matFinal = mat;
+
+    for (; nbrPorteDejaAjoute < nbrPorte;) // nbrPorte
+    {
+        matrice2D matModif = matFinal;
+        position posCle {unsigned(size_t(rand())%(mat[0].size()-1)),unsigned(size_t(rand())%(mat.size()-1))};
+        position posPor {unsigned(size_t(rand())%(mat[0].size()-1)),unsigned(size_t(rand())%(mat.size()-1))};
+        if ( matFinal[posCle.ordonnee][posCle.abscisse] == params.symboleVide && matFinal[posPor.ordonnee][posPor.abscisse] == params.symboleVide
+                && a1VoisinOuPlus(matFinal, posPor, params)
+            && ( chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posCle, posPor)  ) )
+        {
+            matFinal[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;
+            matModif[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;
+            matrice2D matModif = matFinal;
+            if ( chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posJoueur, posCle))
+            {
+                matFinal[posCle.ordonnee][posCle.abscisse] = params.symboleCle;
+                matModif[posPor.ordonnee][posPor.abscisse] = params.symboleCle;
+                nbrPorteDejaAjoute += 1;
+                cout << nbrPorteDejaAjoute;
+
+            }
+            else
+            {
+                matFinal[posPor.ordonnee][posPor.abscisse] = params.symboleVide;
+                matModif[posPor.ordonnee][posPor.abscisse] = params.symboleVide;
+
+            }
+        }
+    }
+
+    mat = matFinal;
 }
 
