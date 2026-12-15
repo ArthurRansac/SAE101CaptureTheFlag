@@ -37,16 +37,24 @@ char getch() {
 
 
 
-
+/**
+ * @brief demande au terminal de ce clear pour améliorer notre affichage
+ **/
 void clearScreen () {
     cout << "\033[H\033[2J";
 }
 
+/**
+ * @brief demande au terminal de changer la couleur de la police jusqu'a un changement ultérieur
+ **/
 void couleurPolice (const unsigned & coul)
 {
     cout << "\033[" << coul <<"m";
 }
 
+/**
+ * @brief demande au terminal de changer la couleur de fond jusqu'a un changement ultérieur
+ **/
 void couleurFond (const unsigned & coul) // changement des couleurs du fond sur les meme const que les changement des couleurs de la police avec le cas 0 qui doit être pris en compte
 {
     if (coul == 0)
@@ -55,6 +63,14 @@ void couleurFond (const unsigned & coul) // changement des couleurs du fond sur 
         cout << "\033[" << coul+10 <<"m";
 }
 
+
+/**
+ * @brief affichage de la matrice du jeu et gestion du brouillard de guerre en fonction de la posduJoueur et de son rayon
+ * @param mat la grille du jeu avec le joueur et le drapeau les murs et autres/ le labyrinthe
+ * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param rayonBrouillardDeGuerre le rayon auquel on peut voir qui est géré dans le jeu directement ça fait un rond autours du joueur
+ * @param posJoueur avec le rayonBrouillardDeGuerre et la position du joueur on va pouvoir comparer les 2 et afficher les élements seulement à une certaines distance du joueur
+ **/
 void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur)
 {
     cout << '|';
@@ -94,11 +110,16 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
 }
 
 
-
-// permet d'afficher de manière modulaire et stylé du texte pour faire des zones de texte ou des boutons
+/**
+ * @brief permet d'afficher de manière modulaire et stylé du texte pour faire des zones de texte ou des boutons
+ * @param Ktext le texte qui va être affiché dans la box
+ * @param KbordureW la bordure en épaisseur, donc combien de caractère de chaque coté de Ktext la largeur totale est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou -
+ * @param KbordureH la bordure en hauteur, donc combien de caractère de chaque coté de Ktext la hauteur totale est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou -
+ * @param KcoulPolice la couleur du mot Ktext au centre de la box
+ * @param KcoulFond la couleur du fond de la box et du mot Ktext mais pas des bordures délimitantes en | ou -
+ **/
 void afficherDansUneBox(const string Ktext, const unsigned KbordureW,const unsigned KbordureH, const unsigned KcoulPolice, const unsigned KcoulFond)
 {
-
     for (unsigned i (0); i < 1+2+KbordureH*2; ++i)
     {
 
@@ -136,12 +157,25 @@ void afficherDansUneBox(const string Ktext, const unsigned KbordureW,const unsig
 
 }
 
+/**
+ * @brief permet l'utilisation du trie <sort> pour pouvoir comparer 2 entier naturel
+ * @param u1 le permier entier naturel
+ * @param u2 le deuxième entier naturel
+ * @return vrai si u1 est supérieur à u2
+ **/
 bool compare2unsigned(const unsigned u1, const unsigned u2)
 {
     return u1 > u2;
 }
 
-
+/**
+ * @briefpermet d'afficher de manière modulaire et stylé du texte pour faire des si on veut une ou plus zones de texte et boutons les un après les autres (compliqué d'avoir ce résultat sur un terminal)
+ * @param VecKtext les textes qui vont être affichés dans les centre des boxs dans l'ordre
+ * @param VecKbordureW les bordures en épaisseurs, donc combien de caractère de chaque coté des Ktext, la largeur totale de chaque box est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou -
+ * @param VecKbordureH les bordures en largeurs, donc combien de caractère de chaque coté des Ktext, la hauteur totale de chaque box est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou -
+ * @param VecKcoulPolice les couleur des mots Ktext au centre de la box dans l'ordre
+ * @param VecKcoulFond les couleurs des fonds de chaque box et des mots Ktext mais pas des bordures délimitantes en | ou -
+ **/
 void afficherPlusieursBoxCoteACote(const vector<string> VecKtext,  vector<unsigned> VecKbordureW, vector<unsigned> VecKbordureH,
                                           const vector<unsigned> VecKcoulPolice, const vector<unsigned> VecKcoulFond,const string decalageAdroit)
 {

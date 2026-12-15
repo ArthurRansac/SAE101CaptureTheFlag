@@ -97,6 +97,8 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
 
 
 
+
+
 /**
  * @brief permet tout en évitant les erreurs de position qui dépasse la matrice de placer un symbole dans une case
  * @param mat la grille de notre labyrtinthe

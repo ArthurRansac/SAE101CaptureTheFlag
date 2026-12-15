@@ -6,12 +6,12 @@
  */
 
 #include <scores.h>
-#include <fstream>
+#include <fstream> // lecture de fichier
 #include <iostream>
 #include <labyrinthe.h> // pour utiliser les certaines fonction de chargement et lecture de fichier yaml
                         // qui peuvent fonctionner pour le chargement des scores
 #include <affichage.h>
-#include <algorithm>
+#include <algorithm> // sort
 
 
 /**

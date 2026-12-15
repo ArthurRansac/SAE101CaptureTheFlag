@@ -34,7 +34,7 @@ bool estCorrompu(const string strCheck,string & ligneCourante)
 
 /**
  * @brief utilisé dans labyrinth pour générer le labyrinthe aléatoirement
- * @author ?
+ * @author Alain Casali
  */
 bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonnes) {
     return (ordonnee > 0 && ordonnee < static_cast<int>(nbLignes) - 1 &&

@@ -11,6 +11,7 @@ university project in team of 3, dev a Capture the flag in the terminal on Ubunt
 - Regle depuis fichier externe
 - ennemi 'M' 
 - mode 2 joueur avec sous menu pour affrontement et coopération avec different mode de jeu que pour le mode 2 joueur
+- choix des tailles de la grille aléatoire dans le menu 
 
 # En plus #
 
