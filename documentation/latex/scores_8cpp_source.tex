@@ -4,12 +4,12 @@
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00001}00001\ }
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{scores_8h}{scores.h}}>}}
-\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <fstream>}\ \textcolor{comment}{//\ lecture\ de\ fichier}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <iostream>}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{labyrinthe_8h}{labyrinthe.h}}>}\ \textcolor{comment}{//\ pour\ utiliser\ les\ certaines\ fonction\ de\ chargement\ et\ lecture\ de\ fichier\ yaml}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00012}00012\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ qui\ peuvent\ fonctionner\ pour\ le\ chargement\ des\ scores}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{affichage_8h}{affichage.h}}>}}
-\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <algorithm>}\ \textcolor{comment}{//\ sort}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00015}00015\ }
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00016}00016\ }
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00023}\mbox{\hyperlink{scores_8cpp_a0490ac0797b841ff30a29f9259702cb1}{00023}}\ vector<score>\ \mbox{\hyperlink{scores_8cpp_a0490ac0797b841ff30a29f9259702cb1}{chargerScores}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier)}
@@ -128,13 +128,13 @@
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ Text[i]\ =\ TmpVar;}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00171}00171\ \ \ \ \ \ \ \ \ borduresW[i]\ =\ (kTailleMaxDuPseudo-\/TmpVar.size())/2;\ \textcolor{comment}{//\ taille\ pseudo\ fonctionne\ tjr\ car\ c'est\ la\ taille\ des\ boxs\ en\ gros}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00172}00172\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00173}00173\ \ \ \ \ afficherPlusieursBoxCoteACote(Text,borduresW,borduresH,couleursPolice,couleursFond);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00173}00173\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficherPlusieursBoxCoteACote}}(Text,borduresW,borduresH,couleursPolice,couleursFond);}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00174}00174\ \}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00175}00175\ }
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00176}00176\ }
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00181}\mbox{\hyperlink{scores_8cpp_a22652578a517e77aa4a632d02788137b}{00181}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scores_8cpp_a22652578a517e77aa4a632d02788137b}{afficherTop10}}\ (\textcolor{keyword}{const}\ vector<score>\ \&\ listeScores)}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00182}00182\ \{}
-\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00183}00183\ \ \ \ \ clearScreen();}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00183}00183\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00184}00184\ \ \ \ \ \textcolor{comment}{//\ faut\ trouver\ les\ meilleurs\ doit\ afficher\ proprement}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00185}00185\ \ \ \ \ \{}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00186}00186\ }
@@ -159,7 +159,7 @@
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rang\ =\ stri+\textcolor{stringliteral}{"{}em"{}};}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ rangsTexte[i]\ =\ rang;}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00207}00207\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00208}00208\ \ \ \ \ \ \ \ \ afficherPlusieursBoxCoteACote(rangsTexte,borduresW,borduresH,couleursPolice,couleursFond,\ \textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \ \ \ \ \ "{}});}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00208}00208\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficherPlusieursBoxCoteACote}}(rangsTexte,borduresW,borduresH,couleursPolice,couleursFond,\ \textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \ \ \ \ \ "{}});}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00209}00209\ \ \ \ \ \}}
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00210}00210\ }
 \DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00211}00211\ }

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['chargerscores_0',['chargerscores',['../scores_8cpp.html#a0490ac0797b841ff30a29f9259702cb1',1,'chargerScores(const string &amp;nomFichier):&#160;scores.cpp'],['../scores_8h.html#a0490ac0797b841ff30a29f9259702cb1',1,'chargerScores(const string &amp;nomFichier):&#160;scores.cpp']]],
-  ['comparepourtrienbcoup_1',['comparepourtrienbcoup',['../scores_8cpp.html#a6a76e7ade82be2e743bdc8f968f95441',1,'comparePourTrieNbCoup(score s1, score s2):&#160;scores.cpp'],['../scores_8h.html#a6a76e7ade82be2e743bdc8f968f95441',1,'comparePourTrieNbCoup(score s1, score s2):&#160;scores.cpp']]]
+  ['bougejeton_0',['bougejeton',['../jeu_8cpp.html#a3a58da195642ab0598cff8cbdfffd7b5',1,'bougeJeton(matrice2D &amp;mat, char deplacement, position &amp;posJoueur, ushort &amp;nbCoup, const parametres &amp;params, unsigned &amp;compteurCoup):&#160;jeu.cpp'],['../jeu_8h.html#a98cf63cd9c376d122915bba397674ca7',1,'bougeJeton(matrice2D &amp;mat, char deplacement, position &amp;pos, ushort &amp;nbCoup, const parametres &amp;params, unsigned &amp;compteurCoup):&#160;jeu.cpp']]]
 ];

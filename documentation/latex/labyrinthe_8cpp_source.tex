@@ -92,143 +92,145 @@
 \DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00097}00097\ }
 \DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00098}00098\ }
 \DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00099}00099\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00107}\mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{00107}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{placerUnElementDansMat}}(matrice2D\ \&\ mat,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structposition}{position}}\ \&\ posElem,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ symbol)}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00108}00108\ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00109}00109\ \ \ \ \ \textcolor{keywordflow}{if}\ (\ (posElem.ordonnee\ >\ mat.size())\ ||\ (posElem.abscisse\ >\ mat[0].size())\ )\ \textcolor{comment}{//\ utilisation\ de\ mat[0]\ car\ il\ devrait\ y\ avoir\ au\ moins\ 1x1}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00110}00110\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00111}00111\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}le\ fichier\ est\ corrompu"{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00112}00112\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00113}00113\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00114}00114\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00115}00115\ \ \ \ \ mat[posElem.ordonnee][posElem.abscisse]\ =\ symbol;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00116}00116\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00117}00117\ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00118}00118\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00127}\mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{00127}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{recupUnePosition}}(\mbox{\hyperlink{structposition}{position}}\ \&\ pos,ifstream\ \&\ ifs)}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00128}00128\ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00129}00129\ \ \ \ \ \textcolor{keywordtype}{string}\ ligne;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00130}00130\ \ \ \ \ \textcolor{comment}{//\ on\ peut\ pas\ utiliser\ recupUnsignedNbrDepuisLigne\ car\ il\ prend\ un\ ifs\ pour\ récup\ la\ prochaine\ ligne\ donc\ pas\ compatible}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00131}00131\ \ \ \ \ getline(ifs,\ ligne);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00132}00132\ \ \ \ \ \textcolor{comment}{//\ vérification}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00133}00133\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}\ \ ordonnee"{}},\ ligne))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00134}00134\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00135}00135\ \ \ \ \ pos.ordonnee\ =\ stoi(ligne.substr(ligne.find(\textcolor{charliteral}{':'})+2));}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00136}00136\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00137}00137\ \ \ \ \ getline(ifs,\ ligne);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00138}00138\ \ \ \ \ \textcolor{comment}{//\ vérification}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00139}00139\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}\ \ abscisse"{}},\ ligne))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00140}00140\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00141}00141\ \ \ \ \ pos.abscisse\ =\ stoi(ligne.substr(ligne.find(\textcolor{charliteral}{':'})+2));}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00142}00142\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00143}00143\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00144}00144\ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00145}00145\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00154}\mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{00154}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{recupUnsignedNbrDepuisLigne}}(\textcolor{keywordtype}{unsigned}\ \&\ n,ifstream\ \&\ ifs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ prefix)}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00155}00155\ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00156}00156\ \ \ \ \ \textcolor{keywordtype}{string}\ ligne;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00157}00157\ \ \ \ \ getline(ifs,\ ligne);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00158}00158\ \ \ \ \ \textcolor{comment}{//\ vérification}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00159}00159\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(prefix,\ ligne))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00160}00160\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00161}00161\ \ \ \ \ n\ =\ unsigned(stoi(ligne.substr(ligne.find(\textcolor{charliteral}{':'})+2)));\ \textcolor{comment}{//\ >\ 0}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00162}00162\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00163}00163\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00164}00164\ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00165}00165\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00177}\mbox{\hyperlink{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6}{00177}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6}{rempliMat}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ nbrL,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ nbrC,ifstream\ \&\ ifs,\ matrice2D\ \&\ mat,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00178}00178\ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00179}00179\ \ \ \ \ \textcolor{keywordtype}{string}\ ligne;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00180}00180\ \ \ \ \ getline(ifs,\ ligne);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00181}00181\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ i\ (0);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00182}00182\ \ \ \ \ \textcolor{keywordflow}{for}\ (;\ (i\ <\ nbrL\ \&\&\ !ifs.eof()\ \&\&\ ligne.size()\ ==\ nbrC+2)\ ;\ ++i\ )\ \textcolor{comment}{//\ +2\ car\ on\ substr\ après\ pour\ éviter\ faire\ plusieurs\ fois}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00183}00183\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00184}00184\ \ \ \ \ \ \ \ \ \textcolor{comment}{//cout\ <<\ i\ <<\ ligne\ <<\ endl;}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00185}00185\ \ \ \ \ \ \ \ \ ligne\ =\ ligne.substr(2);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00186}00186\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ j\ (0)\ ;\ j\ <\ nbrC\ ;\ ++j)}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00187}00187\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ligne[j]\ ==\ \textcolor{charliteral}{'\#'})}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mat[i][j]\ =\ params.symboleMur;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \ \textcolor{comment}{//\ on\ prend\ en\ compte\ tt\ le\ reste\ comme\ vide\ on\ va\ pas\ faire\ une\ erreur\ pour\ ça}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mat[i][j]\ =\ params.symboleVide;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00192}00192\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00193}00193\ \ \ \ \ \ \ \ \ getline(ifs,\ ligne);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00194}00194\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00195}00195\ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ !=\ nbrL)\ \ \textcolor{comment}{//\ si\ on\ arrive\ à\ la\ fin\ de\ la\ boucle\ c'est\ que\ tt\ va\ bien}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00196}00196\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00197}00197\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}le\ fichier\ est\ corrompu"{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00198}00198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00199}00199\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00200}00200\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00201}00201\ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00202}00202\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00225}\mbox{\hyperlink{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}{00225}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}{initJeuFichier}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier,}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00226}00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matrice2D\ \&\ mat,}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00227}00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ \&\ posJoueur,}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00228}00228\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ \&\ posDrapeau,}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00229}00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00230}00230\ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00231}00231\ \ \ \ \ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00232}00232\ \textcolor{comment}{\ \ \ \ \ *\ va\ initialiser\ si\ on\ a\ les\ bon\ nom\ (ex:\ si\ <JOueur>\ au\ lieu\ de\ <joueur:>\ on\ accepte\ pas).}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00233}00233\ \textcolor{comment}{\ \ \ \ \ *\ les\ bon\ espacement\ avant\ et\ après\ le\ ':'\ qui\ est\ le\ caratere\ de\ séparation,\ et\ bon\ type\ (évite\ pas\ trop\ les\ négatif)}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00234}00234\ \textcolor{comment}{\ \ \ \ \ *\ il\ faut\ garder\ l'ordre\ sans\ sauter\ de\ ligne\ :}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00235}00235\ \textcolor{comment}{\ \ \ \ \ *\ \ nbLignes:\ 7}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00236}00236\ \textcolor{comment}{\ \ \ \ \ \ \ \ nbColonnes:\ 11}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00237}00237\ \textcolor{comment}{\ \ \ \ \ \ \ \ joueur:}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00238}00238\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ ordonnee:\ 1}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00239}00239\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ abscisse:\ 1}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00240}00240\ \textcolor{comment}{\ \ \ \ \ \ \ \ drapeau:}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00241}00241\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ ordonnee:\ 5}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00242}00242\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ abscisse:\ 9}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00243}00243\ \textcolor{comment}{\ \ \ \ \ \ \ \ grille:}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00244}00244\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ ...}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00245}00245\ \textcolor{comment}{\ \ \ \ \ */}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00246}00246\ \ \ \ \ ifstream\ ifs;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00247}00247\ \ \ \ \ ifs.open(nomFichier);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00248}00248\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ifs.is\_open())}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00249}00249\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00250}00250\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}le\ fichier\ existe\ pas\ "{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00251}00251\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00252}00252\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00253}00253\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00254}00254\ \ \ \ \ \textcolor{keywordtype}{string}\ ligneCourante;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00255}00255\ \ \ \ \ \textcolor{comment}{//\ nbr\ ligne}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00256}00256\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbrL;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00257}00257\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{recupUnsignedNbrDepuisLigne}}(nbrL,\ ifs\ ,\ \textcolor{stringliteral}{"{}nbLignes"{}}))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00258}00258\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00259}00259\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00260}00260\ \ \ \ \ \textcolor{comment}{//\ nbr\ colonnes}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00261}00261\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbrC;}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00262}00262\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{recupUnsignedNbrDepuisLigne}}(nbrC,\ ifs\ ,\ \textcolor{stringliteral}{"{}nbColonnes"{}}))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00263}00263\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00264}00264\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00265}00265\ \ \ \ \ \textcolor{comment}{//\ joueur}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00266}00266\ \ \ \ \ getline(ifs,\ ligneCourante);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00267}00267\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}joueur"{}},\ ligneCourante)\ ||\ !\mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{recupUnePosition}}(posJoueur,\ ifs))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00268}00268\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00269}00269\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00270}00270\ \ \ \ \ \textcolor{comment}{//\ drapeau}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00271}00271\ \ \ \ \ getline(ifs,\ ligneCourante);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00272}00272\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}drapeau"{}},\ ligneCourante)\ ||\ !\mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{recupUnePosition}}(posDrapeau,\ ifs))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00273}00273\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00274}00274\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00275}00275\ \ \ \ \ \textcolor{comment}{//\ grille\ chargement}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00276}00276\ \ \ \ \ getline(ifs,\ ligneCourante);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00277}00277\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}grille"{}},\ ligneCourante))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00278}00278\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00279}00279\ \ \ \ \ initMatVide(mat,nbrL,nbrC);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00280}00280\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6}{rempliMat}}(nbrL,\ nbrC,\ ifs,\ mat,\ \ params))}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00281}00281\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00282}00282\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00283}00283\ \ \ \ \ \textcolor{comment}{//\ placement\ du\ joueur}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00284}00284\ \ \ \ \ \textcolor{comment}{//vérification\ de\ la\ position}}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00285}00285\ \ \ \ \ \mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{placerUnElementDansMat}}(mat,\ posJoueur,\ params.symboleJoueur);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00286}00286\ \ \ \ \ \mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{placerUnElementDansMat}}(mat,\ posDrapeau,\ params.symboleDrapeau);}
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00287}00287\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00288}00288\ \ \ \ \ ifs.close();}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00109}\mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{00109}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{placerUnElementDansMat}}(matrice2D\ \&\ mat,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structposition}{position}}\ \&\ posElem,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ symbol)}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00110}00110\ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00111}00111\ \ \ \ \ \textcolor{keywordflow}{if}\ (\ (posElem.ordonnee\ >\ mat.size())\ ||\ (posElem.abscisse\ >\ mat[0].size())\ )\ \textcolor{comment}{//\ utilisation\ de\ mat[0]\ car\ il\ devrait\ y\ avoir\ au\ moins\ 1x1}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00112}00112\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}le\ fichier\ est\ corrompu"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00114}00114\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00115}00115\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00117}00117\ \ \ \ \ mat[posElem.ordonnee][posElem.abscisse]\ =\ symbol;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00118}00118\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00119}00119\ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00129}\mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{00129}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{recupUnePosition}}(\mbox{\hyperlink{structposition}{position}}\ \&\ pos,ifstream\ \&\ ifs)}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00130}00130\ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00131}00131\ \ \ \ \ \textcolor{keywordtype}{string}\ ligne;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00132}00132\ \ \ \ \ \textcolor{comment}{//\ on\ peut\ pas\ utiliser\ recupUnsignedNbrDepuisLigne\ car\ il\ prend\ un\ ifs\ pour\ récup\ la\ prochaine\ ligne\ donc\ pas\ compatible}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00133}00133\ \ \ \ \ getline(ifs,\ ligne);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00134}00134\ \ \ \ \ \textcolor{comment}{//\ vérification}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00135}00135\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}\ \ ordonnee"{}},\ ligne))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00136}00136\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00137}00137\ \ \ \ \ pos.ordonnee\ =\ stoi(ligne.substr(ligne.find(\textcolor{charliteral}{':'})+2));}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00139}00139\ \ \ \ \ getline(ifs,\ ligne);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00140}00140\ \ \ \ \ \textcolor{comment}{//\ vérification}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00141}00141\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}\ \ abscisse"{}},\ ligne))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00142}00142\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00143}00143\ \ \ \ \ pos.abscisse\ =\ stoi(ligne.substr(ligne.find(\textcolor{charliteral}{':'})+2));}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00144}00144\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00145}00145\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00146}00146\ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00156}\mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{00156}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{recupUnsignedNbrDepuisLigne}}(\textcolor{keywordtype}{unsigned}\ \&\ n,ifstream\ \&\ ifs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ prefix)}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00157}00157\ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00158}00158\ \ \ \ \ \textcolor{keywordtype}{string}\ ligne;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00159}00159\ \ \ \ \ getline(ifs,\ ligne);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00160}00160\ \ \ \ \ \textcolor{comment}{//\ vérification}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00161}00161\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(prefix,\ ligne))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00162}00162\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00163}00163\ \ \ \ \ n\ =\ unsigned(stoi(ligne.substr(ligne.find(\textcolor{charliteral}{':'})+2)));\ \textcolor{comment}{//\ >\ 0}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00165}00165\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00166}00166\ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00179}\mbox{\hyperlink{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6}{00179}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6}{rempliMat}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ nbrL,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ nbrC,ifstream\ \&\ ifs,\ matrice2D\ \&\ mat,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00180}00180\ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00181}00181\ \ \ \ \ \textcolor{keywordtype}{string}\ ligne;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00182}00182\ \ \ \ \ getline(ifs,\ ligne);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00183}00183\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ i\ (0);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00184}00184\ \ \ \ \ \textcolor{keywordflow}{for}\ (;\ (i\ <\ nbrL\ \&\&\ !ifs.eof()\ \&\&\ ligne.size()\ ==\ nbrC+2)\ ;\ ++i\ )\ \textcolor{comment}{//\ +2\ car\ on\ substr\ après\ pour\ éviter\ faire\ plusieurs\ fois}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00185}00185\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00186}00186\ \ \ \ \ \ \ \ \ \textcolor{comment}{//cout\ <<\ i\ <<\ ligne\ <<\ endl;}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00187}00187\ \ \ \ \ \ \ \ \ ligne\ =\ ligne.substr(2);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00188}00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ j\ (0)\ ;\ j\ <\ nbrC\ ;\ ++j)}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00189}00189\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ligne[j]\ ==\ \textcolor{charliteral}{'\#'})}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mat[i][j]\ =\ params.symboleMur;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00192}00192\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \ \textcolor{comment}{//\ on\ prend\ en\ compte\ tt\ le\ reste\ comme\ vide\ on\ va\ pas\ faire\ une\ erreur\ pour\ ça}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mat[i][j]\ =\ params.symboleVide;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00194}00194\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00195}00195\ \ \ \ \ \ \ \ \ getline(ifs,\ ligne);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00196}00196\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00197}00197\ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ !=\ nbrL)\ \ \textcolor{comment}{//\ si\ on\ arrive\ à\ la\ fin\ de\ la\ boucle\ c'est\ que\ tt\ va\ bien}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00198}00198\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00199}00199\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}le\ fichier\ est\ corrompu"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00200}00200\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00201}00201\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00202}00202\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00203}00203\ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00204}00204\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00227}\mbox{\hyperlink{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}{00227}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}{initJeuFichier}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier,}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00228}00228\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matrice2D\ \&\ mat,}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00229}00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ \&\ posJoueur,}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00230}00230\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ \&\ posDrapeau,}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00232}00232\ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00233}00233\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00234}00234\ \textcolor{comment}{\ \ \ \ \ *\ va\ initialiser\ si\ on\ a\ les\ bon\ nom\ (ex:\ si\ <JOueur>\ au\ lieu\ de\ <joueur:>\ on\ accepte\ pas).}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00235}00235\ \textcolor{comment}{\ \ \ \ \ *\ les\ bon\ espacement\ avant\ et\ après\ le\ ':'\ qui\ est\ le\ caratere\ de\ séparation,\ et\ bon\ type\ (évite\ pas\ trop\ les\ négatif)}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00236}00236\ \textcolor{comment}{\ \ \ \ \ *\ il\ faut\ garder\ l'ordre\ sans\ sauter\ de\ ligne\ :}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00237}00237\ \textcolor{comment}{\ \ \ \ \ *\ \ nbLignes:\ 7}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00238}00238\ \textcolor{comment}{\ \ \ \ \ \ \ \ nbColonnes:\ 11}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00239}00239\ \textcolor{comment}{\ \ \ \ \ \ \ \ joueur:}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00240}00240\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ ordonnee:\ 1}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00241}00241\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ abscisse:\ 1}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00242}00242\ \textcolor{comment}{\ \ \ \ \ \ \ \ drapeau:}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00243}00243\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ ordonnee:\ 5}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00244}00244\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ abscisse:\ 9}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00245}00245\ \textcolor{comment}{\ \ \ \ \ \ \ \ grille:}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00246}00246\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ ...}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00247}00247\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00248}00248\ \ \ \ \ ifstream\ ifs;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00249}00249\ \ \ \ \ ifs.open(nomFichier);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00250}00250\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ifs.is\_open())}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00251}00251\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00252}00252\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}le\ fichier\ existe\ pas\ "{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00253}00253\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00254}00254\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00255}00255\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00256}00256\ \ \ \ \ \textcolor{keywordtype}{string}\ ligneCourante;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00257}00257\ \ \ \ \ \textcolor{comment}{//\ nbr\ ligne}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00258}00258\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbrL;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00259}00259\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{recupUnsignedNbrDepuisLigne}}(nbrL,\ ifs\ ,\ \textcolor{stringliteral}{"{}nbLignes"{}}))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00260}00260\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00261}00261\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00262}00262\ \ \ \ \ \textcolor{comment}{//\ nbr\ colonnes}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00263}00263\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbrC;}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00264}00264\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{recupUnsignedNbrDepuisLigne}}(nbrC,\ ifs\ ,\ \textcolor{stringliteral}{"{}nbColonnes"{}}))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00265}00265\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00266}00266\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00267}00267\ \ \ \ \ \textcolor{comment}{//\ joueur}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00268}00268\ \ \ \ \ getline(ifs,\ ligneCourante);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00269}00269\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}joueur"{}},\ ligneCourante)\ ||\ !\mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{recupUnePosition}}(posJoueur,\ ifs))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00270}00270\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00271}00271\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00272}00272\ \ \ \ \ \textcolor{comment}{//\ drapeau}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00273}00273\ \ \ \ \ getline(ifs,\ ligneCourante);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00274}00274\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}drapeau"{}},\ ligneCourante)\ ||\ !\mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{recupUnePosition}}(posDrapeau,\ ifs))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00275}00275\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00276}00276\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00277}00277\ \ \ \ \ \textcolor{comment}{//\ grille\ chargement}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00278}00278\ \ \ \ \ getline(ifs,\ ligneCourante);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00279}00279\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}grille"{}},\ ligneCourante))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00280}00280\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00281}00281\ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_aa87f0d77a04fa424a62edd4a9ea38eb4}{initMatVide}}(mat,nbrL,nbrC);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00282}00282\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6}{rempliMat}}(nbrL,\ nbrC,\ ifs,\ mat,\ \ params))}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00283}00283\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00284}00284\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00285}00285\ \ \ \ \ \textcolor{comment}{//\ placement\ du\ joueur}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00286}00286\ \ \ \ \ \textcolor{comment}{//vérification\ de\ la\ position}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00287}00287\ \ \ \ \ \mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{placerUnElementDansMat}}(mat,\ posJoueur,\ params.symboleJoueur);}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00288}00288\ \ \ \ \ \mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{placerUnElementDansMat}}(mat,\ posDrapeau,\ params.symboleDrapeau);}
 \DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00289}00289\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00290}00290\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00290}00290\ \ \ \ \ ifs.close();}
 \DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00291}00291\ }
-\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00292}00292\ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00292}00292\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
 \DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00293}00293\ }
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00294}00294\ \}}
+\DoxyCodeLine{\Hypertarget{labyrinthe_8cpp_source_l00295}00295\ }
 
 \end{DoxyCode}

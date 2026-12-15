@@ -35,6 +35,9 @@ const char kToucheGaucheDefaut = 'q';
 const char kToucheDroiteDefaut = 'd';
 const char kToucheSelectDefaut = 'h';
 
+const unsigned kNbrLigneDefaut = 1;
+const unsigned kNbrColonneDefaut = 1;
+
 const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi
 
 const vector<string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};

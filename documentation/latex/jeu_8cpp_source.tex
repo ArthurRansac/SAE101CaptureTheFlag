@@ -16,231 +16,298 @@
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00018}00018\ }
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00019}00019\ \textcolor{keyword}{using\ namespace\ }std;}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00020}00020\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00021}00021\ \textcolor{keywordtype}{void}\ bougeJeton\ (matrice2D\ \&\ mat,\ \textcolor{keywordtype}{char}\ deplacement,\ \mbox{\hyperlink{structposition}{position}}\ \&\ pos,\ ushort\ \&\ nbCoup,\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00022}00022\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{comment}{//\ on\ a\ 4\ cas}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00024}00024\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (deplacement\ ==\ params.toucheHaut)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00026}00026\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pos.ordonnee\ >\ 0\ \&\&\ (mat[pos.ordonnee-\/1][pos.abscisse]\ !=\ params.symboleMur)\ )}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \ \ \ \ actualiseJoueur(mat,\ pos,\ 0,\ -\/1,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \ \ \ \ ++nbCoup;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00032}00032\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00033}00033\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00034}00034\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (deplacement\ ==\ params.toucheBas)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00035}00035\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pos.ordonnee\ <\ mat.size()-\/1\ \&\&\ (mat[pos.ordonnee+1][pos.abscisse]\ !=\ params.symboleMur)\ )}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ actualiseJoueur(mat,\ pos,\ 0,\ 1,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ ++nbCoup;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00041}00041\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (deplacement\ ==\ params.toucheGauche)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00043}00043\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pos.abscisse\ >\ 0\ \&\&\ (mat[pos.ordonnee][pos.abscisse-\/1]\ !=\ params.symboleMur)\ )}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \ \ \ \ actualiseJoueur(mat,\ pos,\ -\/1,\ 0,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \ \ \ \ ++nbCoup;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00049}00049\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00050}00050\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (deplacement\ ==\ params.toucheDroite)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00051}00051\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pos.abscisse\ <\ mat[0].size()-\/1\ \&\&\ (mat[pos.ordonnee][pos.abscisse+1]\ !=\ params.symboleMur)\ )}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ actualiseJoueur(mat,\ pos,\ 1,\ 0,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ ++nbCoup;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00057}00057\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00058}00058\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00059}00059\ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00060}00060\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00061}00061\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00062}00062\ \textcolor{keywordtype}{void}\ initMatVide\ (matrice2D\ \&\ mat,\ \textcolor{keywordtype}{unsigned}\ nbLigne,\ \textcolor{keywordtype}{unsigned}\ nbColumn\ )}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00063}00063\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00064}00064\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00065}00065\ \ \ \ \ \textcolor{comment}{//\ initialisation\ vide}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00066}00066\ \ \ \ \ mat.resize(nbLigne);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{for}\ (\ \textcolor{keywordtype}{unsigned}\ i\ =\ 0;\ i\ <\ mat.size()\ ;\ i\ =\ i\ +\ 1)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00068}00068\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ mat[i].resize(nbColumn);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00070}00070\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00071}00071\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00031}\mbox{\hyperlink{jeu_8cpp_a3a58da195642ab0598cff8cbdfffd7b5}{00031}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_a3a58da195642ab0598cff8cbdfffd7b5}{bougeJeton}}\ (matrice2D\ \&\ mat,\ \textcolor{keywordtype}{char}\ deplacement,\ \mbox{\hyperlink{structposition}{position}}\ \&\ posJoueur,\ ushort\ \&\ nbCoup,\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ \textcolor{keywordtype}{unsigned}\ \&\ compteurCoup)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00032}00032\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00033}00033\ \ \ \ \ \textcolor{comment}{//\ on\ a\ 4\ cas}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00035}00035\ \ \ \ \ \textcolor{keywordflow}{if}\ (deplacement\ ==\ params.toucheHaut)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00036}00036\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (posJoueur.ordonnee\ >\ 0\ \&\&\ (mat[posJoueur.ordonnee-\/1][posJoueur.abscisse]\ !=\ params.symboleMur)\ )}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_abcc34c3d2bd3ff1130fbba1e880e3a2b}{actualiseJoueur}}(mat,\ posJoueur,\ 0,\ -\/1,\ params);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ ++nbCoup;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \ \ \ \ ++compteurCoup;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00042}00042\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00044}00044\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00045}00045\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (deplacement\ ==\ params.toucheBas)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00046}00046\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (posJoueur.ordonnee\ <\ mat.size()-\/1\ \&\&\ (mat[posJoueur.ordonnee+1][posJoueur.abscisse]\ !=\ params.symboleMur)\ )}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_abcc34c3d2bd3ff1130fbba1e880e3a2b}{actualiseJoueur}}(mat,\ posJoueur,\ 0,\ 1,\ params);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \ \ \ \ ++nbCoup;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \ \ \ \ ++compteurCoup;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00054}00054\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00055}00055\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (deplacement\ ==\ params.toucheGauche)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00056}00056\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (posJoueur.abscisse\ >\ 0\ \&\&\ (mat[posJoueur.ordonnee][posJoueur.abscisse-\/1]\ !=\ params.symboleMur)\ )}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_abcc34c3d2bd3ff1130fbba1e880e3a2b}{actualiseJoueur}}(mat,\ posJoueur,\ -\/1,\ 0,\ params);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ ++nbCoup;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ ++compteurCoup;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00064}00064\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00065}00065\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (deplacement\ ==\ params.toucheDroite)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00066}00066\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (posJoueur.abscisse\ <\ mat[0].size()-\/1\ \&\&\ (mat[posJoueur.ordonnee][posJoueur.abscisse+1]\ !=\ params.symboleMur)\ )}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_abcc34c3d2bd3ff1130fbba1e880e3a2b}{actualiseJoueur}}(mat,\ posJoueur,\ 1,\ 0,\ params);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ ++nbCoup;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ ++compteurCoup;}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00072}00072\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00073}00073\ \textcolor{keywordtype}{void}\ initMat\ (matrice2D\ \&\ mat,\ \textcolor{keywordtype}{unsigned}\ nbLigne,\ \textcolor{keywordtype}{unsigned}\ nbColumn,}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ \&\ positionJoueur,\ \mbox{\hyperlink{structposition}{position}}\ \&\ posDrapeau,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00075}00075\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00074}00074\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00076}00076\ \}}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00077}00077\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00078}00078\ \ \ \ \ initMatVide(mat,\ nbLigne,\ nbColumn);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00079}00079\ \ \ \ \ \mbox{\hyperlink{labyrinthe_8cpp_a19d7fa1c5cd467374ba3ed7259ff04bf}{genererLabyrinthe}}(mat,\ nbLigne,\ nbColumn,\ posDrapeau,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00080}00080\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00081}00081\ \ \ \ \ positionJoueur.abscisse\ =\ nbColumn-\/1;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00082}00082\ \ \ \ \ positionJoueur.ordonnee\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00083}00083\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00084}00084\ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00085}00085\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00086}00086\ \textcolor{keywordtype}{void}\ actualiseJoueur(matrice2D\ \&\ mat,\ \mbox{\hyperlink{structposition}{position}}\ \&\ pos,\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00087}00087\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00088}00088\ \ \ \ \ mat[pos.ordonnee][pos.abscisse]\ =\ params.symboleVide;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00089}00089\ \ \ \ \ pos.ordonnee\ +=\ y;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00090}00090\ \ \ \ \ pos.abscisse\ +=\ x;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00091}00091\ \ \ \ \ mat[pos.ordonnee][pos.abscisse]\ =\ params.symboleJoueur;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00092}00092\ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00093}00093\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00094}00094\ \textcolor{keywordtype}{bool}\ operator==(\textcolor{keyword}{const}\ \mbox{\hyperlink{structposition}{position}}\ \&\ p1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structposition}{position}}\ \&\ p2)\{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00095}00095\ \ \ \ \ \textcolor{keywordflow}{return}\ p1.abscisse==p2.abscisse\ \&\&\ p1.ordonnee==p2.ordonnee;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00096}00096\ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00097}00097\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00098}00098\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00099}00099\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00100}00100\ map<string,\ char>\ chargerConfigYAML\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier,}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ map<string,\ char>\ \&\ configDefaut)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00102}00102\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00103}00103\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00104}00104\ \ \ \ \ map<string,\ char>\ configResult\ =\ configDefaut;\ \textcolor{comment}{//\ semble\ bien\ créer\ une\ copie}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00105}00105\ \ \ \ \ ifstream\ ifs;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00106}00106\ \ \ \ \ ifs.open(nomFichier);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00084}\mbox{\hyperlink{jeu_8cpp_aa87f0d77a04fa424a62edd4a9ea38eb4}{00084}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_aa87f0d77a04fa424a62edd4a9ea38eb4}{initMatVide}}\ (matrice2D\ \&\ mat,\ \textcolor{keywordtype}{unsigned}\ nbLigne,\ \textcolor{keywordtype}{unsigned}\ nbColumn\ )}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00085}00085\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00087}00087\ \ \ \ \ \textcolor{comment}{//\ initialisation\ vide}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00088}00088\ \ \ \ \ mat.resize(nbLigne);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00089}00089\ \ \ \ \ \textcolor{keywordflow}{for}\ (\ \textcolor{keywordtype}{unsigned}\ i\ =\ 0;\ i\ <\ mat.size()\ ;\ i\ =\ i\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00090}00090\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00091}00091\ \ \ \ \ \ \ \ \ mat[i].resize(nbColumn);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00092}00092\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00093}00093\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00104}\mbox{\hyperlink{jeu_8cpp_a7dfc45381af34b98e171a35a3fcbdb71}{00104}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_a7dfc45381af34b98e171a35a3fcbdb71}{initMat}}\ (matrice2D\ \&\ mat,\ \textcolor{keywordtype}{unsigned}\ nbLigne,\ \textcolor{keywordtype}{unsigned}\ nbColumn,}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ \&\ positionJoueur,\ \mbox{\hyperlink{structposition}{position}}\ \&\ posDrapeau,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00106}00106\ \{}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00107}00107\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00108}00108\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ifs.is\_open())}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00109}00109\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00110}00110\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}erreur\ le\ fichier\ existe\ pas"{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00111}00111\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ configResult;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00112}00112\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00113}00113\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00114}00114\ \ \ \ \ \textcolor{keywordflow}{for}\ (\ ;!ifs.eof()\ ;)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00115}00115\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00109}00109\ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_aa87f0d77a04fa424a62edd4a9ea38eb4}{initMatVide}}(mat,\ nbLigne,\ nbColumn);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00110}00110\ \ \ \ \ \mbox{\hyperlink{labyrinthe_8cpp_a19d7fa1c5cd467374ba3ed7259ff04bf}{genererLabyrinthe}}(mat,\ nbLigne,\ nbColumn,\ posDrapeau,\ params);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00112}00112\ \ \ \ \ positionJoueur.abscisse\ =\ nbColumn-\/1;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00113}00113\ \ \ \ \ positionJoueur.ordonnee\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00115}00115\ \}}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00116}00116\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ line;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00118}00118\ \ \ \ \ \ \ \ \ getline(ifs,\ line);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ partie\ pour\ séparer\ cle\ valeur}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!ifs.eof())}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ cle;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ valeur;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ c\ :\ line)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00125}00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cle\ +=\ c;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00126}00126\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ sachant\ que\ valeur\ est\ un\ char}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00127}00127\ \ \ \ \ \ \ \ \ \ \ \ \ cle.resize(cle.size()-\/3);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00128}00128\ \ \ \ \ \ \ \ \ \ \ \ \ valeur\ =\ char(line[line.size()-\/1]);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00129}00129\ \ \ \ \ \ \ \ \ \ \ \ \ configResult[cle]\ =\ valeur;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00130}00130\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00131}00131\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00132}00132\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00126}\mbox{\hyperlink{jeu_8cpp_abcc34c3d2bd3ff1130fbba1e880e3a2b}{00126}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_abcc34c3d2bd3ff1130fbba1e880e3a2b}{actualiseJoueur}}(matrice2D\ \&\ mat,\ \mbox{\hyperlink{structposition}{position}}\ \&\ posJoueur,\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00127}00127\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00128}00128\ \ \ \ \ mat[posJoueur.ordonnee][posJoueur.abscisse]\ =\ params.symboleVide;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00129}00129\ \ \ \ \ posJoueur.ordonnee\ +=\ y;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00130}00130\ \ \ \ \ posJoueur.abscisse\ +=\ x;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00131}00131\ \ \ \ \ mat[posJoueur.ordonnee][posJoueur.abscisse]\ =\ params.symboleJoueur;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00132}00132\ \}}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00133}00133\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00134}00134\ \ \ \ \ \textcolor{keywordflow}{return}\ configResult;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00135}00135\ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00136}00136\ \textcolor{preprocessor}{\#include\ <iostream>}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00137}00137\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00138}00138\ \textcolor{keywordtype}{void}\ initParams\ (\mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichierConfig)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00139}00139\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00140}00140\ \ \ \ \ map\ <string,\ char>\ config;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00141}00141\ \ \ \ \ config\ =\ chargerConfigYAML(nomFichierConfig,\ kConfigDefaut);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00142}00142\ \ \ \ \ params.toucheHaut\ =\ config[\textcolor{stringliteral}{"{}toucheHaut"{}}];}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00143}00143\ \ \ \ \ params.toucheBas\ =\ config[\textcolor{stringliteral}{"{}toucheBas"{}}];}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00144}00144\ \ \ \ \ params.toucheGauche\ =\ config[\textcolor{stringliteral}{"{}toucheGauche"{}}];}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00145}00145\ \ \ \ \ params.toucheDroite\ =\ config[\textcolor{stringliteral}{"{}toucheDroite"{}}];}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00146}00146\ \ \ \ \ params.symboleJoueur\ =\ config[\textcolor{stringliteral}{"{}symboleJoueur"{}}];}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00147}00147\ \ \ \ \ params.symboleDrapeau\ =\ config[\textcolor{stringliteral}{"{}symboleDrapeau"{}}];}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00148}00148\ \ \ \ \ params.toucheSelect\ =\ config[\textcolor{stringliteral}{"{}toucheSelect"{}}];}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00149}00149\ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00150}00150\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00151}00151\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00152}00152\ \textcolor{keywordtype}{void}\ LancerModeAleatoire(\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00140}\mbox{\hyperlink{jeu_8cpp_a0f0eff3a4520a4bb6c5f5fa8edf6eccd}{00140}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{jeu_8cpp_a0f0eff3a4520a4bb6c5f5fa8edf6eccd}{operator==}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structposition}{position}}\ \&\ p1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structposition}{position}}\ \&\ p2)\{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00141}00141\ \ \ \ \ \textcolor{keywordflow}{return}\ p1.abscisse==p2.abscisse\ \&\&\ p1.ordonnee==p2.ordonnee;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00142}00142\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00144}00144\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00151}\mbox{\hyperlink{jeu_8cpp_adb198392209d076240097620e3443ae3}{00151}}\ map<string,\ char>\ \mbox{\hyperlink{jeu_8cpp_adb198392209d076240097620e3443ae3}{chargerConfigYAML}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier,}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ map<string,\ char>\ \&\ configDefaut)}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00153}00153\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00154}00154\ \ \ \ \ couleurPolice\ (kNoir);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00155}00155\ \ \ \ \ couleurFond(kBlanc);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00156}00156\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00157}00157\ \ \ \ \ matrice2D\ mat;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00158}00158\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ joueur;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00159}00159\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ drapeau;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00160}00160\ \ \ \ \ ushort\ nbCoups\ (0);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00161}00161\ \ \ \ \ \textcolor{comment}{//\ choix}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00162}00162\ \ \ \ \ \textcolor{keywordtype}{string}\ niveau;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00163}00163\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00164}00164\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbrL;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00165}00165\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbrC;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00166}00166\ \ \ \ \ \textcolor{keywordtype}{string}\ Tmp;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00154}00154\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00155}00155\ \ \ \ \ map<string,\ char>\ configResult\ =\ configDefaut;\ \textcolor{comment}{//\ semble\ bien\ créer\ une\ copie}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00156}00156\ \ \ \ \ ifstream\ ifs;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00157}00157\ \ \ \ \ ifs.open(nomFichier);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00158}00158\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00159}00159\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ifs.is\_open())}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00160}00160\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00161}00161\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}erreur\ le\ fichier\ existe\ pas"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00162}00162\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ configResult;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00163}00163\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00165}00165\ \ \ \ \ \textcolor{keywordflow}{for}\ (\ ;!ifs.eof()\ ;)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00166}00166\ \ \ \ \ \{}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00167}00167\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00168}00168\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}donner\ le\ nbr\ de\ ligne(impaire):"{}};}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00169}00169\ \ \ \ \ \textcolor{keywordflow}{for}\ (cin\ >>\ Tmp;!\mbox{\hyperlink{predicat_8cpp_ac7c396ad5668bff1b8618b841885376c}{isStringDigit}}(Tmp)\ ||\ unsigned(stoi(Tmp))\%2!=1;\ cin\ >>\ Tmp)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}faut\ donner\ un\ nbr\ impaire\ enft"{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00171}00171\ \ \ \ \ nbrL\ =\ unsigned(stoi(Tmp));}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00172}00172\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00173}00173\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}donner\ le\ nbr\ de\ colonne(impaire):"{}};}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00174}00174\ \ \ \ \ \textcolor{keywordflow}{for}\ (cin\ >>\ Tmp;!\mbox{\hyperlink{predicat_8cpp_ac7c396ad5668bff1b8618b841885376c}{isStringDigit}}(Tmp)\ ||\ unsigned(stoi(Tmp))\%2!=1;\ cin\ >>\ Tmp)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00175}00175\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}faut\ donner\ un\ nbr\ impaire\ enft"{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00176}00176\ \ \ \ \ nbrC\ =\ unsigned(stoi(Tmp));}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00177}00177\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00178}00178\ \ \ \ \ initMat(mat,\ nbrL,\ nbrC,\ joueur,\ drapeau,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00179}00179\ \ \ \ \ niveau\ =\ \textcolor{stringliteral}{"{}rand"{}}\ +\ to\_string(nbrC)\ +\ \textcolor{charliteral}{'x'}\ +\ to\_string(nbrL);\ \textcolor{comment}{//\ utilisation\ de\ to\_string\ pour\ la\ concaténation\ https://en.cppreference.com/cpp/string/basic\_string/to\_string}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00180}00180\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00181}00181\ \ \ \ \ \textcolor{comment}{//\ lancement\ du\ jeu\ en\ fonction\ du\ mode\ later\ car\ en\ aléatoire\ ptetre\ on\ aura\ plusieur\ sous\ mode\ à\ voir.}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00182}00182\ \ \ \ \ LancementJeuOriginal(mat,joueur,drapeau,\ nbCoups,\ niveau,params,\ ListeScores);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00183}00183\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00184}00184\ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00185}00185\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00186}00186\ \textcolor{keywordtype}{void}\ LancerModeDepuisFichier(\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00187}00187\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00188}00188\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00189}00189\ \ \ \ \ couleurPolice\ (kNoir);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00190}00190\ \ \ \ \ couleurFond(kBlanc);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00191}00191\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00192}00192\ \ \ \ \ matrice2D\ mat;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00193}00193\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ joueur;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00194}00194\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ drapeau;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00195}00195\ \ \ \ \ ushort\ nbCoups\ (0);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00196}00196\ \ \ \ \ \textcolor{comment}{//\ choix}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00197}00197\ \ \ \ \ \textcolor{keywordtype}{string}\ niveau;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00198}00198\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00199}00199\ \ \ \ \ clearScreen();}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00200}00200\ \ \ \ \ \textcolor{keywordtype}{bool}\ loadSucces\ =\ \textcolor{keyword}{false};}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00201}00201\ \ \ \ \ \textcolor{keywordflow}{for}\ (;!loadSucces;)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00202}00202\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00203}00203\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ nomFichier;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00204}00204\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}donner\ le\ nom\ du\ fichier\ pour\ le\ load:"{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00205}00205\ \ \ \ \ \ \ \ \ cin\ >>\ nomFichier;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00206}00206\ \ \ \ \ \ \ \ \ loadSucces\ =\ \mbox{\hyperlink{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}{initJeuFichier}}(nomFichier,\ mat,\ joueur,\ drapeau,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00207}00207\ \ \ \ \ \ \ \ \ niveau\ =\ nomFichier;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00208}00208\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00209}00209\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00210}00210\ \ \ \ \ \textcolor{comment}{//\ lancement\ du\ jeu\ en\ fonction\ du\ mode\ later\ car\ en\ aléatoire\ ptetre\ on\ aura\ plusieur\ mode\ à\ voir.}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00211}00211\ \ \ \ \ LancementJeuOriginal(mat,joueur,drapeau,\ nbCoups,\ niveau,params,\ ListeScores);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00212}00212\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00213}00213\ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00214}00214\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00215}00215\ \textcolor{keywordtype}{void}\ LancementJeuOriginal(matrice2D\ \&\ mat,\mbox{\hyperlink{structposition}{position}}\ \&\ joueur,\ \mbox{\hyperlink{structposition}{position}}\ \&\ drapeau,\ ushort\ \&\ nbCoups,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ niveau,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00216}00216\ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00217}00217\ \ \ \ \ clearScreen();}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00218}00218\ \ \ \ \ afficheMatrice2D(mat,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00219}00219\ \ \ \ \ \textcolor{keywordflow}{for}\ (;!(joueur\ ==\ drapeau);)}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00220}00220\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00221}00221\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c\ =\mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{getch}}();}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00222}00222\ \ \ \ \ \ \ \ \ bougeJeton(mat,c\ ,joueur,\ nbCoups,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00223}00223\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00224}00224\ \ \ \ \ \ \ \ \ clearScreen();}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00225}00225\ \ \ \ \ \ \ \ \ afficheMatrice2D(mat,\ params);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00226}00226\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}nb\ coup:\ "{}}\ <<\ nbCoups\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00227}00227\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00228}00228\ \ \ \ \ clearScreen();}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00229}00229\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}gagné"{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00230}00230\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00231}00231\ \ \ \ \ \textcolor{comment}{//\ part\ score}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00232}00232\ \ \ \ \ \textcolor{keywordtype}{string}\ pseudo;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00233}00233\ \ \ \ \ \textcolor{comment}{//\ il\ faut\ une\ gestion\ du\ pseudo\ pour\ éviter\ aussi\ une\ taille\ trop\ grande}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00234}00234\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}donner\ un\ pseudo(sans\ espace):"{}}\ <<\ endl;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00235}00235\ \ \ \ \ cin\ >>\ pseudo;}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00236}00236\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00237}00237\ \ \ \ \ \textcolor{comment}{//\ ajouter\ le\ nouveau\ score}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00238}00238\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a8a3f69f7d6deecd20b12011ecded24cd}{ajouterScore}}(ListeScores,\ \mbox{\hyperlink{structscore}{score}}\{pseudo,\ nbCoups,\ niveau\});}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00239}00239\ \ \ \ \ \textcolor{comment}{//\ trier\ la\ listeScores\ et\ la\ resize\ à\ 10}}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00240}00240\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00241}00241\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_ab64efadec9b2a9dbdc93d8a8010e2c3f}{triListeScore}}(ListeScores);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ line;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00169}00169\ \ \ \ \ \ \ \ \ getline(ifs,\ line);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ partie\ pour\ séparer\ cle\ valeur}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00171}00171\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!ifs.eof())}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00172}00172\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00173}00173\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ cle;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00174}00174\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ valeur;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00175}00175\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ c\ :\ line)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00176}00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cle\ +=\ c;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00177}00177\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ sachant\ que\ valeur\ est\ un\ char}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00178}00178\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (cle.size()>=3)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00180}00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cle.resize(cle.size()-\/3);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00181}00181\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ valeur\ =\ char(line[line.size()-\/1]);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00182}00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ configResult[cle]\ =\ valeur;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00183}00183\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00184}00184\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00185}00185\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00187}00187\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00188}00188\ \ \ \ \ \textcolor{keywordflow}{return}\ configResult;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00189}00189\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00190}00190\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00196}\mbox{\hyperlink{jeu_8cpp_ae64de15868ef908a32d7c3cfd73db125}{00196}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_ae64de15868ef908a32d7c3cfd73db125}{initParams}}\ (\mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichierConfig)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00197}00197\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00198}00198\ \ \ \ \ map\ <string,\ char>\ config;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00199}00199\ \ \ \ \ config\ =\ \mbox{\hyperlink{jeu_8cpp_adb198392209d076240097620e3443ae3}{chargerConfigYAML}}(nomFichierConfig,\ kConfigDefaut);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00200}00200\ \ \ \ \ params.toucheHaut\ =\ config[\textcolor{stringliteral}{"{}toucheHaut"{}}];}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00201}00201\ \ \ \ \ params.toucheBas\ =\ config[\textcolor{stringliteral}{"{}toucheBas"{}}];}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00202}00202\ \ \ \ \ params.toucheGauche\ =\ config[\textcolor{stringliteral}{"{}toucheGauche"{}}];}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00203}00203\ \ \ \ \ params.toucheDroite\ =\ config[\textcolor{stringliteral}{"{}toucheDroite"{}}];}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00204}00204\ \ \ \ \ params.symboleJoueur\ =\ config[\textcolor{stringliteral}{"{}symboleJoueur"{}}];}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00205}00205\ \ \ \ \ params.symboleDrapeau\ =\ config[\textcolor{stringliteral}{"{}symboleDrapeau"{}}];}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00206}00206\ \ \ \ \ params.toucheSelect\ =\ config[\textcolor{stringliteral}{"{}toucheSelect"{}}];}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00207}00207\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00208}00208\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00214}\mbox{\hyperlink{jeu_8cpp_a2d583e9aed45a08f12bf766d8179d5d2}{00214}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_a2d583e9aed45a08f12bf766d8179d5d2}{lancerModeAleatoire}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00215}00215\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00216}00216\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}\ (kNoir);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00217}00217\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(kBlanc);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00218}00218\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00219}00219\ \ \ \ \ matrice2D\ mat;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00220}00220\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ joueur;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00221}00221\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ drapeau;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00222}00222\ \ \ \ \ ushort\ nbCoups\ (0);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00223}00223\ \ \ \ \ \textcolor{comment}{//\ choix}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00224}00224\ \ \ \ \ \textcolor{keywordtype}{string}\ niveau;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00225}00225\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00226}00226\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbrL;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00227}00227\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbrC;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00228}00228\ \ \ \ \ \textcolor{keywordtype}{string}\ Tmp;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00229}00229\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00230}00230\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}donner\ le\ nbr\ de\ ligne(impaire):"{}};}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00231}00231\ \ \ \ \ \textcolor{keywordflow}{for}\ (cin\ >>\ Tmp;!\mbox{\hyperlink{predicat_8cpp_ac7c396ad5668bff1b8618b841885376c}{isStringDigit}}(Tmp)\ ||\ unsigned(stoi(Tmp))\%2!=1;\ cin\ >>\ Tmp)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00232}00232\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}faut\ donner\ un\ nbr\ impaire\ enft"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00233}00233\ \ \ \ \ nbrL\ =\ unsigned(stoi(Tmp));}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00234}00234\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00235}00235\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}donner\ le\ nbr\ de\ colonne(impaire):"{}};}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00236}00236\ \ \ \ \ \textcolor{keywordflow}{for}\ (cin\ >>\ Tmp;!\mbox{\hyperlink{predicat_8cpp_ac7c396ad5668bff1b8618b841885376c}{isStringDigit}}(Tmp)\ ||\ unsigned(stoi(Tmp))\%2!=1;\ cin\ >>\ Tmp)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00237}00237\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}faut\ donner\ un\ nbr\ impaire\ enft"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00238}00238\ \ \ \ \ nbrC\ =\ unsigned(stoi(Tmp));}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00239}00239\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00240}00240\ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_a7dfc45381af34b98e171a35a3fcbdb71}{initMat}}(mat,\ nbrL,\ nbrC,\ joueur,\ drapeau,\ params);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00241}00241\ \ \ \ \ niveau\ =\ \textcolor{stringliteral}{"{}rand"{}}\ +\ to\_string(nbrC)\ +\ \textcolor{charliteral}{'x'}\ +\ to\_string(nbrL);\ \textcolor{comment}{//\ utilisation\ de\ to\_string\ pour\ la\ concaténation\ https://en.cppreference.com/cpp/string/basic\_string/to\_string}}
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00242}00242\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00243}00243\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a489e73da3a02d8d4fa0a08ddf805bbc3}{sauvegarderScores}}(\textcolor{stringliteral}{"{}scores.yaml"{}}\ ,ListeScores);}
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00244}00244\ }
-\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00245}00245\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a22652578a517e77aa4a632d02788137b}{afficherTop10}}(ListeScores);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00243}00243\ \ \ \ \ \textcolor{comment}{//\ lancement\ du\ jeu\ en\ fonction\ du\ mode\ later\ car\ en\ aléatoire\ ptetre\ on\ aura\ plusieur\ sous\ mode\ à\ voir.}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00244}00244\ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_a4d6b8a4fef0483a0d377e574e6f51159}{lancementJeuOriginal}}(mat,joueur,drapeau,\ nbCoups,\ niveau,params,\ ListeScores);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00245}00245\ }
 \DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00246}00246\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00247}00247\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00248}00248\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00254}\mbox{\hyperlink{jeu_8cpp_aa2641b18c7d1a12950b81b4adb31e0fe}{00254}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_aa2641b18c7d1a12950b81b4adb31e0fe}{lancerModeCampagne}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00255}00255\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00256}00256\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}\ (kNoir);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00257}00257\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(kBlanc);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00258}00258\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00259}00259\ \ \ \ \ matrice2D\ mat;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00260}00260\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ joueur;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00261}00261\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ drapeau;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00262}00262\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00263}00263\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00264}00264\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00265}00265\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00266}00266\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00267}00267\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier\ :\ TextsNomFichiersCampagne)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00268}00268\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00269}00269\ \ \ \ \ \ \ \ \ ushort\ nbCoups\ (0);\ \textcolor{comment}{//\ on\ reset\ bien\ le\ nombre\ de\ coup\ à\ chaque\ lancement\ de\ niveau}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00270}00270\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00271}00271\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ lancement\ du\ jeu\ en\ fonction\ du\ mode\ later\ car\ en\ aléatoire\ ptetre\ on\ aura\ plusieur\ mode\ à\ voir.}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00272}00272\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}{initJeuFichier}}(nomFichier,\ mat,\ joueur,\ drapeau,\ params))}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00273}00273\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00274}00274\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}le\ fichier\ "{}}\ <<\ nomFichier\ <<\ \textcolor{stringliteral}{"{}\ est\ corrompu"{}}\ <<\ \textcolor{stringliteral}{"{}on\ passe\ au\ prochaine\ niveau\ de\ la\ campagne"{}}\ ;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00275}00275\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00276}00276\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00277}00277\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_a4d6b8a4fef0483a0d377e574e6f51159}{lancementJeuOriginal}}(mat,joueur,drapeau,\ nbCoups,\ nomFichier,params,\ ListeScores);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00278}00278\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00279}00279\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}bien\ joueur\ vous\ avez\ réussi\ la\ campagne"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00280}00280\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00281}00281\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00282}00282\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00283}00283\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00289}\mbox{\hyperlink{jeu_8cpp_a2d6473c86e56e914c5e843ef2c007f52}{00289}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_a2d6473c86e56e914c5e843ef2c007f52}{lancerModeDepuisFichier}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00290}00290\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00291}00291\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00292}00292\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}\ (kNoir);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00293}00293\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(kBlanc);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00294}00294\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00295}00295\ \ \ \ \ matrice2D\ mat;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00296}00296\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ joueur;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00297}00297\ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ drapeau;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00298}00298\ \ \ \ \ ushort\ nbCoups\ (0);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00299}00299\ \ \ \ \ \textcolor{comment}{//\ choix}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00300}00300\ \ \ \ \ \textcolor{keywordtype}{string}\ niveau;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00301}00301\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00302}00302\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00303}00303\ \ \ \ \ \textcolor{keywordtype}{bool}\ loadSucces\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00304}00304\ \ \ \ \ \textcolor{keywordflow}{for}\ (;!loadSucces;)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00305}00305\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00306}00306\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00307}00307\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ nomFichier;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00308}00308\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}donner\ le\ nom\ du\ fichier\ pour\ le\ load:"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00309}00309\ \ \ \ \ \ \ \ \ cin\ >>\ nomFichier;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00310}00310\ \ \ \ \ \ \ \ \ loadSucces\ =\ \mbox{\hyperlink{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}{initJeuFichier}}(nomFichier,\ mat,\ joueur,\ drapeau,\ params);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00311}00311\ \ \ \ \ \ \ \ \ niveau\ =\ nomFichier;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00312}00312\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00313}00313\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00314}00314\ \ \ \ \ \textcolor{comment}{//\ lancement\ du\ jeu\ en\ fonction\ du\ mode\ later\ car\ en\ aléatoire\ ptetre\ on\ aura\ plusieur\ mode\ à\ voir.}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00315}00315\ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_a4d6b8a4fef0483a0d377e574e6f51159}{lancementJeuOriginal}}(mat,joueur,drapeau,\ nbCoups,\ niveau,params,\ ListeScores);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00316}00316\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00317}00317\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00318}00318\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00325}\mbox{\hyperlink{jeu_8cpp_aa2f22642987740ceb2d8571258715cbe}{00325}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_aa2f22642987740ceb2d8571258715cbe}{gestionCycleJourNuit}}(\textcolor{keywordtype}{unsigned}\ \&\ compteurCoup,\ \textcolor{keywordtype}{bool}\ \&\ estJour,\ \textcolor{keywordtype}{unsigned}\ \&\ rayonBrouillardDeGuerre)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00326}00326\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00327}00327\ \ \ \ \ \textcolor{keywordflow}{if}\ (compteurCoup\%10\ ==\ 0)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00328}00328\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00329}00329\ \ \ \ \ \ \ \ \ estJour\ =\ !(estJour\ !=\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00330}00330\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00331}00331\ \ \ \ \ \textcolor{keywordflow}{if}\ (estJour)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00332}00332\ \ \ \ \ \ \ \ \ rayonBrouillardDeGuerre\ =\ 3;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00333}00333\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00334}00334\ \ \ \ \ \ \ \ \ rayonBrouillardDeGuerre\ =\ 1;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00335}00335\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00336}00336\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00348}\mbox{\hyperlink{jeu_8cpp_a32fc6a243bfb0e1a3718e987a78e4582}{00348}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_a32fc6a243bfb0e1a3718e987a78e4582}{afficherUiEtLabyrinthe}}(\textcolor{keyword}{const}\ matrice2D\ \&\ mat,\textcolor{keyword}{const}\ \mbox{\hyperlink{structposition}{position}}\ \&\ joueur,\textcolor{keyword}{const}\ ushort\ \&\ nbCoups,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ niveau,}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00349}00349\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ rayonBrouillardDeGuerre,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ \&\ estJour)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00350}00350\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00351}00351\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}niveau\ :\ "{}}\ <<\ niveau\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00352}00352\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae50edbc737170b716b16a0485638255c}{afficheMatrice2D}}(mat,\ params,\ rayonBrouillardDeGuerre,\ joueur);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00353}00353\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}nb\ coup:\ "{}}\ <<\ nbCoups\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00354}00354\ \ \ \ \ \textcolor{comment}{//cout\ <<\ "{}compteurJourNuit\ :"{}\ <<\ compteurCoup\ <<\ endl;}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00355}00355\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}est\ Jour:\ "{}}\ <<\ estJour\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00356}00356\ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00357}00357\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00367}\mbox{\hyperlink{jeu_8cpp_a4d6b8a4fef0483a0d377e574e6f51159}{00367}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{jeu_8cpp_a4d6b8a4fef0483a0d377e574e6f51159}{lancementJeuOriginal}}(matrice2D\ \&\ mat,\mbox{\hyperlink{structposition}{position}}\ \&\ joueur,\ \mbox{\hyperlink{structposition}{position}}\ \&\ drapeau,\ ushort\ \&\ nbCoups,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ niveau,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00368}00368\ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00369}00369\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ rayonBrouillardDeGuerre\ (3);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00370}00370\ \ \ \ \ \textcolor{keywordtype}{bool}\ estJour\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00371}00371\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00372}00372\ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_a32fc6a243bfb0e1a3718e987a78e4582}{afficherUiEtLabyrinthe}}(mat,\ joueur,\ nbCoups,\ niveau,\ params,\ rayonBrouillardDeGuerre,estJour);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00373}00373\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00374}00374\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00375}00375\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ compteurCoup\ (0);\ \textcolor{comment}{//\ car\ le\ nbCoups\ va\ être\ réduit\ ou\ modifié\ en\ fonction\ de\ pénalités\ donc\ il\ faut\ un\ autre\ compteur}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00376}00376\ \ \ \ \ \textcolor{keywordflow}{for}\ (;!(joueur\ ==\ drapeau);)}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00377}00377\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00378}00378\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00379}00379\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c\ =\mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{getch}}();}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00380}00380\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_a3a58da195642ab0598cff8cbdfffd7b5}{bougeJeton}}(mat,c\ ,joueur,\ nbCoups,\ params,\ compteurCoup);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00381}00381\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_aa2f22642987740ceb2d8571258715cbe}{gestionCycleJourNuit}}(compteurCoup,\ estJour,\ rayonBrouillardDeGuerre);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00382}00382\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00383}00383\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_a32fc6a243bfb0e1a3718e987a78e4582}{afficherUiEtLabyrinthe}}(mat,\ joueur,\ nbCoups,\ niveau,\ params,rayonBrouillardDeGuerre,estJour);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00384}00384\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00385}00385\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00386}00386\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00387}00387\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}gagné"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00388}00388\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00389}00389\ \ \ \ \ \textcolor{comment}{//\ part\ score}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00390}00390\ \ \ \ \ \textcolor{keywordtype}{string}\ pseudo;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00391}00391\ \ \ \ \ \textcolor{comment}{//\ il\ faut\ une\ gestion\ du\ pseudo\ pour\ éviter\ aussi\ une\ taille\ trop\ grande}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00392}00392\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}donner\ un\ pseudo(sans\ espace):"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00393}00393\ \ \ \ \ cin\ >>\ pseudo;}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00394}00394\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00395}00395\ \ \ \ \ \textcolor{comment}{//\ ajouter\ le\ nouveau\ score}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00396}00396\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a8a3f69f7d6deecd20b12011ecded24cd}{ajouterScore}}(ListeScores,\ \mbox{\hyperlink{structscore}{score}}\{pseudo,\ nbCoups,\ niveau\});}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00397}00397\ \ \ \ \ \textcolor{comment}{//\ trier\ la\ listeScores\ et\ la\ resize\ à\ 10}}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00398}00398\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00399}00399\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_ab64efadec9b2a9dbdc93d8a8010e2c3f}{triListeScore}}(ListeScores);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00400}00400\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00401}00401\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a489e73da3a02d8d4fa0a08ddf805bbc3}{sauvegarderScores}}(\textcolor{stringliteral}{"{}scores.yaml"{}}\ ,ListeScores);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00402}00402\ }
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00403}00403\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a22652578a517e77aa4a632d02788137b}{afficherTop10}}(ListeScores);}
+\DoxyCodeLine{\Hypertarget{jeu_8cpp_source_l00404}00404\ \}}
 
 \end{DoxyCode}

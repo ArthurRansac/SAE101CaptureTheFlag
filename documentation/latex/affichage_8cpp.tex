@@ -12,7 +12,9 @@ tout ce qui est liée à l\textquotesingle{}affichage, aide du tp10
 {\ttfamily \#include $<$termios.\+h$>$}\newline
 {\ttfamily \#include $<$unistd.\+h$>$}\newline
 {\ttfamily \#include $<$algorithm$>$}\newline
-Include dependency graph for affichage.\+cpp\+:\nopagebreak
+{\ttfamily \#include $<$cmath$>$}\newline
+Include dependency graph for affichage.\+cpp\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -25,17 +27,17 @@ Include dependency graph for affichage.\+cpp\+:\nopagebreak
 char \mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{getch}} ()
 \begin{DoxyCompactList}\small\item\em Fonction POSIX pour lire un caractère sans Entrée et sans l\textquotesingle{}afficher. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clear\+Screen}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em demande au terminal de ce clear pour améliorer notre affichage \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleur\+Police}} (const unsigned \&coul)
-\item 
+\begin{DoxyCompactList}\small\item\em demande au terminal de changer la couleur de la police jusqu\textquotesingle{}a un changement ultérieur \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleur\+Fond}} (const unsigned \&coul)
-\item 
-void \mbox{\hyperlink{affichage_8cpp_acb2f04c108d4ef8b392131778512e06e}{affiche\+Matrice2D}} (const matrice2D \&mat, const \mbox{\hyperlink{structparametres}{parametres}} \&params)
-\item 
+\begin{DoxyCompactList}\small\item\em demande au terminal de changer la couleur de fond jusqu\textquotesingle{}a un changement ultérieur \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{affichage_8cpp_ae50edbc737170b716b16a0485638255c}{affiche\+Matrice2D}} (const matrice2D \&mat, const \mbox{\hyperlink{structparametres}{parametres}} \&params, const unsigned rayon\+Brouillard\+De\+Guerre, const \mbox{\hyperlink{structposition}{position}} \&pos\+Joueur)
+\begin{DoxyCompactList}\small\item\em affichage de la matrice du jeu et gestion du brouillard de guerre en fonction de la posdu\+Joueur et de son rayon \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe}{afficher\+Dans\+Une\+Box}} (const string Ktext, const unsigned KbordureW, const unsigned KbordureH, const unsigned Kcoul\+Police, const unsigned Kcoul\+Fond)
-\item 
+\begin{DoxyCompactList}\small\item\em permet d\textquotesingle{}afficher de manière modulaire et stylé du texte pour faire des zones de texte ou des boutons \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{affichage_8cpp_aeaeb6d16a6a6345210240a17c3e51b17}{compare2unsigned}} (const unsigned u1, const unsigned u2)
-\item 
+\begin{DoxyCompactList}\small\item\em permet l\textquotesingle{}utilisation du trie $<$sort$>$ pour pouvoir comparer 2 entier naturel \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficher\+Plusieurs\+Box\+Cote\+ACote}} (const vector$<$ string $>$ Vec\+Ktext, vector$<$ unsigned $>$ Vec\+KbordureW, vector$<$ unsigned $>$ Vec\+KbordureH, const vector$<$ unsigned $>$ Vec\+Kcoul\+Police, const vector$<$ unsigned $>$ Vec\+Kcoul\+Fond, const string decalage\+Adroit)
 \end{DoxyCompactItemize}
 
@@ -56,15 +58,30 @@ Definition in file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 
 \doxysubsection{Function Documentation}
-\Hypertarget{affichage_8cpp_acb2f04c108d4ef8b392131778512e06e}\label{affichage_8cpp_acb2f04c108d4ef8b392131778512e06e} 
+\Hypertarget{affichage_8cpp_ae50edbc737170b716b16a0485638255c}\label{affichage_8cpp_ae50edbc737170b716b16a0485638255c} 
 \index{affichage.cpp@{affichage.cpp}!afficheMatrice2D@{afficheMatrice2D}}
 \index{afficheMatrice2D@{afficheMatrice2D}!affichage.cpp@{affichage.cpp}}
 \doxysubsubsection{\texorpdfstring{afficheMatrice2D()}{afficheMatrice2D()}}
-{\footnotesize\ttfamily void affiche\+Matrice2D (\begin{DoxyParamCaption}\item[{const matrice2D \&}]{mat,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void affiche\+Matrice2D (\begin{DoxyParamCaption}\item[{const matrice2D \&}]{mat,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{const unsigned}]{rayon\+Brouillard\+De\+Guerre,  }\item[{const \mbox{\hyperlink{structposition}{position}} \&}]{pos\+Joueur }\end{DoxyParamCaption})}
 
 
 
-Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00057}{57}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+affichage de la matrice du jeu et gestion du brouillard de guerre en fonction de la posdu\+Joueur et de son rayon 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mat} & la grille du jeu avec le joueur et le drapeau les murs et autres/ le labyrinthe \\
+\hline
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+{\em rayon\+Brouillard\+De\+Guerre} & le rayon auquel on peut voir qui est géré dans le jeu directement ça fait un rond autours du joueur \\
+\hline
+{\em pos\+Joueur} & avec le rayon\+Brouillard\+De\+Guerre et la position du joueur on va pouvoir comparer les 2 et afficher les élements seulement à une certaines distance du joueur \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00074}{74}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe}\label{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe} 
 \index{affichage.cpp@{affichage.cpp}!afficherDansUneBox@{afficherDansUneBox}}
@@ -74,7 +91,24 @@ Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00057}{57}} of file \
 
 
 
-Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00090}{90}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+permet d\textquotesingle{}afficher de manière modulaire et stylé du texte pour faire des zones de texte ou des boutons 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Ktext} & le texte qui va être affiché dans la box \\
+\hline
+{\em KbordureW} & la bordure en épaisseur, donc combien de caractère de chaque coté de Ktext la largeur totale est donc \texorpdfstring{$\ast$}{*}2+\+Ktext.size(), + 2 avec les bordures délimitantes en \texorpdfstring{$\vert$}{|} ou -\/ \\
+\hline
+{\em KbordureH} & la bordure en hauteur, donc combien de caractère de chaque coté de Ktext la hauteur totale est donc \texorpdfstring{$\ast$}{*}2+\+Ktext.size(), + 2 avec les bordures délimitantes en \texorpdfstring{$\vert$}{|} ou -\/ \\
+\hline
+{\em Kcoul\+Police} & la couleur du mot Ktext au centre de la box \\
+\hline
+{\em Kcoul\+Fond} & la couleur du fond de la box et du mot Ktext mais pas des bordures délimitantes en \texorpdfstring{$\vert$}{|} ou -\/ \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00121}{121}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_ac37d743071591f6b82a307469de76883}\label{affichage_8cpp_ac37d743071591f6b82a307469de76883} 
 \index{affichage.cpp@{affichage.cpp}!afficherPlusieursBoxCoteACote@{afficherPlusieursBoxCoteACote}}
@@ -82,9 +116,22 @@ Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00090}{90}} of file \
 \doxysubsubsection{\texorpdfstring{afficherPlusieursBoxCoteACote()}{afficherPlusieursBoxCoteACote()}}
 {\footnotesize\ttfamily void afficher\+Plusieurs\+Box\+Cote\+ACote (\begin{DoxyParamCaption}\item[{const vector$<$ string $>$}]{Vec\+Ktext,  }\item[{vector$<$ unsigned $>$}]{Vec\+KbordureW,  }\item[{vector$<$ unsigned $>$}]{Vec\+KbordureH,  }\item[{const vector$<$ unsigned $>$}]{Vec\+Kcoul\+Police,  }\item[{const vector$<$ unsigned $>$}]{Vec\+Kcoul\+Fond,  }\item[{const string}]{decalage\+Adroit }\end{DoxyParamCaption})}
 
+@briefpermet d\textquotesingle{}afficher de manière modulaire et stylé du texte pour faire des si on veut une ou plus zones de texte et boutons les un après les autres (compliqué d\textquotesingle{}avoir ce résultat sur un terminal) 
+\begin{DoxyParams}{Parameters}
+{\em Vec\+Ktext} & les textes qui vont être affichés dans les centre des boxs dans l\textquotesingle{}ordre \\
+\hline
+{\em Vec\+KbordureW} & les bordures en épaisseurs, donc combien de caractère de chaque coté des Ktext, la largeur totale de chaque box est donc \texorpdfstring{$\ast$}{*}2+\+Ktext.size(), + 2 avec les bordures délimitantes en \texorpdfstring{$\vert$}{|} ou -\/ \\
+\hline
+{\em Vec\+KbordureH} & les bordures en largeurs, donc combien de caractère de chaque coté des Ktext, la hauteur totale de chaque box est donc \texorpdfstring{$\ast$}{*}2+\+Ktext.size(), + 2 avec les bordures délimitantes en \texorpdfstring{$\vert$}{|} ou -\/ \\
+\hline
+{\em Vec\+Kcoul\+Police} & les couleur des mots Ktext au centre de la box dans l\textquotesingle{}ordre \\
+\hline
+{\em Vec\+Kcoul\+Fond} & les couleurs des fonds de chaque box et des mots Ktext mais pas des bordures délimitantes en \texorpdfstring{$\vert$}{|} ou -\/ \\
+\hline
+\end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00136}{136}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00179}{179}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}\label{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f} 
 \index{affichage.cpp@{affichage.cpp}!clearScreen@{clearScreen}}
@@ -94,7 +141,11 @@ Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00136}{136}} of file 
 
 
 
-Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00040}{40}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+demande au terminal de ce clear pour améliorer notre affichage 
+
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00043}{43}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_aeaeb6d16a6a6345210240a17c3e51b17}\label{affichage_8cpp_aeaeb6d16a6a6345210240a17c3e51b17} 
 \index{affichage.cpp@{affichage.cpp}!compare2unsigned@{compare2unsigned}}
@@ -104,7 +155,21 @@ Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00040}{40}} of file \
 
 
 
-Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00130}{130}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+permet l\textquotesingle{}utilisation du trie $<$sort$>$ pour pouvoir comparer 2 entier naturel 
+
+
+\begin{DoxyParams}{Parameters}
+{\em u1} & le permier entier naturel \\
+\hline
+{\em u2} & le deuxième entier naturel \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vrai si u1 est supérieur à u2 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00166}{166}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}\label{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd} 
 \index{affichage.cpp@{affichage.cpp}!couleurFond@{couleurFond}}
@@ -114,7 +179,11 @@ Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00130}{130}} of file 
 
 
 
-Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00049}{49}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+demande au terminal de changer la couleur de fond jusqu\textquotesingle{}a un changement ultérieur 
+
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00058}{58}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}\label{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0} 
 \index{affichage.cpp@{affichage.cpp}!couleurPolice@{couleurPolice}}
@@ -124,7 +193,11 @@ Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00049}{49}} of file \
 
 
 
-Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00044}{44}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+demande au terminal de changer la couleur de la police jusqu\textquotesingle{}a un changement ultérieur 
+
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00050}{50}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}\label{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e} 
 \index{affichage.cpp@{affichage.cpp}!getch@{getch}}
@@ -141,13 +214,5 @@ Alain Casali
 \end{DoxyAuthor}
 
 
-Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00022}{22}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00023}{23}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
-Here is the caller graph for this function\+:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=350pt]{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e_icgraph}
-\end{center}
-\end{figure}

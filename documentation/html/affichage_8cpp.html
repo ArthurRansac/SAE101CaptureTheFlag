@@ -90,26 +90,29 @@ $(function() {
 <code>#include &lt;termios.h&gt;</code><br />
 <code>#include &lt;unistd.h&gt;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for affichage.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="affichage_8cpp__incl.png" border="0" usemap="#atp10_2affichage_8cpp" alt=""/></div>
 <map name="atp10_2affichage_8cpp" id="atp10_2affichage_8cpp">
-<area shape="rect" title="tout ce qui est liée à l&#39;affichage, aide du tp10" alt="" coords="195,5,337,31"/>
+<area shape="rect" title="tout ce qui est liée à l&#39;affichage, aide du tp10" alt="" coords="248,5,391,31"/>
 <area shape="rect" href="affichage_8h.html" title="header de l&#39;affichage" alt="" coords="5,79,100,104"/>
-<area shape="poly" title=" " alt="" coords="233,33,101,77,99,72,231,28"/>
+<area shape="poly" title=" " alt="" coords="277,33,110,78,109,72,276,28"/>
 <area shape="rect" href="type_8h.html" title="header des différentes type custom du projet" alt="" coords="68,152,131,177"/>
-<area shape="poly" title=" " alt="" coords="245,33,209,54,172,81,141,112,117,142,113,139,137,108,168,77,206,49,242,28"/>
+<area shape="poly" title=" " alt="" coords="276,33,224,52,172,81,140,111,116,142,112,139,136,107,168,77,221,47,274,28"/>
 <area shape="rect" href="constantes_8h.html" title="header des différentes constantes du projet" alt="" coords="136,225,241,251"/>
-<area shape="poly" title=" " alt="" coords="254,33,234,53,216,80,204,114,196,150,191,212,186,211,191,149,199,113,212,77,230,50,250,29"/>
+<area shape="poly" title=" " alt="" coords="284,33,247,52,230,65,216,80,200,113,192,148,189,212,184,212,186,147,195,111,212,77,226,61,244,47,281,28"/>
 <area shape="rect" title=" " alt="" coords="226,79,306,104"/>
-<area shape="poly" title=" " alt="" coords="269,31,269,65,263,65,263,31"/>
+<area shape="poly" title=" " alt="" coords="313,33,285,69,281,66,308,29"/>
 <area shape="rect" title=" " alt="" coords="331,79,415,104"/>
-<area shape="poly" title=" " alt="" coords="285,28,345,69,342,73,282,33"/>
+<area shape="poly" title=" " alt="" coords="330,29,358,66,354,69,326,33"/>
 <area shape="rect" title=" " alt="" coords="439,79,514,104"/>
-<area shape="poly" title=" " alt="" coords="301,28,431,72,429,77,299,33"/>
+<area shape="poly" title=" " alt="" coords="346,28,440,71,438,75,344,33"/>
 <area shape="rect" title=" " alt="" coords="538,79,623,104"/>
-<area shape="poly" title=" " alt="" coords="317,28,525,75,524,80,316,33"/>
+<area shape="poly" title=" " alt="" coords="362,28,526,72,524,78,361,33"/>
+<area shape="rect" title=" " alt="" coords="648,79,711,104"/>
+<area shape="poly" title=" " alt="" coords="388,28,635,76,634,81,387,33"/>
 <area shape="poly" title=" " alt="" coords="63,103,86,139,82,142,58,106"/>
 <area shape="rect" title=" " alt="" coords="49,225,112,251"/>
 <area shape="poly" title=" " alt="" coords="99,178,90,213,85,212,94,177"/>
@@ -129,16 +132,22 @@ Functions</h2></td></tr>
 <tr class="memdesc:af3facad10e05defa48d45b46eb9ebe7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction POSIX pour lire un caractère sans Entrée et sans l'afficher.  <br /></td></tr>
 <tr class="separator:af3facad10e05defa48d45b46eb9ebe7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9d7e8af417b6d543da691e9c0e2f6f9f" id="r_a9d7e8af417b6d543da691e9c0e2f6f9f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="affichage_8cpp.html#a9d7e8af417b6d543da691e9c0e2f6f9f">clearScreen</a> ()</td></tr>
+<tr class="memdesc:a9d7e8af417b6d543da691e9c0e2f6f9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">demande au terminal de ce clear pour améliorer notre affichage  <br /></td></tr>
 <tr class="separator:a9d7e8af417b6d543da691e9c0e2f6f9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a633c9ec0a75eb1a968833fe967589ca0" id="r_a633c9ec0a75eb1a968833fe967589ca0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="affichage_8cpp.html#a633c9ec0a75eb1a968833fe967589ca0">couleurPolice</a> (const unsigned &amp;coul)</td></tr>
+<tr class="memdesc:a633c9ec0a75eb1a968833fe967589ca0"><td class="mdescLeft">&#160;</td><td class="mdescRight">demande au terminal de changer la couleur de la police jusqu'a un changement ultérieur  <br /></td></tr>
 <tr class="separator:a633c9ec0a75eb1a968833fe967589ca0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae3b5273047fa3136bc193f8b83f10ffd" id="r_ae3b5273047fa3136bc193f8b83f10ffd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="affichage_8cpp.html#ae3b5273047fa3136bc193f8b83f10ffd">couleurFond</a> (const unsigned &amp;coul)</td></tr>
+<tr class="memdesc:ae3b5273047fa3136bc193f8b83f10ffd"><td class="mdescLeft">&#160;</td><td class="mdescRight">demande au terminal de changer la couleur de fond jusqu'a un changement ultérieur  <br /></td></tr>
 <tr class="separator:ae3b5273047fa3136bc193f8b83f10ffd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acb2f04c108d4ef8b392131778512e06e" id="r_acb2f04c108d4ef8b392131778512e06e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="affichage_8cpp.html#acb2f04c108d4ef8b392131778512e06e">afficheMatrice2D</a> (const matrice2D &amp;mat, const <a class="el" href="structparametres.html">parametres</a> &amp;params)</td></tr>
-<tr class="separator:acb2f04c108d4ef8b392131778512e06e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae50edbc737170b716b16a0485638255c" id="r_ae50edbc737170b716b16a0485638255c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="affichage_8cpp.html#ae50edbc737170b716b16a0485638255c">afficheMatrice2D</a> (const matrice2D &amp;mat, const <a class="el" href="structparametres.html">parametres</a> &amp;params, const unsigned rayonBrouillardDeGuerre, const <a class="el" href="structposition.html">position</a> &amp;posJoueur)</td></tr>
+<tr class="memdesc:ae50edbc737170b716b16a0485638255c"><td class="mdescLeft">&#160;</td><td class="mdescRight">affichage de la matrice du jeu et gestion du brouillard de guerre en fonction de la posduJoueur et de son rayon  <br /></td></tr>
+<tr class="separator:ae50edbc737170b716b16a0485638255c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac2035fc0a14eef62a2a9e9bdbe70afbe" id="r_ac2035fc0a14eef62a2a9e9bdbe70afbe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="affichage_8cpp.html#ac2035fc0a14eef62a2a9e9bdbe70afbe">afficherDansUneBox</a> (const string Ktext, const unsigned KbordureW, const unsigned KbordureH, const unsigned KcoulPolice, const unsigned KcoulFond)</td></tr>
+<tr class="memdesc:ac2035fc0a14eef62a2a9e9bdbe70afbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">permet d'afficher de manière modulaire et stylé du texte pour faire des zones de texte ou des boutons  <br /></td></tr>
 <tr class="separator:ac2035fc0a14eef62a2a9e9bdbe70afbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeaeb6d16a6a6345210240a17c3e51b17" id="r_aeaeb6d16a6a6345210240a17c3e51b17"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="affichage_8cpp.html#aeaeb6d16a6a6345210240a17c3e51b17">compare2unsigned</a> (const unsigned u1, const unsigned u2)</td></tr>
+<tr class="memdesc:aeaeb6d16a6a6345210240a17c3e51b17"><td class="mdescLeft">&#160;</td><td class="mdescRight">permet l'utilisation du trie &lt;sort&gt; pour pouvoir comparer 2 entier naturel  <br /></td></tr>
 <tr class="separator:aeaeb6d16a6a6345210240a17c3e51b17"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac37d743071591f6b82a307469de76883" id="r_ac37d743071591f6b82a307469de76883"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="affichage_8cpp.html#ac37d743071591f6b82a307469de76883">afficherPlusieursBoxCoteACote</a> (const vector&lt; string &gt; VecKtext, vector&lt; unsigned &gt; VecKbordureW, vector&lt; unsigned &gt; VecKbordureH, const vector&lt; unsigned &gt; VecKcoulPolice, const vector&lt; unsigned &gt; VecKcoulFond, const string decalageAdroit)</td></tr>
 <tr class="separator:ac37d743071591f6b82a307469de76883"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -150,8 +159,8 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition in file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="acb2f04c108d4ef8b392131778512e06e" name="acb2f04c108d4ef8b392131778512e06e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acb2f04c108d4ef8b392131778512e06e">&#9670;&#160;</a></span>afficheMatrice2D()</h2>
+<a id="ae50edbc737170b716b16a0485638255c" name="ae50edbc737170b716b16a0485638255c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae50edbc737170b716b16a0485638255c">&#9670;&#160;</a></span>afficheMatrice2D()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -166,7 +175,19 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const <a class="el" href="structparametres.html">parametres</a> &amp;&#160;</td>
-          <td class="paramname"><em>params</em>&#160;</td>
+          <td class="paramname"><em>params</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned&#160;</td>
+          <td class="paramname"><em>rayonBrouillardDeGuerre</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structposition.html">position</a> &amp;&#160;</td>
+          <td class="paramname"><em>posJoueur</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -176,7 +197,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00057">57</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
+<p>affichage de la matrice du jeu et gestion du brouillard de guerre en fonction de la posduJoueur et de son rayon </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mat</td><td>la grille du jeu avec le joueur et le drapeau les murs et autres/ le labyrinthe </td></tr>
+    <tr><td class="paramname">params</td><td>la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés </td></tr>
+    <tr><td class="paramname">rayonBrouillardDeGuerre</td><td>le rayon auquel on peut voir qui est géré dans le jeu directement ça fait un rond autours du joueur </td></tr>
+    <tr><td class="paramname">posJoueur</td><td>avec le rayonBrouillardDeGuerre et la position du joueur on va pouvoir comparer les 2 et afficher les élements seulement à une certaines distance du joueur </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00074">74</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 
 </div>
 </div>
@@ -224,7 +256,19 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00090">90</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
+<p>permet d'afficher de manière modulaire et stylé du texte pour faire des zones de texte ou des boutons </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Ktext</td><td>le texte qui va être affiché dans la box </td></tr>
+    <tr><td class="paramname">KbordureW</td><td>la bordure en épaisseur, donc combien de caractère de chaque coté de Ktext la largeur totale est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou - </td></tr>
+    <tr><td class="paramname">KbordureH</td><td>la bordure en hauteur, donc combien de caractère de chaque coté de Ktext la hauteur totale est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou - </td></tr>
+    <tr><td class="paramname">KcoulPolice</td><td>la couleur du mot Ktext au centre de la box </td></tr>
+    <tr><td class="paramname">KcoulFond</td><td>la couleur du fond de la box et du mot Ktext mais pas des bordures délimitantes en | ou - </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00121">121</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 
 </div>
 </div>
@@ -277,8 +321,18 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>@briefpermet d'afficher de manière modulaire et stylé du texte pour faire des si on veut une ou plus zones de texte et boutons les un après les autres (compliqué d'avoir ce résultat sur un terminal) </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">VecKtext</td><td>les textes qui vont être affichés dans les centre des boxs dans l'ordre </td></tr>
+    <tr><td class="paramname">VecKbordureW</td><td>les bordures en épaisseurs, donc combien de caractère de chaque coté des Ktext, la largeur totale de chaque box est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou - </td></tr>
+    <tr><td class="paramname">VecKbordureH</td><td>les bordures en largeurs, donc combien de caractère de chaque coté des Ktext, la hauteur totale de chaque box est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou - </td></tr>
+    <tr><td class="paramname">VecKcoulPolice</td><td>les couleur des mots Ktext au centre de la box dans l'ordre </td></tr>
+    <tr><td class="paramname">VecKcoulFond</td><td>les couleurs des fonds de chaque box et des mots Ktext mais pas des bordures délimitantes en | ou - </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00136">136</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00179">179</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 
 </div>
 </div>
@@ -297,7 +351,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00040">40</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
+<p>demande au terminal de ce clear pour améliorer notre affichage </p>
+
+<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00043">43</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 
 </div>
 </div>
@@ -327,7 +383,17 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00130">130</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
+<p>permet l'utilisation du trie &lt;sort&gt; pour pouvoir comparer 2 entier naturel </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">u1</td><td>le permier entier naturel </td></tr>
+    <tr><td class="paramname">u2</td><td>le deuxième entier naturel </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>vrai si u1 est supérieur à u2 </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00166">166</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 
 </div>
 </div>
@@ -347,7 +413,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00049">49</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
+<p>demande au terminal de changer la couleur de fond jusqu'a un changement ultérieur </p>
+
+<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00058">58</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 
 </div>
 </div>
@@ -367,7 +435,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00044">44</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
+<p>demande au terminal de changer la couleur de la police jusqu'a un changement ultérieur </p>
+
+<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00050">50</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 
 </div>
 </div>
@@ -389,27 +459,7 @@ Functions</h2></td></tr>
 <p>Fonction POSIX pour lire un caractère sans Entrée et sans l'afficher. </p>
 <dl class="section author"><dt>Author</dt><dd>Alain Casali </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00022">22</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e_icgraph.png" border="0" usemap="#aaffichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e_icgraph" alt=""/></div>
-<map name="aaffichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e_icgraph" id="aaffichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e_icgraph">
-<area shape="rect" title="Fonction POSIX pour lire un caractère sans Entrée et sans l&#39;afficher." alt="" coords="568,55,627,80"/>
-<area shape="rect" href="menu__principal_8cpp.html#a724a4de31b21520de374ed53f45d25bc" title="affiche et gère le menu complet de choix des modes de jeu et les fait de revenir au menu principal" alt="" coords="320,5,520,31"/>
-<area shape="poly" title=" " alt="" coords="554,56,519,45,477,33,478,28,521,39,556,50"/>
-<area shape="rect" href="menu__principal_8cpp.html#aa230075dfc9179329e48fd6cdac81cea" title="une fonction intermédiaire qui permet l&#39;affichage à l&#39;aide d&#39;autre fonction du menu du classement,..." alt="" coords="350,55,490,80"/>
-<area shape="poly" title=" " alt="" coords="554,70,490,70,490,65,554,65"/>
-<area shape="rect" href="menu__principal_8cpp.html#a6ebf80d3520b6392e7a4eee4fdbf9d54" title="la boucle principale qui permet de se deplacer dans les boutons du menu jusqua selectionner un bouton" alt="" coords="133,104,247,129"/>
-<area shape="poly" title=" " alt="" coords="556,85,521,94,447,105,373,113,248,119,248,114,373,107,447,100,519,89,554,80"/>
-<area shape="rect" href="menu__principal_8cpp.html#ac9d717ad39a6e4536a6922fc5a80f245" title="si on appuie sur la touche pour selectionner notre choix dans le menu principal, alors c&#39;est ici que ..." alt="" coords="108,55,272,80"/>
-<area shape="poly" title=" " alt="" coords="348,36,251,57,250,52,347,31"/>
-<area shape="rect" href="main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="La boucle principale du jeu qui lance le menu principal et charge depuis les fichier config le reste ..." alt="" coords="5,80,60,105"/>
-<area shape="poly" title=" " alt="" coords="98,85,60,91,60,86,97,80"/>
-<area shape="poly" title=" " alt="" coords="336,70,272,70,272,65,336,65"/>
-<area shape="poly" title=" " alt="" coords="118,108,60,99,61,94,119,103"/>
-</map>
-</div>
+<p class="definition">Definition at line <a class="el" href="affichage_8cpp_source.html#l00023">23</a> of file <a class="el" href="affichage_8cpp_source.html">affichage.cpp</a>.</p>
 
 </div>
 </div>

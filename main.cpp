@@ -41,7 +41,7 @@ int main () {
     for (;;)
     {
         string choixMenu = menuPrincipal(params);
-        GestionMenuPrincipal(choixMenu, params,ListeScores);
+        gestionMenuPrincipal(choixMenu, params,ListeScores);
     }
 
     return 0;

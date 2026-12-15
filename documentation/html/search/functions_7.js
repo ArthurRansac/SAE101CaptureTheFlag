@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['recupstringdepuisscore_0',['recupstringdepuisscore',['../scores_8cpp.html#a11a313ae7d9874c25c21462998ac428f',1,'recupStringDepuisScore(const string &amp;choixParam, const unsigned index, const vector&lt; score &gt; &amp;listeScores):&#160;scores.cpp'],['../scores_8h.html#a11a313ae7d9874c25c21462998ac428f',1,'recupStringDepuisScore(const string &amp;choixParam, const unsigned index, const vector&lt; score &gt; &amp;listeScores):&#160;scores.cpp']]],
-  ['recupuneposition_1',['recupUnePosition',['../labyrinthe_8cpp.html#a05b0c18e79a004f8a9ad8fb75eb8c3d1',1,'labyrinthe.cpp']]],
-  ['recupunsignednbrdepuisligne_2',['recupunsignednbrdepuisligne',['../labyrinthe_8cpp.html#aa4533ce49b7c9611800d33d260afe305',1,'recupUnsignedNbrDepuisLigne(unsigned &amp;n, ifstream &amp;ifs, const string prefix):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#aa4533ce49b7c9611800d33d260afe305',1,'recupUnsignedNbrDepuisLigne(unsigned &amp;n, ifstream &amp;ifs, const string prefix):&#160;labyrinthe.cpp']]],
-  ['remplimat_3',['remplimat',['../labyrinthe_8cpp.html#af648b0f2886f05d44edcb83543c19ec6',1,'rempliMat(const unsigned nbrL, const unsigned nbrC, ifstream &amp;ifs, matrice2D &amp;mat, const parametres &amp;params):&#160;labyrinthe.cpp'],['../labyrinthe_8h.html#af648b0f2886f05d44edcb83543c19ec6',1,'rempliMat(const unsigned nbrL, const unsigned nbrC, ifstream &amp;ifs, matrice2D &amp;mat, const parametres &amp;params):&#160;labyrinthe.cpp']]]
+  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
+  ['menuprincipal_1',['menuprincipal',['../menu__principal_8cpp.html#a6ebf80d3520b6392e7a4eee4fdbf9d54',1,'menuPrincipal(const parametres &amp;params):&#160;menu_principal.cpp'],['../menu__principal_8h.html#a6ebf80d3520b6392e7a4eee4fdbf9d54',1,'menuPrincipal(const parametres &amp;params):&#160;menu_principal.cpp']]]
 ];

@@ -85,12 +85,12 @@ $(document).ready(function() { init_codefold(0); });
 <div class="contents">
 <a href="scores_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="scores_8h.html">scores.h</a>&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;fstream&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;fstream&gt;</span> <span class="comment">// lecture de fichier</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;<a class="code" href="labyrinthe_8h.html">labyrinthe.h</a>&gt;</span> <span class="comment">// pour utiliser les certaines fonction de chargement et lecture de fichier yaml</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>                        <span class="comment">// qui peuvent fonctionner pour le chargement des scores</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;<a class="code" href="affichage_8h.html">affichage.h</a>&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;algorithm&gt;</span> <span class="comment">// sort</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
@@ -222,7 +222,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        Text[i] = TmpVar;</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        borduresW[i] = (kTailleMaxDuPseudo-TmpVar.size())/2; <span class="comment">// taille pseudo fonctionne tjr car c&#39;est la taille des boxs en gros</span></div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    }</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    afficherPlusieursBoxCoteACote(Text,borduresW,borduresH,couleursPolice,couleursFond);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <a class="code hl_function" href="affichage_8cpp.html#ac37d743071591f6b82a307469de76883">afficherPlusieursBoxCoteACote</a>(Text,borduresW,borduresH,couleursPolice,couleursFond);</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>}</div>
 </div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span> </div>
@@ -230,7 +230,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="foldopen" id="foldopen00181" data-start="{" data-end="}">
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="scores_8cpp.html#a22652578a517e77aa4a632d02788137b">  181</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="scores_8cpp.html#a22652578a517e77aa4a632d02788137b">afficherTop10</a> (<span class="keyword">const</span> vector&lt;score&gt; &amp; listeScores)</div>
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>{</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    clearScreen();</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <a class="code hl_function" href="affichage_8cpp.html#a9d7e8af417b6d543da691e9c0e2f6f9f">clearScreen</a>();</div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="comment">// faut trouver les meilleurs doit afficher proprement</span></div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    {</div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
@@ -255,7 +255,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                rang = stri+<span class="stringliteral">&quot;em&quot;</span>;</div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>            rangsTexte[i] = rang;</div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        }</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        afficherPlusieursBoxCoteACote(rangsTexte,borduresW,borduresH,couleursPolice,couleursFond, <span class="stringliteral">&quot;             &quot;</span>);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        <a class="code hl_function" href="affichage_8cpp.html#ac37d743071591f6b82a307469de76883">afficherPlusieursBoxCoteACote</a>(rangsTexte,borduresW,borduresH,couleursPolice,couleursFond, <span class="stringliteral">&quot;             &quot;</span>);</div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    }</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
 <div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
@@ -268,8 +268,10 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
 <div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span> </div>
+<div class="ttc" id="aaffichage_8cpp_html_a9d7e8af417b6d543da691e9c0e2f6f9f"><div class="ttname"><a href="affichage_8cpp.html#a9d7e8af417b6d543da691e9c0e2f6f9f">clearScreen</a></div><div class="ttdeci">void clearScreen()</div><div class="ttdoc">demande au terminal de ce clear pour améliorer notre affichage</div><div class="ttdef"><b>Definition</b> <a href="affichage_8cpp_source.html#l00043">affichage.cpp:43</a></div></div>
+<div class="ttc" id="aaffichage_8cpp_html_ac37d743071591f6b82a307469de76883"><div class="ttname"><a href="affichage_8cpp.html#ac37d743071591f6b82a307469de76883">afficherPlusieursBoxCoteACote</a></div><div class="ttdeci">void afficherPlusieursBoxCoteACote(const vector&lt; string &gt; VecKtext, vector&lt; unsigned &gt; VecKbordureW, vector&lt; unsigned &gt; VecKbordureH, const vector&lt; unsigned &gt; VecKcoulPolice, const vector&lt; unsigned &gt; VecKcoulFond, const string decalageAdroit)</div><div class="ttdef"><b>Definition</b> <a href="affichage_8cpp_source.html#l00179">affichage.cpp:179</a></div></div>
 <div class="ttc" id="aaffichage_8h_html"><div class="ttname"><a href="affichage_8h.html">affichage.h</a></div><div class="ttdoc">header de l'affichage</div></div>
-<div class="ttc" id="alabyrinthe_8cpp_html_aa4533ce49b7c9611800d33d260afe305"><div class="ttname"><a href="labyrinthe_8cpp.html#aa4533ce49b7c9611800d33d260afe305">recupUnsignedNbrDepuisLigne</a></div><div class="ttdeci">bool recupUnsignedNbrDepuisLigne(unsigned &amp;n, ifstream &amp;ifs, const string prefix)</div><div class="ttdoc">permet de récupérer un nombre entier naturel sur la prochaine ligne avec vérification du prefix mais ...</div><div class="ttdef"><b>Definition</b> <a href="labyrinthe_8cpp_source.html#l00154">labyrinthe.cpp:154</a></div></div>
+<div class="ttc" id="alabyrinthe_8cpp_html_aa4533ce49b7c9611800d33d260afe305"><div class="ttname"><a href="labyrinthe_8cpp.html#aa4533ce49b7c9611800d33d260afe305">recupUnsignedNbrDepuisLigne</a></div><div class="ttdeci">bool recupUnsignedNbrDepuisLigne(unsigned &amp;n, ifstream &amp;ifs, const string prefix)</div><div class="ttdoc">permet de récupérer un nombre entier naturel sur la prochaine ligne avec vérification du prefix mais ...</div><div class="ttdef"><b>Definition</b> <a href="labyrinthe_8cpp_source.html#l00156">labyrinthe.cpp:156</a></div></div>
 <div class="ttc" id="alabyrinthe_8h_html"><div class="ttname"><a href="labyrinthe_8h.html">labyrinthe.h</a></div><div class="ttdoc">header des différentes fonction pour générer le labyrinthe</div></div>
 <div class="ttc" id="alabyrinthe_8h_html_a64c17f157ab6c3072cf326bc2cab78fc"><div class="ttname"><a href="labyrinthe_8h.html#a64c17f157ab6c3072cf326bc2cab78fc">estCorrompu</a></div><div class="ttdeci">bool estCorrompu(string strCheck, string &amp;ligneCourante)</div><div class="ttdoc">dans un fichier yaml de type str: ? va permettre de verifier tout seul si le str est le bon et que le...</div><div class="ttdef"><b>Definition</b> <a href="predicat_8cpp_source.html#l00021">predicat.cpp:21</a></div></div>
 <div class="ttc" id="ascores_8cpp_html_a0490ac0797b841ff30a29f9259702cb1"><div class="ttname"><a href="scores_8cpp.html#a0490ac0797b841ff30a29f9259702cb1">chargerScores</a></div><div class="ttdeci">vector&lt; score &gt; chargerScores(const string &amp;nomFichier)</div><div class="ttdoc">le chargement des scores vérifie plein d'erreur et récupère le plus de scores valide possible sans s'...</div><div class="ttdef"><b>Definition</b> <a href="scores_8cpp_source.html#l00023">scores.cpp:23</a></div></div>

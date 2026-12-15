@@ -25,24 +25,33 @@ This graph shows which files directly or indirectly include this file\+:\nopageb
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{jeu_8h_a9c4734b69668b6e32e17afa07029313b}{bouge\+Jeton}} (matrice2D \&mat, char deplacement, \mbox{\hyperlink{structposition}{position}} \&pos, ushort \&nb\+Coup, const \mbox{\hyperlink{structparametres}{parametres}} \&params)
-\item 
+void \mbox{\hyperlink{jeu_8h_a98cf63cd9c376d122915bba397674ca7}{bouge\+Jeton}} (matrice2D \&mat, char deplacement, \mbox{\hyperlink{structposition}{position}} \&pos, ushort \&nb\+Coup, const \mbox{\hyperlink{structparametres}{parametres}} \&params, unsigned \&compteur\+Coup)
+\begin{DoxyCompactList}\small\item\em permet de gérer les déplacement du joueur en gérant les débordements et les collisions, Et l\textquotesingle{}incrémentation du nombre de coup et du compteur pour le cycle jour nuit \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{jeu_8h_aa87f0d77a04fa424a62edd4a9ea38eb4}{init\+Mat\+Vide}} (matrice2D \&mat, unsigned nb\+Ligne, unsigned nb\+Column)
-\item 
+\begin{DoxyCompactList}\small\item\em permet de générer une matrice / grille du labyrinthe selon une taille donnée \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{jeu_8h_a7dfc45381af34b98e171a35a3fcbdb71}{init\+Mat}} (matrice2D \&mat, unsigned nb\+Ligne, unsigned nb\+Column, \mbox{\hyperlink{structposition}{position}} \&position\+Joueur, \mbox{\hyperlink{structposition}{position}} \&pos\+Drapeau, const \mbox{\hyperlink{structparametres}{parametres}} \&params)
-\item 
+\begin{DoxyCompactList}\small\item\em permet de générer un labyrinthe aléatoire à partir de différent parametres \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{jeu_8h_aee548de8faa64f05e804d7ed182ffb74}{actualise\+Joueur}} (matrice2D \&mat, \mbox{\hyperlink{structposition}{position}} \&pos, int x, int y, const \mbox{\hyperlink{structparametres}{parametres}} \&params)
-\item 
+\begin{DoxyCompactList}\small\item\em permet de modifier la matrice après le déplacement du joueur en rempalcant par le bon élément l\textquotesingle{}ancienne position et faire bouger le joueur selon un décalage en abscisse et oronnée \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{jeu_8h_a0f0eff3a4520a4bb6c5f5fa8edf6eccd}{operator==}} (const \mbox{\hyperlink{structposition}{position}} \&p1, const \mbox{\hyperlink{structposition}{position}} \&p2)
-\item 
+\begin{DoxyCompactList}\small\item\em permet la comparaison de 2 postion pour savoir si elle son égal \end{DoxyCompactList}\item 
 map$<$ string, char $>$ \mbox{\hyperlink{jeu_8h_adb198392209d076240097620e3443ae3}{charger\+Config\+YAML}} (const string \&nom\+Fichier, const map$<$ string, char $>$ \&config\+Defaut)
-\item 
+\begin{DoxyCompactList}\small\item\em permet crée une map / dictionnaire cle\+: valeur depuis un fichier config.\+yaml \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{jeu_8h_ae64de15868ef908a32d7c3cfd73db125}{init\+Params}} (\mbox{\hyperlink{structparametres}{parametres}} \&params, const string \&nom\+Fichier\+Config)
+\begin{DoxyCompactList}\small\item\em va récupérer notre config par défaut dans un fichier .yaml et va modifier params avec les changements spécifiés \end{DoxyCompactList}\item 
+\Hypertarget{jeu_8h_a13f20d9f3a7378023b1ed52a7b625bc6}\label{jeu_8h_a13f20d9f3a7378023b1ed52a7b625bc6} 
+void {\bfseries gestion\+Cycle\+Jour\+Nuit} (unsigned \&compteur\+Coup, bool \&est\+Jour)
 \item 
-void \mbox{\hyperlink{jeu_8h_ad86339c571b2bfd2a68149e90fc13d68}{Lancement\+Jeu\+Original}} (matrice2D \&mat, \mbox{\hyperlink{structposition}{position}} \&joueur, \mbox{\hyperlink{structposition}{position}} \&drapeau, ushort \&nb\+Coups, const string niveau, const \mbox{\hyperlink{structparametres}{parametres}} \&params, vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&Liste\+Scores)
-\item 
-void \mbox{\hyperlink{jeu_8h_a210fcd4854d71b3f2790d3e7b349b22b}{Lancer\+Mode\+Aleatoire}} (const \mbox{\hyperlink{structparametres}{parametres}} \&params, vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&Liste\+Scores)
-\end{DoxyCompactItemize}
+void \mbox{\hyperlink{jeu_8h_aa2641b18c7d1a12950b81b4adb31e0fe}{lancer\+Mode\+Campagne}} (const \mbox{\hyperlink{structparametres}{parametres}} \&params, vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&Liste\+Scores)
+\begin{DoxyCompactList}\small\item\em Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{jeu_8h_a4d6b8a4fef0483a0d377e574e6f51159}{lancement\+Jeu\+Original}} (matrice2D \&mat, \mbox{\hyperlink{structposition}{position}} \&joueur, \mbox{\hyperlink{structposition}{position}} \&drapeau, ushort \&nb\+Coups, const string niveau, const \mbox{\hyperlink{structparametres}{parametres}} \&params, vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&Liste\+Scores)
+\begin{DoxyCompactList}\small\item\em lance le jeu de base en fonction de plusieurs paramêtre, est une fonction générique permettant \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{jeu_8h_a2d583e9aed45a08f12bf766d8179d5d2}{lancer\+Mode\+Aleatoire}} (const \mbox{\hyperlink{structparametres}{parametres}} \&params, vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&Liste\+Scores)
+\begin{DoxyCompactList}\small\item\em Permet de lancer le jeu avec le mode aléatoire qui à besoin d\textquotesingle{}une taille pour générer aléatoirement un labyrinthe. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{jeu_8h_a2d6473c86e56e914c5e843ef2c007f52}{lancer\+Mode\+Depuis\+Fichier}} (const \mbox{\hyperlink{structparametres}{parametres}} \&params, vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&Liste\+Scores)
+\begin{DoxyCompactList}\small\item\em Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{jeu_8h_a32fc6a243bfb0e1a3718e987a78e4582}{afficher\+Ui\+Et\+Labyrinthe}} (const matrice2D \&mat, const \mbox{\hyperlink{structposition}{position}} \&joueur, const ushort \&nb\+Coups, const string niveau, const \mbox{\hyperlink{structparametres}{parametres}} \&params, const unsigned rayon\+Brouillard\+De\+Guerre, const bool \&est\+Jour)
+\begin{DoxyCompactList}\small\item\em affiche UI dont le nom du niveau actuel et les informations nécessaire en jeu (ou debug) \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -65,21 +74,90 @@ Definition in file \mbox{\hyperlink{jeu_8h_source}{jeu.\+h}}.
 \index{jeu.h@{jeu.h}!actualiseJoueur@{actualiseJoueur}}
 \index{actualiseJoueur@{actualiseJoueur}!jeu.h@{jeu.h}}
 \doxysubsubsection{\texorpdfstring{actualiseJoueur()}{actualiseJoueur()}}
-{\footnotesize\ttfamily void actualise\+Joueur (\begin{DoxyParamCaption}\item[{matrice2D \&}]{mat,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos,  }\item[{int}]{x,  }\item[{int}]{y,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void actualise\+Joueur (\begin{DoxyParamCaption}\item[{matrice2D \&}]{mat,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Joueur,  }\item[{int}]{x,  }\item[{int}]{y,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
 
 
 
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00086}{86}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+permet de modifier la matrice après le déplacement du joueur en rempalcant par le bon élément l\textquotesingle{}ancienne position et faire bouger le joueur selon un décalage en abscisse et oronnée 
 
-\Hypertarget{jeu_8h_a9c4734b69668b6e32e17afa07029313b}\label{jeu_8h_a9c4734b69668b6e32e17afa07029313b} 
+
+\begin{DoxyParams}{Parameters}
+{\em mat} & la grille de notre labyrtinthe pour qui va être reset et initilisée \\
+\hline
+{\em pos\+Joueur} & position du joueur sur la grille \\
+\hline
+{\em x} & le décalage du joueur en abscisse pour se prochaine position \\
+\hline
+{\em y} & le décalage du joueur en ordonnée pour se prochaine position \\
+\hline
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00126}{126}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
+\Hypertarget{jeu_8h_a32fc6a243bfb0e1a3718e987a78e4582}\label{jeu_8h_a32fc6a243bfb0e1a3718e987a78e4582} 
+\index{jeu.h@{jeu.h}!afficherUiEtLabyrinthe@{afficherUiEtLabyrinthe}}
+\index{afficherUiEtLabyrinthe@{afficherUiEtLabyrinthe}!jeu.h@{jeu.h}}
+\doxysubsubsection{\texorpdfstring{afficherUiEtLabyrinthe()}{afficherUiEtLabyrinthe()}}
+{\footnotesize\ttfamily void afficher\+Ui\+Et\+Labyrinthe (\begin{DoxyParamCaption}\item[{const matrice2D \&}]{mat,  }\item[{const \mbox{\hyperlink{structposition}{position}} \&}]{joueur,  }\item[{const ushort \&}]{nb\+Coups,  }\item[{const string}]{niveau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{const unsigned}]{rayon\+Brouillard\+De\+Guerre,  }\item[{const bool \&}]{est\+Jour }\end{DoxyParamCaption})}
+
+
+
+affiche UI dont le nom du niveau actuel et les informations nécessaire en jeu (ou debug) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mat} & la grille de notre labyrtinthe pour qui va être reset et initilisée \\
+\hline
+{\em joueur} & position du joueur sur la grille \\
+\hline
+{\em niveau} & une string étant le nom du fichier d\textquotesingle{}ou viens le niveau ou un nom si généré par aléatoire $<$rand\+Xx\+Y$>$ \\
+\hline
+{\em nb\+Coups} & nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai \\
+\hline
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+{\em est\+Jour} & permet de savoir si il fait jour ou pas vrai si oui faux sinon \\
+\hline
+{\em rayon\+Brouillard\+De\+Guerre} & la taille de vision autours du joueur qui change ici en fonction de jour nuit \\
+\hline
+{\em Liste\+Scores} & pour être transféré dans la fonction lancement\+Jeu\+Original \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00348}{348}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
+\Hypertarget{jeu_8h_a98cf63cd9c376d122915bba397674ca7}\label{jeu_8h_a98cf63cd9c376d122915bba397674ca7} 
 \index{jeu.h@{jeu.h}!bougeJeton@{bougeJeton}}
 \index{bougeJeton@{bougeJeton}!jeu.h@{jeu.h}}
 \doxysubsubsection{\texorpdfstring{bougeJeton()}{bougeJeton()}}
-{\footnotesize\ttfamily void bouge\+Jeton (\begin{DoxyParamCaption}\item[{matrice2D \&}]{mat,  }\item[{char}]{deplacement,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos,  }\item[{ushort \&}]{nb\+Coup,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void bouge\+Jeton (\begin{DoxyParamCaption}\item[{matrice2D \&}]{mat,  }\item[{char}]{deplacement,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Joueur,  }\item[{ushort \&}]{nb\+Coup,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{unsigned \&}]{compteur\+Coup }\end{DoxyParamCaption})}
 
 
 
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00021}{21}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+permet de gérer les déplacement du joueur en gérant les débordements et les collisions, Et l\textquotesingle{}incrémentation du nombre de coup et du compteur pour le cycle jour nuit 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mat} & la grille de notre labyrtinthe \\
+\hline
+{\em deplacement} & le caractère appuyer par l\textquotesingle{}utilisateur \\
+\hline
+{\em pos\+Joueur} & position du joueur \\
+\hline
+{\em nb\+Coup} & nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai \\
+\hline
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+{\em compteur\+Coup} & pour compter vraiment le nombre de coup / déplacement contrairement à nb\+Coup \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00031}{31}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_adb198392209d076240097620e3443ae3}\label{jeu_8h_adb198392209d076240097620e3443ae3} 
 \index{jeu.h@{jeu.h}!chargerConfigYAML@{chargerConfigYAML}}
@@ -89,7 +167,21 @@ Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00021}{21}} of file \mbox{\
 
 
 
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00100}{100}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+permet crée une map / dictionnaire cle\+: valeur depuis un fichier config.\+yaml 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nom\+Fichier} & le nom du fichier config en .yaml avec le format \textquotesingle{}cle\+: valeur\textquotesingle{} par ligne dedans \\
+\hline
+{\em config\+Defaut} & est une config par défaut sur laquelle on va se baser et modifier dedans si la cle existe déjà ou ajouté sinon \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+on renvoie notre nouveau dictionnaire avec tout notre config pour être utilisé notamment dans le init\+Params 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00151}{151}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_a7dfc45381af34b98e171a35a3fcbdb71}\label{jeu_8h_a7dfc45381af34b98e171a35a3fcbdb71} 
 \index{jeu.h@{jeu.h}!initMat@{initMat}}
@@ -99,7 +191,26 @@ Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00100}{100}} of file \mbox{
 
 
 
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00073}{73}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+permet de générer un labyrinthe aléatoire à partir de différent parametres 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mat} & la grille de notre labyrtinthe pour qui va être reset et initilisée \\
+\hline
+{\em nb\+Ligne} & nombre de ligne de notre grille du labyrinthe \\
+\hline
+{\em nb\+Column} & nombre de colonne de notre grille du labyrinthe \\
+\hline
+{\em position\+Joueur} & position du joueur sur la grille \\
+\hline
+{\em pos\+Drapeau} & position du drapeau sur la grille \\
+\hline
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00104}{104}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_aa87f0d77a04fa424a62edd4a9ea38eb4}\label{jeu_8h_aa87f0d77a04fa424a62edd4a9ea38eb4} 
 \index{jeu.h@{jeu.h}!initMatVide@{initMatVide}}
@@ -109,7 +220,20 @@ Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00073}{73}} of file \mbox{\
 
 
 
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00062}{62}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+permet de générer une matrice / grille du labyrinthe selon une taille donnée 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mat} & la grille de notre labyrtinthe \\
+\hline
+{\em nb\+Ligne} & nombre de ligne de notre grille du labyrinthe \\
+\hline
+{\em nb\+Column} & nombre de colonne de notre grille du labyrinthe \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00084}{84}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_ae64de15868ef908a32d7c3cfd73db125}\label{jeu_8h_ae64de15868ef908a32d7c3cfd73db125} 
 \index{jeu.h@{jeu.h}!initParams@{initParams}}
@@ -119,27 +243,110 @@ Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00062}{62}} of file \mbox{\
 
 
 
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00138}{138}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
-
-\Hypertarget{jeu_8h_ad86339c571b2bfd2a68149e90fc13d68}\label{jeu_8h_ad86339c571b2bfd2a68149e90fc13d68} 
-\index{jeu.h@{jeu.h}!LancementJeuOriginal@{LancementJeuOriginal}}
-\index{LancementJeuOriginal@{LancementJeuOriginal}!jeu.h@{jeu.h}}
-\doxysubsubsection{\texorpdfstring{LancementJeuOriginal()}{LancementJeuOriginal()}}
-{\footnotesize\ttfamily void Lancement\+Jeu\+Original (\begin{DoxyParamCaption}\item[{matrice2D \&}]{mat,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{joueur,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{drapeau,  }\item[{ushort \&}]{nb\+Coups,  }\item[{const string}]{niveau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{Liste\+Scores }\end{DoxyParamCaption})}
+va récupérer notre config par défaut dans un fichier .yaml et va modifier params avec les changements spécifiés 
 
 
-
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00215}{215}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
-
-\Hypertarget{jeu_8h_a210fcd4854d71b3f2790d3e7b349b22b}\label{jeu_8h_a210fcd4854d71b3f2790d3e7b349b22b} 
-\index{jeu.h@{jeu.h}!LancerModeAleatoire@{LancerModeAleatoire}}
-\index{LancerModeAleatoire@{LancerModeAleatoire}!jeu.h@{jeu.h}}
-\doxysubsubsection{\texorpdfstring{LancerModeAleatoire()}{LancerModeAleatoire()}}
-{\footnotesize\ttfamily void Lancer\+Mode\+Aleatoire (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{Liste\+Scores }\end{DoxyParamCaption})}
+\begin{DoxyParams}{Parameters}
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+{\em nom\+Fichier\+Config} & le nom du fichier config en .yaml transféré à la fonction charger\+Config\+YAML \\
+\hline
+\end{DoxyParams}
 
 
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00196}{196}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00152}{152}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+\Hypertarget{jeu_8h_a4d6b8a4fef0483a0d377e574e6f51159}\label{jeu_8h_a4d6b8a4fef0483a0d377e574e6f51159} 
+\index{jeu.h@{jeu.h}!lancementJeuOriginal@{lancementJeuOriginal}}
+\index{lancementJeuOriginal@{lancementJeuOriginal}!jeu.h@{jeu.h}}
+\doxysubsubsection{\texorpdfstring{lancementJeuOriginal()}{lancementJeuOriginal()}}
+{\footnotesize\ttfamily void lancement\+Jeu\+Original (\begin{DoxyParamCaption}\item[{matrice2D \&}]{mat,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{joueur,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{drapeau,  }\item[{ushort \&}]{nb\+Coups,  }\item[{const string}]{niveau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{Liste\+Scores }\end{DoxyParamCaption})}
+
+
+
+lance le jeu de base en fonction de plusieurs paramêtre, est une fonction générique permettant 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mat} & la grille de notre labyrtinthe pour qui va être reset et initilisée \\
+\hline
+{\em joueur} & position du joueur sur la grille \\
+\hline
+{\em drapeau} & position du drapeau sur la grille \\
+\hline
+{\em nb\+Coups} & nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai \\
+\hline
+{\em niveau} & une string étant le nom du fichier d\textquotesingle{}ou viens le niveau ou un nom si généré par aléatoire $<$rand\+Xx\+Y$>$ \\
+\hline
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00367}{367}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
+\Hypertarget{jeu_8h_a2d583e9aed45a08f12bf766d8179d5d2}\label{jeu_8h_a2d583e9aed45a08f12bf766d8179d5d2} 
+\index{jeu.h@{jeu.h}!lancerModeAleatoire@{lancerModeAleatoire}}
+\index{lancerModeAleatoire@{lancerModeAleatoire}!jeu.h@{jeu.h}}
+\doxysubsubsection{\texorpdfstring{lancerModeAleatoire()}{lancerModeAleatoire()}}
+{\footnotesize\ttfamily void lancer\+Mode\+Aleatoire (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{Liste\+Scores }\end{DoxyParamCaption})}
+
+
+
+Permet de lancer le jeu avec le mode aléatoire qui à besoin d\textquotesingle{}une taille pour générer aléatoirement un labyrinthe. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+{\em Liste\+Scores} & pour être transféré dans la fonction lancement\+Jeu\+Original \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00214}{214}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
+\Hypertarget{jeu_8h_aa2641b18c7d1a12950b81b4adb31e0fe}\label{jeu_8h_aa2641b18c7d1a12950b81b4adb31e0fe} 
+\index{jeu.h@{jeu.h}!lancerModeCampagne@{lancerModeCampagne}}
+\index{lancerModeCampagne@{lancerModeCampagne}!jeu.h@{jeu.h}}
+\doxysubsubsection{\texorpdfstring{lancerModeCampagne()}{lancerModeCampagne()}}
+{\footnotesize\ttfamily void lancer\+Mode\+Campagne (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{Liste\+Scores }\end{DoxyParamCaption})}
+
+
+
+Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+{\em Liste\+Scores} & pour être transféré dans la fonction lancement\+Jeu\+Original \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00254}{254}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
+\Hypertarget{jeu_8h_a2d6473c86e56e914c5e843ef2c007f52}\label{jeu_8h_a2d6473c86e56e914c5e843ef2c007f52} 
+\index{jeu.h@{jeu.h}!lancerModeDepuisFichier@{lancerModeDepuisFichier}}
+\index{lancerModeDepuisFichier@{lancerModeDepuisFichier}!jeu.h@{jeu.h}}
+\doxysubsubsection{\texorpdfstring{lancerModeDepuisFichier()}{lancerModeDepuisFichier()}}
+{\footnotesize\ttfamily void lancer\+Mode\+Depuis\+Fichier (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{Liste\+Scores }\end{DoxyParamCaption})}
+
+
+
+Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em params} & la config par défaut et chargée depuis config.\+yaml pour accéder au différentes touches et symboles configurés \\
+\hline
+{\em Liste\+Scores} & pour être transféré dans la fonction lancement\+Jeu\+Original \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00289}{289}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_a0f0eff3a4520a4bb6c5f5fa8edf6eccd}\label{jeu_8h_a0f0eff3a4520a4bb6c5f5fa8edf6eccd} 
 \index{jeu.h@{jeu.h}!operator==@{operator==}}
@@ -149,5 +356,19 @@ Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00152}{152}} of file \mbox{
 
 
 
-Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00094}{94}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+permet la comparaison de 2 postion pour savoir si elle son égal 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p1} & position 1 \\
+\hline
+{\em p2} & position 2 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vrai si p1 est p2 sont ont les mêmes abscisse et ordonée faux sinon 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00140}{140}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 

@@ -104,8 +104,6 @@ void initMatVide (matrice2D & mat, unsigned nbLigne, unsigned nbColumn )
 void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
              position & positionJoueur, position & posDrapeau, const parametres & params)
 {
-
-
     initMatVide(mat, nbLigne, nbColumn);
     genererLabyrinthe(mat, nbLigne, nbColumn, posDrapeau, params);
 
@@ -223,6 +221,7 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     // choix
     string niveau;
 
+    /*
     unsigned nbrL;
     unsigned nbrC;
     string Tmp;
@@ -236,13 +235,14 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
         cout << "faut donner un nbr impaire enft" << endl;
     nbrC = unsigned(stoi(Tmp));
+    */
 
-    initMat(mat, nbrL, nbrC, joueur, drapeau, params);
-    niveau = "rand" + to_string(nbrC) + 'x' + to_string(nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
+
+    initMat(mat, params.nbrL, params.nbrC, joueur, drapeau, params);
+    niveau = "rand" + to_string(params.nbrC) + 'x' + to_string(params.nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
 
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
     lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
-
 }
 
 

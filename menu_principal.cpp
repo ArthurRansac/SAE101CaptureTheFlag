@@ -13,6 +13,7 @@
 #include <random> // rendre les menus aléatoire à chaque intialisation pour plus de peps
 #include <scores.h>
 #include <jeu.h>
+#include <predicat.h>
 
 using namespace std;
 
@@ -32,7 +33,7 @@ void pause(double duree) // en seconde peut être utile à voir
  * @return on renvoie notre choix de bouton sous forme d'une string étant le texte de ce bouton
  * ( tout les textes de boutons des différents menu sont stocké dans constantes.h ( pas choisi des index ou nombre de bouton pour une meilleurs sémantique et debug aussi ))
  */
-string menuPrincipal(const parametres & params)
+string menuPrincipal(parametres & params)
 {
 
     // seed pour l'aléatoire
@@ -106,12 +107,17 @@ void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params
  * @param params permet d'être transféré dans les différents fonction appelées en fonction du choix fait
  * @param ListeScores permet d'être transféré dans les différents fonction appelées en fonction du choix fait
  */
-void GestionMenuPrincipal(const string choix,const parametres & params, vector<score> & ListeScores)
+void gestionMenuPrincipal(const string choix,parametres & params, vector<score> & ListeScores)
 {
     if (choix == TextsBoutonMenuPrincipale[0])
     {
         // lancement de sélection des différents mode de jeu
         afficheSelectionModeDeJeu(params,ListeScores);
+    }
+    if (choix == TextsBoutonMenuPrincipale[1])
+    {
+        // lancement du menu de modification de la taille de la grille aléatoire
+        afficheChoixModificationTailleGrillePourModeAleatoire(params);
     }
     if (choix == TextsBoutonMenuPrincipale[2])
     {
@@ -215,3 +221,22 @@ bool GestionMenuChoixMode(const string choix,const parametres & params, vector<s
     return true;
 }
 
+unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande)
+{
+    afficherDansUneBox(kTextDemande,2,1,kNoir,kCyan); // pas de couleur en base
+    string Tmp;
+    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
+        cout << "faut donner un nbr impaire enft" << endl;
+    return unsigned(stoi(Tmp));
+}
+
+void afficheChoixModificationTailleGrillePourModeAleatoire(parametres & params)
+{
+    clearScreen();
+    afficherDansUneBox("Choix des taille ",2,1,kNoir,kCyan);
+    params.nbrC =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille horizontale");
+    params.nbrL =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille vertical");
+    afficherRevenirAuMenuPrincipal();
+    getch(); // va attendre jusqua une entrée clavier pour arréter l'affichage et revenir au menu principal qui est la fonction qui l'appel
+
+}

@@ -39,6 +39,9 @@ struct parametres {
     unsigned couleurJoueur  = kRouge;
     unsigned couleurDrapeau = kBleu;
     unsigned couleurMur     = kMagenta;
+
+    unsigned nbrL = kNbrLigneDefaut;
+    unsigned nbrC = kNbrColonneDefaut;
 };
 
 struct score
@@ -47,5 +50,7 @@ struct score
     unsigned nbCoups;
     string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
 };
+
+
 
 #endif // TYPE_H
