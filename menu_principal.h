@@ -1,7 +1,16 @@
 #ifndef MENU_PRINCIPAL_H
 #define MENU_PRINCIPAL_H
 
+/**
+ * @file menu_principal.h
+ * @brief header des différents fonction du menu principal
+ * @author Ransac Arthur
+ * @date 2026-12-14
+ */
+
+
 #include <type.h>
+
 
 void pause(double duree);
 string menuPrincipal(const parametres & params);

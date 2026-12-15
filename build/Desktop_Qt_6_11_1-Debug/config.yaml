@@ -1,6 +1,7 @@
 toucheHaut: z
 toucheBas: s
-toucheGauche: a
-toucheDroite: e
+toucheGauche: q
+toucheDroite: d
+toucheSelect: e
 symboleJoueur: Y
 symboleDrapeau: M

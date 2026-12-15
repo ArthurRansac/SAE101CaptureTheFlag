@@ -1,8 +1,8 @@
 /**
- * @file menu_principale.cpp
+ * @file menu_principal.cpp
  * @brief gestion du menu principal avec des boutons
  * @author Ransac Arthur
- * @date 2026-12-13
+ * @date 2026-12-14
  */
 
 #include <menu_principal.h>
@@ -10,19 +10,28 @@
 #include <affichage.h>
 #include <iostream>
 #include <ctime>
-#include <random>
+#include <random> // rendre les menus aléatoire à chaque intialisation pour plus de peps
 #include <scores.h>
 #include <jeu.h>
 
 using namespace std;
 
 
-
+/**
+ * @brief permet de faire de petites pauses pas encore utile mais peut l'être notamment pour éviter les clignotement lors d'affichage répétés
+ * @param duree un nombre réel plutôt long car time(NULL) semble être géant donc il faut ça pour éviter des problèmes
+ */
 void pause(double duree) // en seconde peut être utile à voir
 {
     while (time(NULL) < duree){}
 }
 
+/**
+ * @brief la boucle principale qui permet de se deplacer dans les boutons du menu jusqua selectionner un bouton
+ * @param params pour pouvoir récupérer les touche depuis la config car l'affichage des tool tips sur les touches et modulaire bien sur
+ * @return on renvoie notre choix de bouton sous forme d'une string étant le texte de ce bouton
+ * ( tout les textes de boutons des différents menu sont stocké dans constantes.h ( pas choisi des index ou nombre de bouton pour une meilleurs sémantique et debug aussi ))
+ */
 string menuPrincipal(const parametres & params)
 {
 
@@ -55,6 +64,10 @@ string menuPrincipal(const parametres & params)
     }
 }
 
+/**
+ * @brief permet d'afficher de manière dynamique les touches load depuis le fichier config.yaml ou la config default pour se déplacer dans les menus
+ * @param params pour récupérer les différentes touches nécessaire dans la config
+ */
 void afficherInfoDeplacementMenu(const parametres & params)
 {
     // afficher les instructions du menu (touches) la concaténation est un peu débile car il faut pas de constante et tt entre string et char
@@ -68,7 +81,12 @@ void afficherInfoDeplacementMenu(const parametres & params)
     afficherDansUneBox(infoMenu,2,2, kCyan,kMagenta);
 }
 
-
+/**
+ * @brief permet de faire bouger en fonction des touches appuyée le curseur avec un système de retours au début quand on arrive à la fin de la liste de bouton sur l'écran
+ * @param posCurseur l'index du curseur commencant à 0
+ * @param c la touche appuyer par l'utilisateur
+ * @param params pour récupérer les touche config et comparer avec c (savoir si on va à gauche droite ou rien)
+ */
 void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params)
 {
     if (c == params.toucheDroite)
@@ -78,7 +96,13 @@ void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params
     posCurseur=posCurseur%TextsBoutonMenuPrincipale.size();
 }
 
-
+/**
+ * @brief si on appuie sur la touche pour selectionner notre choix dans le menu principal, alors c'est ici que l'on va gérer quoi faire en fonction du choix
+ * (différents boutons <selection mode de jeu>, <choix taille grille>, <consulter top 10>, <consulter regle> )
+ * @param choix le texte stocké dans constante.h du bouton appuyé pas l'utilisateur permet de savoir lequel à était appuyé tout simplement
+ * @param params permet d'être transféré dans les différents fonction appelées en fonction du choix fait
+ * @param ListeScores permet d'être transféré dans les différents fonction appelées en fonction du choix fait
+ */
 void GestionMenuPrincipal(const string choix,const parametres & params, vector<score> & ListeScores)
 {
     if (choix == TextsBoutonMenuPrincipale[0])
@@ -92,19 +116,30 @@ void GestionMenuPrincipal(const string choix,const parametres & params, vector<s
     }
 }
 
+/**
+ * @brief affiche une box avec les indication pour revenir au menu principal notamment le fait d'appuyer sur n'importe qu'elle touche
+ */
 void afficherRevenirAuMenuPrincipal()
 {
     afficherDansUneBox("(revenir au menu principal) : ?", 1, 2, kCyan,kMagenta);
 }
 
-
+/**
+ * @brief une fonction intermédiaire qui permet l'affichage à l'aide d'autre fonction du menu du classement, gère aussi l'affichage des indications pour en sortir et le fait d'en sortir
+ * @param ListeScores pour récupérer les scores qui ont été chargé depuis le fichier scores.yaml et le transféré à la fonction afficherTop10
+ */
 void afficheTop10Menu(const vector<score> & ListeScores)
 {
     afficherTop10(ListeScores);
     afficherRevenirAuMenuPrincipal();
-    getch();
+    getch(); // va attendre jusqua une entrée clavier pour arréter l'affichage et revenir au menu principal qui est la fonction qui l'appel
 }
 
+/**
+ * @brief affiche et gère le menu complet de choix des modes de jeu et les fait de revenir au menu principal
+ * @param params pour récupérer les différentes touches nécessaire dans la config
+ * @param ListeScores pour être transféré dans la selection du mode qui lui même la tranféfer au lancement du jeu qui en a besoin
+ */
 void afficheSelectionModeDeJeu(const parametres & params,vector<score> & ListeScores)
 {
     vector<unsigned> BorduresW {13,8,1,1};
@@ -138,9 +173,17 @@ void afficheSelectionModeDeJeu(const parametres & params,vector<score> & ListeSc
         }
         clearScreen();
     }
-
 }
 
+/**
+ * @brief gère la selection d'un mode de jeu entre <aléatoire>, <chargement depuis fichier>, <campagne>, <revenir au menu principal> et appel les fonctions correspondante selon le choix fait
+ * @param choix le texte stocké dans constante.h du bouton appuyé pas l'utilisateur permet de savoir lequel à était appuyé tout simplement
+ * @param params pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la config
+ * @param ListeScores pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la liste des scores pour la mettre à jour
+ * @return on va lancer le jeu et à la fin seulement le return false va s'effectuer et nous permettre de dire à la fonction afficheSelectionModeDeJeu de aussi se stoper,
+ * et donc nous faire remonter directement au menu principal à la fin d'une partie. Si vrai c'est que rien a été fait ne devrait pas arriver mais on sait jamais
+ *  ( l'idée c'est que false nous fait revenir au menu principal )
+ */
 bool GestionMenuChoixMode(const string choix,const parametres & params, vector<score> & ListeScores)
 {
     if (choix == TextsBoutonModeJeu[0])

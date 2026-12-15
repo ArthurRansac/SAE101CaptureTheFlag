@@ -1,0 +1,53 @@
+\doxysection{constantes.\+h}
+\hypertarget{constantes_8h_source}{}\label{constantes_8h_source}\mbox{\hyperlink{constantes_8h}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CONSTANTES\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CONSTANTES\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00014\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_a48dd28244214718f7e20ef7d4eeb1c4f}{kReset}}\ \ \ (0);}
+\DoxyCodeLine{00017\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}}\ \ \ \ (30);}
+\DoxyCodeLine{00018\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_a09f6c1f86e524c491f0b16360acdc155}{kRouge}}\ \ \ (31);}
+\DoxyCodeLine{00019\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_a5130213c28f653a5ea5ad820e53a06a9}{kVert}}\ \ \ \ (32);}
+\DoxyCodeLine{00020\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_aabbfcb8375519eca3dc4d7c008d2a653}{kJaune}}\ \ \ (33);}
+\DoxyCodeLine{00021\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_a3b7c7201ab4be745110d3efee65bfc86}{kBleu}}\ \ \ \ (34);}
+\DoxyCodeLine{00022\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_a160bba536ed3c49355d02a5fbab004d4}{kMagenta}}\ (35);}
+\DoxyCodeLine{00023\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_ab50a66fb881221cd33e64c6bf96ee62c}{kCyan}}\ \ \ \ (36);}
+\DoxyCodeLine{00024\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}}\ \ \ (97);}
+\DoxyCodeLine{00025\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_ad7f56b907e044a82dd1fe995705b7209}{kCouleurSelection}}\ =\ \mbox{\hyperlink{constantes_8h_aabbfcb8375519eca3dc4d7c008d2a653}{kJaune}};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_afdb20858d1188866102ad382ab841670}{kMur}}\ \ \ \ =\ \textcolor{charliteral}{'\#'};}
+\DoxyCodeLine{00028\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_a09646b3ce306ff0c9ecedb9ca03b3d6a}{kEmpty}}\ =\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{00029\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_ac133304ff32b149420b818645aa3af57}{kSymboleJoueur1}}\ =\ \textcolor{charliteral}{'X'};}
+\DoxyCodeLine{00030\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_a83a3143d955711b192a0bb5464e357db}{kSymboleArrivee}}\ =\ \textcolor{charliteral}{'O'};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_af5b616a550d7124f41b38c59e0d6155d}{kToucheHautDefaut}}\ =\ \textcolor{charliteral}{'z'};}
+\DoxyCodeLine{00033\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_a22896ba186fe03d48cd81789a7249daa}{kToucheBasDefaut}}\ =\ \textcolor{charliteral}{'s'};}
+\DoxyCodeLine{00034\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_a9d373549f69d0b1be924fd2af3635ef4}{kToucheGaucheDefaut}}\ =\ \textcolor{charliteral}{'q'};}
+\DoxyCodeLine{00035\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_a9c8a4a6573bcc3b6eda169bfa7bbe71e}{kToucheDroiteDefaut}}\ =\ \textcolor{charliteral}{'d'};}
+\DoxyCodeLine{00036\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{constantes_8h_a94bede9b354a806126e901642657aa88}{kToucheSelectDefaut}}\ =\ \textcolor{charliteral}{'h'};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{constantes_8h_aa3d68374e653e9134aecdc164dba15b2}{kTailleMaxDuPseudo}}\ =\ 13;\ \textcolor{comment}{//\ ps\ liée\ avec\ l'affichage\ des\ pseudo\ dans\ le\ classement\ aussi}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{const}\ vector<string>\ \mbox{\hyperlink{constantes_8h_a65acd56ef054dfcf0a1df38a99b3b9cb}{TextsBoutonMenuPrincipale}}\ \{\textcolor{stringliteral}{"{}selection\ mode\ de\ jeu"{}},\ \textcolor{stringliteral}{"{}choix\ taille\ grille"{}},\ \textcolor{stringliteral}{"{}consulter\ top10"{}},\ \textcolor{stringliteral}{"{}consulter\ regles"{}}\};}
+\DoxyCodeLine{00041\ \textcolor{keyword}{const}\ vector<string>\ \mbox{\hyperlink{constantes_8h_a340eab177972767173c71dc313af34bf}{TextsBoutonModeJeu}}\ \{\textcolor{stringliteral}{"{}aleatoire"{}},\textcolor{stringliteral}{"{}charge\ depuis\ fichier"{}},\ \textcolor{stringliteral}{"{}campagne"{}},\ \textcolor{stringliteral}{"{}revenir\ au\ menu\ pricipal"{}}\};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keyword}{const}\ map<string,\ char>\ \mbox{\hyperlink{constantes_8h_a66f6e36fb55cec244129428377a204d7}{kConfigDefaut}}\ =}
+\DoxyCodeLine{00044\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \{\textcolor{stringliteral}{"{}toucheHaut"{}},\ \ \ \ \ \mbox{\hyperlink{constantes_8h_af5b616a550d7124f41b38c59e0d6155d}{kToucheHautDefaut}}\},}
+\DoxyCodeLine{00046\ \ \ \ \ \{\textcolor{stringliteral}{"{}toucheBas"{}},\ \ \ \ \ \ \mbox{\hyperlink{constantes_8h_a22896ba186fe03d48cd81789a7249daa}{kToucheBasDefaut}}\},}
+\DoxyCodeLine{00047\ \ \ \ \ \{\textcolor{stringliteral}{"{}toucheGauche"{}},\ \ \ \mbox{\hyperlink{constantes_8h_a9d373549f69d0b1be924fd2af3635ef4}{kToucheGaucheDefaut}}\},}
+\DoxyCodeLine{00048\ \ \ \ \ \{\textcolor{stringliteral}{"{}toucheDroite"{}},\ \ \ \mbox{\hyperlink{constantes_8h_a9c8a4a6573bcc3b6eda169bfa7bbe71e}{kToucheDroiteDefaut}}\},}
+\DoxyCodeLine{00049\ \ \ \ \ \{\textcolor{stringliteral}{"{}symboleJoueur"{}},\ \ \mbox{\hyperlink{constantes_8h_ac133304ff32b149420b818645aa3af57}{kSymboleJoueur1}}\},}
+\DoxyCodeLine{00050\ \ \ \ \ \{\textcolor{stringliteral}{"{}symboleDrapeau"{}},\ \mbox{\hyperlink{constantes_8h_a83a3143d955711b192a0bb5464e357db}{kSymboleArrivee}}\},}
+\DoxyCodeLine{00051\ \ \ \ \ \{\textcolor{stringliteral}{"{}toucheSelect"{}},\ \ \ \mbox{\hyperlink{constantes_8h_a94bede9b354a806126e901642657aa88}{kToucheSelectDefaut}}\}}
+\DoxyCodeLine{00052\ \};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CONSTANTES\_H}}
+
+\end{DoxyCode}

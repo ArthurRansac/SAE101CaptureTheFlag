@@ -3,26 +3,27 @@
 <area shape="rect" id="Node000002" href="$scores_8h.html" title="header pour les différentes fonctions qui gère le score persistant avec fichier yaml" alt="" coords="5,79,81,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="260,33,95,78,94,73,259,28"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="105,79,179,104"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="276,33,181,75,179,71,274,28"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="276,33,181,75,179,71,274,28"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="203,79,283,104"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="293,33,263,70,259,66,289,29"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="293,33,263,70,259,66,289,29"/>
 <area shape="rect" id="Node000010" href="$labyrinthe_8h.html" title="header des différentes fonction pour générer le labyrinthe" alt="" coords="308,79,408,104"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="312,29,342,66,338,70,308,33"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="312,29,342,66,338,70,308,33"/>
 <area shape="rect" id="Node000011" href="$affichage_8h.html" title="header de l&#39;affichage" alt="" coords="432,79,527,104"/>
-<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="330,28,439,71,437,76,328,33"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="330,28,439,71,437,76,328,33"/>
 <area shape="rect" id="Node000012" title=" " alt="" coords="551,79,637,104"/>
-<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="347,28,538,74,537,79,346,33"/>
-<area shape="rect" id="Node000003" href="$type_8h.html" title="header des différentes type custom du projet" alt="" coords="300,152,363,177"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="82,99,287,150,286,155,81,105"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="167,225,229,251"/>
-<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="58,102,177,214,174,218,54,106"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="311,180,233,221,231,216,309,175"/>
-<area shape="rect" id="Node000005" href="$constantes_8h.html" title="header des différentes constantes du projet" alt="" coords="279,225,384,251"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="334,178,334,212,329,212,329,178"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="263,299,322,324"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="327,252,308,288,303,285,323,250"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="346,299,397,324"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="340,250,360,285,356,288,336,252"/>
-<area shape="poly" id="edge11_Node000010_Node000003" title=" " alt="" coords="356,105,343,140,338,138,351,103"/>
-<area shape="poly" id="edge13_Node000011_Node000003" title=" " alt="" coords="457,106,369,148,367,144,454,102"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="347,28,538,74,537,79,346,33"/>
+<area shape="rect" id="Node000003" href="$type_8h.html" title="header des différentes type custom du projet" alt="" coords="189,152,252,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="73,102,180,144,178,149,71,106"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="81,225,144,251"/>
+<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="51,103,104,212,99,214,47,106"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="63,299,122,324"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="47,104,54,167,71,250,84,285,79,287,66,251,49,168,42,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="205,180,143,220,140,215,202,175"/>
+<area shape="rect" id="Node000005" href="$constantes_8h.html" title="header des différentes constantes du projet" alt="" coords="168,225,273,251"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="223,178,223,212,218,212,218,178"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="201,253,127,294,125,289,199,248"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="195,299,246,324"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="223,251,223,285,218,285,218,251"/>
+<area shape="poly" id="edge12_Node000010_Node000003" title=" " alt="" coords="337,106,256,148,254,143,335,102"/>
+<area shape="poly" id="edge14_Node000011_Node000003" title=" " alt="" coords="438,107,266,154,265,149,437,101"/>
 </map>

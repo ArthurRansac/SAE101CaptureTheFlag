@@ -2,7 +2,7 @@
  * @file predicat.cpp
  * @brief tout les prédicats estQlqchose qui peuvent être utile dans plusieur fichié
  * @author Ransac Arthur
- * @date 2026-12-13
+ * @date 2026-12-14
  */
 
 #include <predicat.h>
@@ -11,7 +11,14 @@
 
 using namespace std;
 
-bool estCorrompu(string strCheck, string & ligneCourante) // on part du principe qu'il y a un :
+
+/**
+ * @brief dans un fichier yaml de type str: ? va permettre de verifier tout seul si le str est le bon et que le : est bien présent avec prévention maximal des crashs
+ * @param strCheck une string qui va devoirs être la même que celle avant le : dans le fichier yaml
+ * @param ligneCourante en général une ligne récupérée d'un fichier yaml avec getline(ifs, ligneCourante) sous forme str: ?
+ * @return vrai si la ligne est considéré comme corrompu, donc le check n'est pas possible ou faux false si tout va bien
+ */
+bool estCorrompu(const string strCheck,string & ligneCourante)
 {
     string ligne = ligneCourante;
     size_t pos2point = ligne.find(':');
@@ -25,18 +32,26 @@ bool estCorrompu(string strCheck, string & ligneCourante) // on part du principe
     return false;
 }
 
-
+/**
+ * @brief utilisé dans labyrinth pour générer le labyrinthe aléatoirement
+ * @author ?
+ */
 bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonnes) {
     return (ordonnee > 0 && ordonnee < static_cast<int>(nbLignes) - 1 &&
             abscisse > 0 && abscisse < static_cast<int>(nbColonnes) - 1);
 }
 
 
-bool isStringAlpha(const string & ligne)
+/**
+ * @brief permet une extension de la fonction isdigit qui fonctionne que sur les char pour fonctionner sur les strings
+ * @param ligne une string que l'on ne modifie pas pour vérifier si c'est bien que des chiffres
+ * @return vrai si il y a que des chiffres et faux sinon
+ */
+bool isStringDigit(const string & ligne)
 {
     for (char car : ligne)
     {
-        if (!isdigit(car))
+        if (!isdigit(car)) // peut être voir si des + ou moins au début marche aussi si besoin,  on prend tt façon pas les float ici
             return false;
     }
     return true;

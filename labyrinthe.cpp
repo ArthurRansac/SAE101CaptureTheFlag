@@ -99,7 +99,7 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
  * @file labyrinthe.cpp
  * @brief création du labyrinthe à partir d'un fichier yaml, aide du tp13
  * @author Arthur Ransac
- * @date ?
+ * @date 10/12/2026
  */
 
 bool placerUnElementDansMat(matrice2D & mat, const position & posElem, const char symbol)

@@ -101,7 +101,6 @@ map<string, char> chargerConfigYAML (const string & nomFichier,
                                     const map<string, char> & configDefaut)
 {
 
-    // TODO verif mieux les erreur avec estCorrompu et autre
     map<string, char> configResult = configDefaut; // semble bien créer une copie
     ifstream ifs;
     ifs.open(nomFichier);
@@ -146,6 +145,7 @@ void initParams (parametres & params, const string & nomFichierConfig)
     params.toucheDroite = config["toucheDroite"];
     params.symboleJoueur = config["symboleJoueur"];
     params.symboleDrapeau = config["symboleDrapeau"];
+    params.toucheSelect = config["toucheSelect"];
 }
 
 
@@ -166,12 +166,12 @@ void LancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     string Tmp;
 
     cout << "donner le nbr de ligne(impaire):";
-    for (cin >> Tmp;!isStringAlpha(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
+    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
         cout << "faut donner un nbr impaire enft" << endl;
     nbrL = unsigned(stoi(Tmp));
 
     cout << "donner le nbr de colonne(impaire):";
-    for (cin >> Tmp;!isStringAlpha(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
+    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
         cout << "faut donner un nbr impaire enft" << endl;
     nbrC = unsigned(stoi(Tmp));
 

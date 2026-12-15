@@ -47,7 +47,8 @@ const map<string, char> kConfigDefaut =
     {"toucheGauche",   kToucheGaucheDefaut},
     {"toucheDroite",   kToucheDroiteDefaut},
     {"symboleJoueur",  kSymboleJoueur1},
-    {"symboleDrapeau", kSymboleArrivee}
+    {"symboleDrapeau", kSymboleArrivee},
+    {"toucheSelect",   kToucheSelectDefaut}
 };
 
 

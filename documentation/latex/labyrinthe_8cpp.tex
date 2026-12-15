@@ -1,0 +1,97 @@
+\doxysection{Référence du fichier labyrinthe.\+cpp}
+\hypertarget{labyrinthe_8cpp}{}\label{labyrinthe_8cpp}\index{labyrinthe.cpp@{labyrinthe.cpp}}
+
+
+création du labyrinthe  
+
+
+{\ttfamily \#include $<$labyrinthe.\+h$>$}\newline
+{\ttfamily \#include $<$constantes.\+h$>$}\newline
+{\ttfamily \#include $<$random$>$}\newline
+{\ttfamily \#include $<$stack$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$type.\+h$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$jeu.\+h$>$}\newline
+Graphe des dépendances par inclusion de labyrinthe.\+cpp\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{labyrinthe_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{labyrinthe_8cpp_a19d7fa1c5cd467374ba3ed7259ff04bf}{generer\+Labyrinthe}} (\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&labyrinthe, unsigned nb\+Lignes, unsigned nb\+Colonnes, \mbox{\hyperlink{structposition}{position}} \&pos\+Drapeau, const \mbox{\hyperlink{structparametres}{parametres}} \&params)
+\item 
+bool \mbox{\hyperlink{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}{placer\+Un\+Element\+Dans\+Mat}} (\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&mat, const \mbox{\hyperlink{structposition}{position}} \&pos\+Elem, const char symbol)
+\item 
+bool \mbox{\hyperlink{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}{recup\+Une\+Position}} (\mbox{\hyperlink{structposition}{position}} \&pos, ifstream \&ifs)
+\item 
+bool \mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{recup\+Unsigned\+Nbr\+Depuis\+Ligne}} (unsigned \&n, ifstream \&ifs, const string prefix)
+\item 
+bool \mbox{\hyperlink{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6}{rempli\+Mat}} (const unsigned nbrL, const unsigned nbrC, ifstream \&ifs, \mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&mat, const \mbox{\hyperlink{structparametres}{parametres}} \&params)
+\item 
+bool \mbox{\hyperlink{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}{init\+Jeu\+Fichier}} (const string \&nom\+Fichier, \mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&mat, \mbox{\hyperlink{structposition}{position}} \&pos\+Joueur, \mbox{\hyperlink{structposition}{position}} \&pos\+Drapeau, const \mbox{\hyperlink{structparametres}{parametres}} \&params)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+création du labyrinthe 
+
+création du labyrinthe à partir d\textquotesingle{}un fichier yaml, aide du tp13
+
+\begin{DoxyAuthor}{Auteur}
+Alain Casali 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+?
+\end{DoxyDate}
+\begin{DoxyAuthor}{Auteur}
+Arthur Ransac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+10/12/2026 
+\end{DoxyDate}
+
+
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{labyrinthe_8cpp_a19d7fa1c5cd467374ba3ed7259ff04bf}\label{labyrinthe_8cpp_a19d7fa1c5cd467374ba3ed7259ff04bf} 
+\index{labyrinthe.cpp@{labyrinthe.cpp}!genererLabyrinthe@{genererLabyrinthe}}
+\index{genererLabyrinthe@{genererLabyrinthe}!labyrinthe.cpp@{labyrinthe.cpp}}
+\doxysubsubsection{\texorpdfstring{genererLabyrinthe()}{genererLabyrinthe()}}
+{\footnotesize\ttfamily void generer\+Labyrinthe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{labyrinthe,  }\item[{unsigned}]{nb\+Lignes,  }\item[{unsigned}]{nb\+Colonnes,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Drapeau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+
+\Hypertarget{labyrinthe_8cpp_a47933e9570e85528960275a988461c91}\label{labyrinthe_8cpp_a47933e9570e85528960275a988461c91} 
+\index{labyrinthe.cpp@{labyrinthe.cpp}!initJeuFichier@{initJeuFichier}}
+\index{initJeuFichier@{initJeuFichier}!labyrinthe.cpp@{labyrinthe.cpp}}
+\doxysubsubsection{\texorpdfstring{initJeuFichier()}{initJeuFichier()}}
+{\footnotesize\ttfamily bool init\+Jeu\+Fichier (\begin{DoxyParamCaption}\item[{const string \&}]{nom\+Fichier,  }\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Joueur,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Drapeau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+
+\Hypertarget{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d}\label{labyrinthe_8cpp_a9f1862c7632d05584331da677027137d} 
+\index{labyrinthe.cpp@{labyrinthe.cpp}!placerUnElementDansMat@{placerUnElementDansMat}}
+\index{placerUnElementDansMat@{placerUnElementDansMat}!labyrinthe.cpp@{labyrinthe.cpp}}
+\doxysubsubsection{\texorpdfstring{placerUnElementDansMat()}{placerUnElementDansMat()}}
+{\footnotesize\ttfamily bool placer\+Un\+Element\+Dans\+Mat (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{const \mbox{\hyperlink{structposition}{position}} \&}]{pos\+Elem,  }\item[{const char}]{symbol }\end{DoxyParamCaption})}
+
+\Hypertarget{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1}\label{labyrinthe_8cpp_a05b0c18e79a004f8a9ad8fb75eb8c3d1} 
+\index{labyrinthe.cpp@{labyrinthe.cpp}!recupUnePosition@{recupUnePosition}}
+\index{recupUnePosition@{recupUnePosition}!labyrinthe.cpp@{labyrinthe.cpp}}
+\doxysubsubsection{\texorpdfstring{recupUnePosition()}{recupUnePosition()}}
+{\footnotesize\ttfamily bool recup\+Une\+Position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos,  }\item[{ifstream \&}]{ifs }\end{DoxyParamCaption})}
+
+\Hypertarget{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}\label{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305} 
+\index{labyrinthe.cpp@{labyrinthe.cpp}!recupUnsignedNbrDepuisLigne@{recupUnsignedNbrDepuisLigne}}
+\index{recupUnsignedNbrDepuisLigne@{recupUnsignedNbrDepuisLigne}!labyrinthe.cpp@{labyrinthe.cpp}}
+\doxysubsubsection{\texorpdfstring{recupUnsignedNbrDepuisLigne()}{recupUnsignedNbrDepuisLigne()}}
+{\footnotesize\ttfamily bool recup\+Unsigned\+Nbr\+Depuis\+Ligne (\begin{DoxyParamCaption}\item[{unsigned \&}]{n,  }\item[{ifstream \&}]{ifs,  }\item[{const string}]{prefix }\end{DoxyParamCaption})}
+
+\Hypertarget{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6}\label{labyrinthe_8cpp_af648b0f2886f05d44edcb83543c19ec6} 
+\index{labyrinthe.cpp@{labyrinthe.cpp}!rempliMat@{rempliMat}}
+\index{rempliMat@{rempliMat}!labyrinthe.cpp@{labyrinthe.cpp}}
+\doxysubsubsection{\texorpdfstring{rempliMat()}{rempliMat()}}
+{\footnotesize\ttfamily bool rempli\+Mat (\begin{DoxyParamCaption}\item[{const unsigned}]{nbrL,  }\item[{const unsigned}]{nbrC,  }\item[{ifstream \&}]{ifs,  }\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+

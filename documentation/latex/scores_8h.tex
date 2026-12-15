@@ -1,0 +1,105 @@
+\doxysection{Référence du fichier scores.\+h}
+\hypertarget{scores_8h}{}\label{scores_8h}\index{scores.h@{scores.h}}
+
+
+header pour les différentes fonctions qui gère le score persistant avec fichier yaml  
+
+
+{\ttfamily \#include $<$type.\+h$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+Graphe des dépendances par inclusion de scores.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=270pt]{scores_8h__incl}
+\end{center}
+\end{figure}
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{scores_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Fonctions}
+\begin{DoxyCompactItemize}
+\item 
+vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \mbox{\hyperlink{scores_8h_a0490ac0797b841ff30a29f9259702cb1}{charger\+Scores}} (const string \&nom\+Fichier)
+\item 
+void \mbox{\hyperlink{scores_8h_a8a3f69f7d6deecd20b12011ecded24cd}{ajouter\+Score}} (vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&liste\+Scores, const \mbox{\hyperlink{structscore}{score}} \&nouveau\+Score)
+\item 
+bool \mbox{\hyperlink{scores_8h_a489e73da3a02d8d4fa0a08ddf805bbc3}{sauvegarder\+Scores}} (const string \&nom\+Fichier, const vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&liste\+Scores)
+\item 
+bool \mbox{\hyperlink{scores_8h_a6a76e7ade82be2e743bdc8f968f95441}{compare\+Pour\+Trie\+Nb\+Coup}} (\mbox{\hyperlink{structscore}{score}} s1, \mbox{\hyperlink{structscore}{score}} s2)
+\item 
+void \mbox{\hyperlink{scores_8h_ab64efadec9b2a9dbdc93d8a8010e2c3f}{tri\+Liste\+Score}} (vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&liste\+Scores)
+\item 
+void \mbox{\hyperlink{scores_8h_a22652578a517e77aa4a632d02788137b}{afficher\+Top10}} (const vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&liste\+Scores)
+\item 
+string \mbox{\hyperlink{scores_8h_a11a313ae7d9874c25c21462998ac428f}{recup\+String\+Depuis\+Score}} (const string \&choix\+Param, const unsigned index, const vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&liste\+Scores)
+\item 
+void \mbox{\hyperlink{scores_8h_a508d409526f1024a8cf5cd2b08ede249}{afficher\+Ligne\+Depuis\+Score}} (const string \&choix\+Param, const vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&liste\+Scores)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Description détaillée}
+header pour les différentes fonctions qui gère le score persistant avec fichier yaml 
+
+\begin{DoxyAuthor}{Auteur}
+Ransac Arthur 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2026-\/12-\/13 
+\end{DoxyDate}
+
+
+\doxysubsection{Documentation des fonctions}
+\Hypertarget{scores_8h_a508d409526f1024a8cf5cd2b08ede249}\label{scores_8h_a508d409526f1024a8cf5cd2b08ede249} 
+\index{scores.h@{scores.h}!afficherLigneDepuisScore@{afficherLigneDepuisScore}}
+\index{afficherLigneDepuisScore@{afficherLigneDepuisScore}!scores.h@{scores.h}}
+\doxysubsubsection{\texorpdfstring{afficherLigneDepuisScore()}{afficherLigneDepuisScore()}}
+{\footnotesize\ttfamily void afficher\+Ligne\+Depuis\+Score (\begin{DoxyParamCaption}\item[{const string \&}]{choix\+Param,  }\item[{const vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{liste\+Scores }\end{DoxyParamCaption})}
+
+\Hypertarget{scores_8h_a22652578a517e77aa4a632d02788137b}\label{scores_8h_a22652578a517e77aa4a632d02788137b} 
+\index{scores.h@{scores.h}!afficherTop10@{afficherTop10}}
+\index{afficherTop10@{afficherTop10}!scores.h@{scores.h}}
+\doxysubsubsection{\texorpdfstring{afficherTop10()}{afficherTop10()}}
+{\footnotesize\ttfamily void afficher\+Top10 (\begin{DoxyParamCaption}\item[{const vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{liste\+Scores }\end{DoxyParamCaption})}
+
+\Hypertarget{scores_8h_a8a3f69f7d6deecd20b12011ecded24cd}\label{scores_8h_a8a3f69f7d6deecd20b12011ecded24cd} 
+\index{scores.h@{scores.h}!ajouterScore@{ajouterScore}}
+\index{ajouterScore@{ajouterScore}!scores.h@{scores.h}}
+\doxysubsubsection{\texorpdfstring{ajouterScore()}{ajouterScore()}}
+{\footnotesize\ttfamily void ajouter\+Score (\begin{DoxyParamCaption}\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{liste\+Scores,  }\item[{const \mbox{\hyperlink{structscore}{score}} \&}]{nouveau\+Score }\end{DoxyParamCaption})}
+
+\Hypertarget{scores_8h_a0490ac0797b841ff30a29f9259702cb1}\label{scores_8h_a0490ac0797b841ff30a29f9259702cb1} 
+\index{scores.h@{scores.h}!chargerScores@{chargerScores}}
+\index{chargerScores@{chargerScores}!scores.h@{scores.h}}
+\doxysubsubsection{\texorpdfstring{chargerScores()}{chargerScores()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ charger\+Scores (\begin{DoxyParamCaption}\item[{const string \&}]{nom\+Fichier }\end{DoxyParamCaption})}
+
+\Hypertarget{scores_8h_a6a76e7ade82be2e743bdc8f968f95441}\label{scores_8h_a6a76e7ade82be2e743bdc8f968f95441} 
+\index{scores.h@{scores.h}!comparePourTrieNbCoup@{comparePourTrieNbCoup}}
+\index{comparePourTrieNbCoup@{comparePourTrieNbCoup}!scores.h@{scores.h}}
+\doxysubsubsection{\texorpdfstring{comparePourTrieNbCoup()}{comparePourTrieNbCoup()}}
+{\footnotesize\ttfamily bool compare\+Pour\+Trie\+Nb\+Coup (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structscore}{score}}}]{s1,  }\item[{\mbox{\hyperlink{structscore}{score}}}]{s2 }\end{DoxyParamCaption})}
+
+\Hypertarget{scores_8h_a11a313ae7d9874c25c21462998ac428f}\label{scores_8h_a11a313ae7d9874c25c21462998ac428f} 
+\index{scores.h@{scores.h}!recupStringDepuisScore@{recupStringDepuisScore}}
+\index{recupStringDepuisScore@{recupStringDepuisScore}!scores.h@{scores.h}}
+\doxysubsubsection{\texorpdfstring{recupStringDepuisScore()}{recupStringDepuisScore()}}
+{\footnotesize\ttfamily string recup\+String\+Depuis\+Score (\begin{DoxyParamCaption}\item[{const string \&}]{choix\+Param,  }\item[{const unsigned}]{index,  }\item[{const vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{liste\+Scores }\end{DoxyParamCaption})}
+
+\Hypertarget{scores_8h_a489e73da3a02d8d4fa0a08ddf805bbc3}\label{scores_8h_a489e73da3a02d8d4fa0a08ddf805bbc3} 
+\index{scores.h@{scores.h}!sauvegarderScores@{sauvegarderScores}}
+\index{sauvegarderScores@{sauvegarderScores}!scores.h@{scores.h}}
+\doxysubsubsection{\texorpdfstring{sauvegarderScores()}{sauvegarderScores()}}
+{\footnotesize\ttfamily bool sauvegarder\+Scores (\begin{DoxyParamCaption}\item[{const string \&}]{nom\+Fichier,  }\item[{const vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{liste\+Scores }\end{DoxyParamCaption})}
+
+\Hypertarget{scores_8h_ab64efadec9b2a9dbdc93d8a8010e2c3f}\label{scores_8h_ab64efadec9b2a9dbdc93d8a8010e2c3f} 
+\index{scores.h@{scores.h}!triListeScore@{triListeScore}}
+\index{triListeScore@{triListeScore}!scores.h@{scores.h}}
+\doxysubsubsection{\texorpdfstring{triListeScore()}{triListeScore()}}
+{\footnotesize\ttfamily void tri\+Liste\+Score (\begin{DoxyParamCaption}\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{liste\+Scores }\end{DoxyParamCaption})}
+

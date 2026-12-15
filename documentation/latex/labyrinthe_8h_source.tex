@@ -1,0 +1,32 @@
+\doxysection{labyrinthe.\+h}
+\hypertarget{labyrinthe_8h_source}{}\label{labyrinthe_8h_source}\mbox{\hyperlink{labyrinthe_8h}{Aller à la documentation de ce fichier.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ LABYRINTHE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ LABYRINTHE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{type_8h}{type.h}}>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8h_a8c0ba949687656a43b6d9fd130ddbfd8}{estValide}}(\textcolor{keywordtype}{int}\ ordonnee,\ \textcolor{keywordtype}{int}\ abscisse,\ \textcolor{keywordtype}{unsigned}\ nbLignes,\ \textcolor{keywordtype}{unsigned}\ nbColonnes);}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{labyrinthe_8h_a19d7fa1c5cd467374ba3ed7259ff04bf}{genererLabyrinthe}}(\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}}\&\ labyrinthe,\ \textcolor{keywordtype}{unsigned}\ nbLignes,\ \textcolor{keywordtype}{unsigned}\ nbColonnes,\ \mbox{\hyperlink{structposition}{position}}\ \&\ posDrapeau,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params);}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8h_a9f1862c7632d05584331da677027137d}{placerUnElementDansMat}}(\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}}\ \&\ mat,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structposition}{position}}\ \&\ posElem,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ symbol);}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{keywordtype}{string}\ strCheck,\ \textcolor{keywordtype}{string}\ \&\ ligneCourante);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8h_a8bcb6cf816f96af0996fb9a8aeb2868f}{recupUnePosition}}(\mbox{\hyperlink{structposition}{position}}\ \&\ pos,ifstream\ \&\ ifs,\ \textcolor{keywordtype}{string}\ \&\ ligneCourante);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8h_aa4533ce49b7c9611800d33d260afe305}{recupUnsignedNbrDepuisLigne}}(\textcolor{keywordtype}{unsigned}\ \&\ n,ifstream\ \&\ ifs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ prefix);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8h_af648b0f2886f05d44edcb83543c19ec6}{rempliMat}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ nbrL,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ nbrC,ifstream\ \&\ ifs,\ \mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}}\ \&\ mat,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{labyrinthe_8h_a47933e9570e85528960275a988461c91}{initJeuFichier}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}}\ \&\ mat,}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ \&\ posJoueur,}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition}{position}}\ \&\ posDrapeau,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ LABYRINTHE\_H}}
+
+\end{DoxyCode}

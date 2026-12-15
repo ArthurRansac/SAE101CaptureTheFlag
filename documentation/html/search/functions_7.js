@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
-  ['menuprincipal_1',['menuprincipal',['../menu__principal_8cpp.html#adfbaa271f44d828c6a42ce7e9affee88',1,'menuPrincipal():&#160;menu_principal.cpp'],['../menu__principal_8h.html#adfbaa271f44d828c6a42ce7e9affee88',1,'menuPrincipal():&#160;menu_principal.cpp']]]
+  ['lancementjeuoriginal_0',['lancementjeuoriginal',['../jeu_8cpp.html#ad86339c571b2bfd2a68149e90fc13d68',1,'LancementJeuOriginal(matrice2D &amp;mat, position &amp;joueur, position &amp;drapeau, ushort &amp;nbCoups, const string niveau, const parametres &amp;params, vector&lt; score &gt; &amp;ListeScores):&#160;jeu.cpp'],['../jeu_8h.html#ad86339c571b2bfd2a68149e90fc13d68',1,'LancementJeuOriginal(matrice2D &amp;mat, position &amp;joueur, position &amp;drapeau, ushort &amp;nbCoups, const string niveau, const parametres &amp;params, vector&lt; score &gt; &amp;ListeScores):&#160;jeu.cpp']]],
+  ['lancermodealeatoire_1',['lancermodealeatoire',['../jeu_8cpp.html#a210fcd4854d71b3f2790d3e7b349b22b',1,'LancerModeAleatoire(const parametres &amp;params, vector&lt; score &gt; &amp;ListeScores):&#160;jeu.cpp'],['../jeu_8h.html#a210fcd4854d71b3f2790d3e7b349b22b',1,'LancerModeAleatoire(const parametres &amp;params, vector&lt; score &gt; &amp;ListeScores):&#160;jeu.cpp']]],
+  ['lancermodedepuisfichier_2',['lancermodedepuisfichier',['../jeu_8cpp.html#abc3fe76fb51eb3ada8fcf569790c8631',1,'LancerModeDepuisFichier(const parametres &amp;params, vector&lt; score &gt; &amp;ListeScores):&#160;jeu.cpp'],['../menu__principal_8h.html#abc3fe76fb51eb3ada8fcf569790c8631',1,'LancerModeDepuisFichier(const parametres &amp;params, vector&lt; score &gt; &amp;ListeScores):&#160;jeu.cpp']]]
 ];

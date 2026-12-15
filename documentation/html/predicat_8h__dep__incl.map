@@ -1,7 +1,9 @@
 <map id="predicat.h" name="predicat.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="62,5,149,31"/>
-<area shape="rect" id="Node000002" href="$main_8cpp.html" title="Point d&#39;entrée principal de l&#39;application. aide du tp13/10." alt="" coords="5,79,88,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,43,58,80,54,77,85,40"/>
-<area shape="rect" id="Node000003" href="$predicat_8cpp.html" title=" " alt="" coords="113,79,215,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="126,40,157,77,152,80,122,43"/>
+<area shape="rect" id="Node000001" title="header des différents fonction prédicat qui peuvent être utile dans plusieurs fichiés" alt="" coords="97,5,183,31"/>
+<area shape="rect" id="Node000002" href="$jeu_8cpp.html" title="le fonctionnement du jeu (joueur et initialisation) à l&#39;aide du tp13/10" alt="" coords="5,79,75,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,41,58,81,55,76,111,36"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html" title="Point d&#39;entrée principal de l&#39;application. aide du tp13/10." alt="" coords="99,79,181,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,44,143,79,137,79,137,44"/>
+<area shape="rect" id="Node000004" href="$predicat_8cpp.html" title="tout les prédicats estQlqchose qui peuvent être utile dans plusieur fichié" alt="" coords="206,79,309,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="172,35,240,76,237,81,169,40"/>
 </map>
