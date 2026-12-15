@@ -14,6 +14,7 @@
 #include <scores.h>
 #include <jeu.h>
 #include <predicat.h>
+#include <fstream>
 
 using namespace std;
 
@@ -117,11 +118,15 @@ void gestionMenuPrincipal(const string choix,parametres & params, vector<score> 
     if (choix == TextsBoutonMenuPrincipale[1])
     {
         // lancement du menu de modification de la taille de la grille aléatoire
-        afficheChoixModificationTailleGrillePourModeAleatoire(params);
+        afficheMenuChoixModificationTailleGrillePourModeAleatoire(params);
     }
     if (choix == TextsBoutonMenuPrincipale[2])
     {
         afficheTop10Menu(ListeScores);
+    }
+    if (choix == TextsBoutonMenuPrincipale[3])
+    {
+        afficheMenuRegle();
     }
 }
 
@@ -163,7 +168,6 @@ void afficheSelectionModeDeJeu(const parametres & params,vector<score> & ListeSc
     {
 
         afficherInfoDeplacementMenu(params);
-
 
         unsigned garderAncienCouleur = CouleursFond[posCurseur];
         CouleursFond[posCurseur] = kCouleurSelection;
@@ -237,15 +241,50 @@ unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande)
 }
 
 /**
- * @brief gère l'affichage du choix de la taille des grille
+ * @brief gère l'affichage du choix de la taille des grille et le retour au menu principal
  * @param params pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la config
  */
-void afficheChoixModificationTailleGrillePourModeAleatoire(parametres & params)
+void afficheMenuChoixModificationTailleGrillePourModeAleatoire(parametres & params)
 {
     clearScreen();
     afficherDansUneBox("Choix des taille ",2,1,kNoir,kCyan);
     params.nbrC =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille horizontale");
     params.nbrL =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille vertical");
+    afficherRevenirAuMenuPrincipal();
+    getch(); // va attendre jusqua une entrée clavier pour arréter l'affichage et revenir au menu principal qui est la fonction qui l'appel
+
+}
+
+/**
+ * @brief permet d'afficher le contenue d'un fichier ligne par ligne
+ * @param nomFichier le nom du fichier à lire
+ */
+void lireEtAfficherUnFichier(const string & nomFichier)
+{
+    ifstream ifs;
+    ifs.open(nomFichier);
+    if (!ifs.is_open())
+    {
+        cout << "le fichier est vide" << endl;
+        return; // on lit aucune règle
+    }
+
+    for (;!ifs.eof();)
+    {
+        string ligneCourante;
+        getline(ifs,ligneCourante);
+        cout << ligneCourante << endl;
+    }
+}
+
+/**
+ * @brief gère l'affichage des règles et le retour au menu principal
+ */
+void afficheMenuRegle()
+{
+    clearScreen();
+    afficherDansUneBox("les regles: ",2,1,kCyan,kRouge);
+    lireEtAfficherUnFichier(kNomFichierRegle);
     afficherRevenirAuMenuPrincipal();
     getch(); // va attendre jusqua une entrée clavier pour arréter l'affichage et revenir au menu principal qui est la fonction qui l'appel
 

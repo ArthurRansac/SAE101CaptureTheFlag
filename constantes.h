@@ -35,8 +35,8 @@ const char kToucheGaucheDefaut = 'q';
 const char kToucheDroiteDefaut = 'd';
 const char kToucheSelectDefaut = 'h';
 
-const unsigned kNbrLigneDefaut = 1;
-const unsigned kNbrColonneDefaut = 1;
+const unsigned kNbrLigneDefaut = 5;
+const unsigned kNbrColonneDefaut = 5;
 
 const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi
 
@@ -44,6 +44,8 @@ const vector<string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix 
 const vector<string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne", "revenir au menu pricipal"};
 
 const vector<string> TextsNomFichiersCampagne {"campagne/niveau1.yaml", "campagne/niveau2.yaml", "campagne/niveau3.yaml", "campagne/niveau4.yaml", "campagne/niveau5.yaml"};
+
+const string kNomFichierRegle = "regle";
 
 const map<string, char> kConfigDefaut =
 {

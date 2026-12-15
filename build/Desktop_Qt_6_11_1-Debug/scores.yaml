@@ -5,6 +5,9 @@ scores:
   - pseudo: eaueaz
     nbCoups: 6
     niveau: rand5x5
+  - pseudo: sda
+    nbCoups: 6
+    niveau: rand5x5
   - pseudo: eazeaz
     nbCoups: 8
     niveau: rand7x7
@@ -24,8 +27,5 @@ scores:
     nbCoups: 12
     niveau: rand7x7
   - pseudo: ezaeazeaz
-    nbCoups: 12
-    niveau: rand7x7
-  - pseudo: ee
     nbCoups: 12
     niveau: rand7x7

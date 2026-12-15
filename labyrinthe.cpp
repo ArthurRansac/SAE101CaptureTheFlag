@@ -274,6 +274,7 @@ bool initJeuFichier (const string & nomFichier,
     if (estCorrompu("drapeau", ligneCourante) || !recupUnePosition(posDrapeau, ifs))
         return false;
 
+
     // grille chargement
     getline(ifs, ligneCourante);
     if (estCorrompu("grille", ligneCourante))

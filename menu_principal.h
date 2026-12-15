@@ -23,6 +23,7 @@ void afficherRevenirAuMenuPrincipal();
 void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params);
 bool GestionMenuChoixMode(const string choix,const parametres & params, vector<score> & ListeScores);
 unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande);
-void afficheChoixModificationTailleGrillePourModeAleatoire(parametres & params);
+void afficheMenuChoixModificationTailleGrillePourModeAleatoire(parametres & params);
+void afficheMenuRegle();
 
 #endif // MENU_PRINCIPAL_H

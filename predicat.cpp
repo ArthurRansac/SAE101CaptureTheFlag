@@ -21,7 +21,7 @@ using namespace std;
 bool estCorrompu(const string strCheck,string & ligneCourante)
 {
     string ligne = ligneCourante;
-    size_t pos2point = ligne.find(':');
+    size_t pos2point = ligne.find(':'); // pos ':'
     if (pos2point > strCheck.size()+2)
         return true; // si on a pas de ':' dans la ligne au bon spot (indulgent) voir aucun ':'
     ligne.resize(pos2point);
