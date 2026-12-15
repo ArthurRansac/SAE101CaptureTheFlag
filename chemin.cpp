@@ -1,3 +1,11 @@
+/**
+ * @file chemin.h
+ * @brief le différents fonction de recherche de chemin pour le placement de porte ou ennemi
+ * @author Ransac Arthur
+ * @date 2026-12-16
+ */
+
+
 #include <chemin.h>
 #include <iostream>
 #include <type.h>

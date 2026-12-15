@@ -83,7 +83,7 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
     }
 
     // 4. Placer l'entrée (E) en haut et la sortie (S) en bas
-    labyrinthe[0][nbColonnes-1] = kSymboleJoueur1;
+    labyrinthe[0][nbColonnes-1] = params.symboleJoueur;
 
     // Cherche un passage ouvert sur l'avant-dernière ligne pour percer la sortie
     for (int col = static_cast<int>(nbColonnes) - 2; col >= 1; --col) {
@@ -295,15 +295,18 @@ bool initJeuFichier (const string & nomFichier,
  * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
  * @return vrai si on trouve au moins 1 Voisin sinon faux
  */
-bool a1VoisinOuPlus(const matrice2D & mat,const position & pos, const parametres & params)
+bool a2VoisinOuPlus(const matrice2D & mat,const position & pos, const parametres & params)
 {
+    unsigned nbrVoisin (0);
     if (pos.abscisse+1 < mat[0].size() && mat[pos.ordonnee][pos.abscisse+1] == params.symboleVide) // case à droite
-        return true;
+        ++nbrVoisin;
     if (int(pos.abscisse)-1 > 0 && mat[pos.ordonnee][pos.abscisse-1] == params.symboleVide) // case à gauche
-        return true;
+        ++nbrVoisin;
     if (pos.ordonnee+1 < mat.size() && mat[pos.ordonnee+1][pos.abscisse] == params.symboleVide ) // case en bas
-        return true;
+        ++nbrVoisin;
     if (int(pos.ordonnee)-1 > 0 && mat[pos.ordonnee-1][pos.abscisse] == params.symboleVide) // case en haut
+        ++nbrVoisin;
+    if (nbrVoisin >= 2)
         return true;
     return false;
 }
@@ -312,8 +315,8 @@ bool a1VoisinOuPlus(const matrice2D & mat,const position & pos, const parametres
  * @brief permet d'ajouter un nombre de couple cle porte avec chaque cle qui peut ourvir une fois n'importe qu'elle porte on gère la vérification du bon fonctionement du labyrinthe,
  *  en vérifiant à chaque fois que aucune porte ne bloque le chemin sans avoir une clé pour l'ouvrir avant
  * @param mat la grille du jeu / labyrinthe
- * @param posJoueur la position du joueur sur la grille
  * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
+ * @param posJoueur la position du joueur sur la grille
  */
 void AjouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & params,const position & posJoueur)
 {
@@ -352,7 +355,7 @@ void AjouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & par
         position posCle {unsigned(size_t(rand())%(mat[0].size()-1)),unsigned(size_t(rand())%(mat.size()-1))};
         position posPor {unsigned(size_t(rand())%(mat[0].size()-1)),unsigned(size_t(rand())%(mat.size()-1))};
         if ( matFinal[posCle.ordonnee][posCle.abscisse] == params.symboleVide && matFinal[posPor.ordonnee][posPor.abscisse] == params.symboleVide
-                && a1VoisinOuPlus(matFinal, posPor, params)
+                && a2VoisinOuPlus(matFinal, posPor, params)
             && ( chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posCle, posPor)  ) )
         {
             matFinal[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;

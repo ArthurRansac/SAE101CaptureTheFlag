@@ -5,7 +5,7 @@ university project in team of 3, dev a Capture the flag in the terminal on Ubunt
 
 # Important #
 
-- Objet interactif cle('K')/porte('D'),  bonusNbCoup('Y'), Teleporteur('T') 
+- Objet interactif,  bonusNbCoup('B'), Teleporteur('T') 
 - Lore
 - Ecran fin de partie
 - ennemi 'M' 

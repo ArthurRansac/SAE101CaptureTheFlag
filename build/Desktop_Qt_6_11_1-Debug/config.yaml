@@ -3,6 +3,7 @@ toucheBas: s
 toucheGauche: q
 toucheDroite: d
 toucheSelect: e
-symboleJoueur: Y
-symboleDrapeau: M
-
+symboleJoueur: J
+symboleDrapeau: D
+symboleCle: C
+symbolePorte: P

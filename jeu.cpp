@@ -149,6 +149,8 @@ void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
     initMatVide(mat, nbLigne, nbColumn);
     genererLabyrinthe(mat, nbLigne, nbColumn, posDrapeau, params);
 
+
+
     positionJoueur.abscisse = nbColumn-1;
     positionJoueur.ordonnee = 0;
 
@@ -240,6 +242,8 @@ void initParams (parametres & params, const string & nomFichierConfig)
     params.symboleJoueur = config["symboleJoueur"];
     params.symboleDrapeau = config["symboleDrapeau"];
     params.toucheSelect = config["toucheSelect"];
+    params.symboleCle = config["symboleCle"];
+    params.symbolePorte = config["symbolePorte"];
 }
 
 /**
@@ -365,17 +369,17 @@ void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour, unsigned & ra
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
  * @param estJour permet de savoir si il fait jour ou pas vrai si oui faux sinon
  * @param rayonBrouillardDeGuerre la taille de vision autours du joueur qui change ici en fonction de jour nuit
- * @param ListeScores pour être transféré dans la fonction lancementJeuOriginal
+ * @param nbrCle le nombbre de cle détenu par le joueur pour pouvoir lui afficher
  */
 void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
-                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCLe)
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle)
 {
     cout << "niveau : " << niveau << endl;
     afficheMatrice2D(mat, params, rayonBrouillardDeGuerre, joueur);
     cout << "nb coup: " << nbCoups << endl;
     //cout << "compteurJourNuit :" << compteurCoup << endl;
     cout << "est Jour: " << estJour << endl;
-    cout << "nbr cle: " << nbrCLe << endl;
+    cout << "nbr cle: " << nbrCle << endl;
 
 }
 
