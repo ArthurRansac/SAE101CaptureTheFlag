@@ -18,7 +18,7 @@
 
 using namespace std;
 
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup,const parametres & params)
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup,const parametres & params, unsigned & compteurCoup)
 {
     // on a 4 cas
 
@@ -28,6 +28,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbC
         {
             actualiseJoueur(mat, pos, 0, -1, params);
             ++nbCoup;
+            ++compteurCoup;
         }
 
     }
@@ -37,6 +38,8 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbC
         {
             actualiseJoueur(mat, pos, 0, 1, params);
             ++nbCoup;
+            ++compteurCoup;
+
         }
     }
     else if (deplacement == params.toucheGauche)
@@ -45,6 +48,8 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbC
         {
             actualiseJoueur(mat, pos, -1, 0, params);
             ++nbCoup;
+            ++compteurCoup;
+
         }
     }
     else if (deplacement == params.toucheDroite)
@@ -53,6 +58,8 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbC
         {
             actualiseJoueur(mat, pos, 1, 0, params);
             ++nbCoup;
+            ++compteurCoup;
+
         }
     }
 
@@ -212,18 +219,32 @@ void LancerModeDepuisFichier(const parametres & params, vector<score> & ListeSco
 
 }
 
+
+void GestionCycleJourNuit(unsigned & compteurCoup, bool & estJour)
+{
+    if (compteurCoup%10 == 0)
+    {
+        estJour = !(estJour != false);
+    }
+}
+
 void LancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores)
 {
     clearScreen();
     afficheMatrice2D(mat, params);
+    bool estJour = true;
+    unsigned compteurCoup (0); // car le nbCoups va être réduit ou modifié en fonction de pénalités donc il faut un autre compteur
     for (;!(joueur == drapeau);)
     {
-        char c =getch();
-        bougeJeton(mat,c ,joueur, nbCoups, params);
 
+        char c =getch();
+        bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup);
+        GestionCycleJourNuit(compteurCoup, estJour);
         clearScreen();
         afficheMatrice2D(mat, params);
         cout << "nb coup: " << nbCoups << endl;
+        //cout << "compteurJourNuit :" << compteurCoup << endl;
+        cout << "est Jour: " << estJour << endl;
     }
     clearScreen();
     cout << "gagné" << endl;
