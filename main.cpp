@@ -30,6 +30,9 @@ using namespace std;
  */
 int main () {
 
+
+
+
     // charger les parametres depuis yaml
     parametres params;
     initParams(params, "config.yaml");

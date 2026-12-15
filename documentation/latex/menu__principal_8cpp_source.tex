@@ -1,0 +1,159 @@
+\doxysection{menu\+\_\+principal.\+cpp}
+\hypertarget{menu__principal_8cpp_source}{}\label{menu__principal_8cpp_source}\index{tp10/menu\_principal.cpp@{tp10/menu\_principal.cpp}}
+\mbox{\hyperlink{menu__principal_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{menu__principal_8h}{menu\_principal.h}}>}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{constantes_8h}{constantes.h}}>}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{affichage_8h}{affichage.h}}>}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <random>}\ \textcolor{comment}{//\ rendre\ les\ menus\ aléatoire\ à\ chaque\ intialisation\ pour\ plus\ de\ peps}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{scores_8h}{scores.h}}>}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{jeu_8h}{jeu.h}}>}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00017}00017\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00024}\mbox{\hyperlink{menu__principal_8cpp_a6094e0e379050511904623a94439972b}{00024}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu__principal_8cpp_a6094e0e379050511904623a94439972b}{pause}}(\textcolor{keywordtype}{double}\ duree)\ \textcolor{comment}{//\ en\ seconde\ peut\ être\ utile\ à\ voir}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00025}00025\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{while}\ (time(NULL)\ <\ duree)\{\}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00027}00027\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00035}\mbox{\hyperlink{menu__principal_8cpp_a6ebf80d3520b6392e7a4eee4fdbf9d54}{00035}}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{menu__principal_8cpp_a6ebf80d3520b6392e7a4eee4fdbf9d54}{menuPrincipal}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00036}00036\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00038}00038\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ posCurseur\ (0);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00039}00039\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}});}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00040}00040\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00042}00042\ \ \ \ \ vector<unsigned>\ BorduresW\ \{13,8,1,4\};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00043}00043\ \ \ \ \ vector<unsigned>\ BorduresH\ \{1,2,8,1\};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00044}00044\ \ \ \ \ vector<unsigned>\ CouleursPolice\ \{\mbox{\hyperlink{constantes_8h_a160bba536ed3c49355d02a5fbab004d4}{kMagenta}},\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}},\mbox{\hyperlink{constantes_8h_a09f6c1f86e524c491f0b16360acdc155}{kRouge}},\mbox{\hyperlink{constantes_8h_ab50a66fb881221cd33e64c6bf96ee62c}{kCyan}}\};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00045}00045\ \ \ \ \ vector<unsigned>\ CouleursFond\ \{\mbox{\hyperlink{constantes_8h_a5130213c28f653a5ea5ad820e53a06a9}{kVert}},\mbox{\hyperlink{constantes_8h_a160bba536ed3c49355d02a5fbab004d4}{kMagenta}},\mbox{\hyperlink{constantes_8h_ab50a66fb881221cd33e64c6bf96ee62c}{kCyan}},\mbox{\hyperlink{constantes_8h_a09f6c1f86e524c491f0b16360acdc155}{kRouge}}\};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00047}00047\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{for}\ (;;)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00049}00049\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{menu__principal_8cpp_a9d6cfa8f3e36dc0da1dd072620c489ce}{afficherInfoDeplacementMenu}}(params);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ garderAncienCouleur\ =\ CouleursFond[posCurseur];}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ CouleursFond[posCurseur]\ =\ \mbox{\hyperlink{constantes_8h_ad7f56b907e044a82dd1fe995705b7209}{kCouleurSelection}};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficherPlusieursBoxCoteACote}}(\mbox{\hyperlink{constantes_8h_a65acd56ef054dfcf0a1df38a99b3b9cb}{TextsBoutonMenuPrincipale}},BorduresW,BorduresH,CouleursPolice,CouleursFond);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ CouleursFond[posCurseur]\ =\ garderAncienCouleur;}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c;}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ c\ =\ \mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{getch}}();\ \textcolor{comment}{//\ regarde\ si\ on\ donne\ une\ instruction}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{menu__principal_8cpp_afde8537096283a1c94292e661595f37e}{GestionCuseur}}(posCurseur,c,params);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ params.\mbox{\hyperlink{structparametres_aea3d6eb888e87eb0c794e7c0d4eade74}{toucheSelect}})}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{constantes_8h_a65acd56ef054dfcf0a1df38a99b3b9cb}{TextsBoutonMenuPrincipale}}[posCurseur];}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00064}00064\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00065}00065\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00071}\mbox{\hyperlink{menu__principal_8cpp_a9d6cfa8f3e36dc0da1dd072620c489ce}{00071}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu__principal_8cpp_a9d6cfa8f3e36dc0da1dd072620c489ce}{afficherInfoDeplacementMenu}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00072}00072\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00073}00073\ \ \ \ \ \textcolor{comment}{//\ afficher\ les\ instructions\ du\ menu\ (touches)\ la\ concaténation\ est\ un\ peu\ débile\ car\ il\ faut\ pas\ de\ constante\ et\ tt\ entre\ string\ et\ char}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00074}00074\ \ \ \ \ \textcolor{keywordtype}{string}\ infoMenuTmp\ =\ \textcolor{stringliteral}{"{}\ (<-\/)\ :\ "{}};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00075}00075\ \ \ \ \ \textcolor{keywordtype}{string}\ infoMenu\ =\ infoMenuTmp\ +\ params.\mbox{\hyperlink{structparametres_a01f62cb586f8a4605e4e1459373e3285}{toucheGauche}};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00076}00076\ \ \ \ \ infoMenuTmp\ =\ \textcolor{stringliteral}{"{}\ |\ (-\/>)\ :\ "{}};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00077}00077\ \ \ \ \ infoMenu\ +=\ infoMenuTmp\ +\ params.\mbox{\hyperlink{structparametres_aad3386eff59302169aa42e65768e6d90}{toucheDroite}};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00078}00078\ \ \ \ \ infoMenuTmp\ =\ \textcolor{stringliteral}{"{}\ |\ (Selection)\ :\ "{}};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00079}00079\ \ \ \ \ infoMenu\ +=\ infoMenuTmp\ +\ params.\mbox{\hyperlink{structparametres_aea3d6eb888e87eb0c794e7c0d4eade74}{toucheSelect}};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00081}00081\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe}{afficherDansUneBox}}(infoMenu,2,2,\ \mbox{\hyperlink{constantes_8h_ab50a66fb881221cd33e64c6bf96ee62c}{kCyan}},\mbox{\hyperlink{constantes_8h_a160bba536ed3c49355d02a5fbab004d4}{kMagenta}});}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00082}00082\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00090}\mbox{\hyperlink{menu__principal_8cpp_afde8537096283a1c94292e661595f37e}{00090}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu__principal_8cpp_afde8537096283a1c94292e661595f37e}{GestionCuseur}}(\textcolor{keywordtype}{unsigned}\ \&\ posCurseur,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ c,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00091}00091\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00092}00092\ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ params.\mbox{\hyperlink{structparametres_aad3386eff59302169aa42e65768e6d90}{toucheDroite}})}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ posCurseur+=1;}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00094}00094\ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ params.\mbox{\hyperlink{structparametres_a01f62cb586f8a4605e4e1459373e3285}{toucheGauche}})}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00095}00095\ \ \ \ \ \ \ \ \ posCurseur-\/=1;}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00096}00096\ \ \ \ \ posCurseur=posCurseur\%\mbox{\hyperlink{constantes_8h_a65acd56ef054dfcf0a1df38a99b3b9cb}{TextsBoutonMenuPrincipale}}.size();}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00097}00097\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00106}\mbox{\hyperlink{menu__principal_8cpp_ac9d717ad39a6e4536a6922fc5a80f245}{00106}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu__principal_8cpp_ac9d717ad39a6e4536a6922fc5a80f245}{GestionMenuPrincipal}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ choix,\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00107}00107\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00108}00108\ \ \ \ \ \textcolor{keywordflow}{if}\ (choix\ ==\ \mbox{\hyperlink{constantes_8h_a65acd56ef054dfcf0a1df38a99b3b9cb}{TextsBoutonMenuPrincipale}}[0])}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00109}00109\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00110}00110\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ lancement\ de\ sélection\ des\ différents\ mode\ de\ jeu}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00111}00111\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{menu__principal_8cpp_a724a4de31b21520de374ed53f45d25bc}{afficheSelectionModeDeJeu}}(params,ListeScores);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00112}00112\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00113}00113\ \ \ \ \ \textcolor{keywordflow}{if}\ (choix\ ==\ \mbox{\hyperlink{constantes_8h_a65acd56ef054dfcf0a1df38a99b3b9cb}{TextsBoutonMenuPrincipale}}[2])}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00114}00114\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00115}00115\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{menu__principal_8cpp_aa230075dfc9179329e48fd6cdac81cea}{afficheTop10Menu}}(ListeScores);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00116}00116\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00117}00117\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00122}\mbox{\hyperlink{menu__principal_8cpp_a598a3b54c1ad22c0b342e8188167ef7f}{00122}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu__principal_8cpp_a598a3b54c1ad22c0b342e8188167ef7f}{afficherRevenirAuMenuPrincipal}}()}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00123}00123\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00124}00124\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe}{afficherDansUneBox}}(\textcolor{stringliteral}{"{}(revenir\ au\ menu\ principal)\ :\ ?"{}},\ 1,\ 2,\ \mbox{\hyperlink{constantes_8h_ab50a66fb881221cd33e64c6bf96ee62c}{kCyan}},\mbox{\hyperlink{constantes_8h_a160bba536ed3c49355d02a5fbab004d4}{kMagenta}});}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00125}00125\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00126}00126\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00131}\mbox{\hyperlink{menu__principal_8cpp_aa230075dfc9179329e48fd6cdac81cea}{00131}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu__principal_8cpp_aa230075dfc9179329e48fd6cdac81cea}{afficheTop10Menu}}(\textcolor{keyword}{const}\ vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00132}00132\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00133}00133\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a22652578a517e77aa4a632d02788137b}{afficherTop10}}(ListeScores);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00134}00134\ \ \ \ \ \mbox{\hyperlink{menu__principal_8cpp_a598a3b54c1ad22c0b342e8188167ef7f}{afficherRevenirAuMenuPrincipal}}();}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00135}00135\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{getch}}();\ \textcolor{comment}{//\ va\ attendre\ jusqua\ une\ entrée\ clavier\ pour\ arréter\ l'affichage\ et\ revenir\ au\ menu\ principal\ qui\ est\ la\ fonction\ qui\ l'appel}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00136}00136\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00143}\mbox{\hyperlink{menu__principal_8cpp_a724a4de31b21520de374ed53f45d25bc}{00143}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu__principal_8cpp_a724a4de31b21520de374ed53f45d25bc}{afficheSelectionModeDeJeu}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00144}00144\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00145}00145\ \ \ \ \ vector<unsigned>\ BorduresW\ \{13,8,1,1\};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00146}00146\ \ \ \ \ vector<unsigned>\ BorduresH\ \{1,2,3,4\};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00147}00147\ \ \ \ \ vector<unsigned>\ CouleursPolice\ \{\mbox{\hyperlink{constantes_8h_a160bba536ed3c49355d02a5fbab004d4}{kMagenta}},\mbox{\hyperlink{constantes_8h_a09f6c1f86e524c491f0b16360acdc155}{kRouge}},\mbox{\hyperlink{constantes_8h_ab50a66fb881221cd33e64c6bf96ee62c}{kCyan}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}}\};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00148}00148\ \ \ \ \ vector<unsigned>\ CouleursFond\ \{\mbox{\hyperlink{constantes_8h_a5130213c28f653a5ea5ad820e53a06a9}{kVert}},\mbox{\hyperlink{constantes_8h_ab50a66fb881221cd33e64c6bf96ee62c}{kCyan}},\mbox{\hyperlink{constantes_8h_a09f6c1f86e524c491f0b16360acdc155}{kRouge}},\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}}\};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00149}00149\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00150}00150\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ posCurseur\ (0);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00152}00152\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00153}00153\ \ \ \ \ \textcolor{keywordflow}{for}\ (;;)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00154}00154\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00156}00156\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{menu__principal_8cpp_a9d6cfa8f3e36dc0da1dd072620c489ce}{afficherInfoDeplacementMenu}}(params);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00157}00157\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00158}00158\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00159}00159\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ garderAncienCouleur\ =\ CouleursFond[posCurseur];}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00160}00160\ \ \ \ \ \ \ \ \ CouleursFond[posCurseur]\ =\ \mbox{\hyperlink{constantes_8h_ad7f56b907e044a82dd1fe995705b7209}{kCouleurSelection}};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00161}00161\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficherPlusieursBoxCoteACote}}(\mbox{\hyperlink{constantes_8h_a340eab177972767173c71dc313af34bf}{TextsBoutonModeJeu}},\ BorduresW,BorduresH,CouleursPolice,CouleursFond);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00162}00162\ \ \ \ \ \ \ \ \ CouleursFond[posCurseur]\ =\ garderAncienCouleur;}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00163}00163\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00164}00164\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ c;}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00165}00165\ \ \ \ \ \ \ \ \ c\ =\ \mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{getch}}();}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00166}00166\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{menu__principal_8cpp_afde8537096283a1c94292e661595f37e}{GestionCuseur}}(posCurseur,c,params);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ ==\ params.\mbox{\hyperlink{structparametres_aea3d6eb888e87eb0c794e7c0d4eade74}{toucheSelect}})}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00169}00169\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{menu__principal_8cpp_a1f080aed55e6c1fe46522e877f87a08b}{GestionMenuChoixMode}}(\mbox{\hyperlink{constantes_8h_a340eab177972767173c71dc313af34bf}{TextsBoutonModeJeu}}[posCurseur],params,ListeScores))}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00171}00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00172}00172\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00173}00173\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00174}00174\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00175}00175\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00186}\mbox{\hyperlink{menu__principal_8cpp_a1f080aed55e6c1fe46522e877f87a08b}{00186}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{menu__principal_8cpp_a1f080aed55e6c1fe46522e877f87a08b}{GestionMenuChoixMode}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ choix,\textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params,\ vector<score>\ \&\ ListeScores)}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00187}00187\ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00188}00188\ \ \ \ \ \textcolor{keywordflow}{if}\ (choix\ ==\ \mbox{\hyperlink{constantes_8h_a340eab177972767173c71dc313af34bf}{TextsBoutonModeJeu}}[0])}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00189}00189\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00190}00190\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ lancement\ du\ jeu}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00191}00191\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_a210fcd4854d71b3f2790d3e7b349b22b}{LancerModeAleatoire}}(params,ListeScores);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00192}00192\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00193}00193\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00194}00194\ \ \ \ \ \textcolor{keywordflow}{if}\ (choix\ ==\ \mbox{\hyperlink{constantes_8h_a340eab177972767173c71dc313af34bf}{TextsBoutonModeJeu}}[1])}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00195}00195\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00196}00196\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ lancement\ du\ jeu}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00197}00197\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{jeu_8cpp_abc3fe76fb51eb3ada8fcf569790c8631}{LancerModeDepuisFichier}}(params,ListeScores);}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00198}00198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00199}00199\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00200}00200\ \ \ \ \ \textcolor{keywordflow}{if}\ (choix\ ==\ \mbox{\hyperlink{constantes_8h_a340eab177972767173c71dc313af34bf}{TextsBoutonModeJeu}}[3])}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00201}00201\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00202}00202\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ faut\ revenir\ au\ menu\ principale}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00203}00203\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00204}00204\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00205}00205\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00206}00206\ \}}
+\DoxyCodeLine{\Hypertarget{menu__principal_8cpp_source_l00207}00207\ }
+
+\end{DoxyCode}

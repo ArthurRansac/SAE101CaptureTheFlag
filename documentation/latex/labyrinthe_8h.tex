@@ -1,26 +1,28 @@
-\doxysection{Référence du fichier labyrinthe.\+h}
-\hypertarget{labyrinthe_8h}{}\label{labyrinthe_8h}\index{labyrinthe.h@{labyrinthe.h}}
+\doxysection{tp10/labyrinthe.h File Reference}
+\hypertarget{labyrinthe_8h}{}\label{labyrinthe_8h}\index{tp10/labyrinthe.h@{tp10/labyrinthe.h}}
 
 
 header des différentes fonction pour générer le labyrinthe  
 
 
 {\ttfamily \#include $<$type.\+h$>$}\newline
-Graphe des dépendances par inclusion de labyrinthe.\+h\+:\nopagebreak
+Include dependency graph for labyrinthe.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=233pt]{labyrinthe_8h__incl}
 \end{center}
 \end{figure}
-Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:\nopagebreak
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{labyrinthe_8h__dep__incl}
 \end{center}
 \end{figure}
-\doxysubsubsection*{Fonctions}
+\doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
 bool \mbox{\hyperlink{labyrinthe_8h_a8c0ba949687656a43b6d9fd130ddbfd8}{est\+Valide}} (int ordonnee, int abscisse, unsigned nb\+Lignes, unsigned nb\+Colonnes)
@@ -41,10 +43,10 @@ bool \mbox{\hyperlink{labyrinthe_8h_a47933e9570e85528960275a988461c91}{init\+Jeu
 \end{DoxyCompactItemize}
 
 
-\doxysubsection{Description détaillée}
+\doxysubsection{Detailed Description}
 header des différentes fonction pour générer le labyrinthe 
 
-\begin{DoxyAuthor}{Auteur}
+\begin{DoxyAuthor}{Author}
 Alain Casali 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Date}
@@ -52,7 +54,11 @@ Alain Casali
 \end{DoxyDate}
 
 
-\doxysubsection{Documentation des fonctions}
+Definition in file \mbox{\hyperlink{labyrinthe_8h_source}{labyrinthe.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
 \Hypertarget{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}\label{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc} 
 \index{labyrinthe.h@{labyrinthe.h}!estCorrompu@{estCorrompu}}
 \index{estCorrompu@{estCorrompu}!labyrinthe.h@{labyrinthe.h}}
@@ -64,15 +70,19 @@ Alain Casali
 dans un fichier yaml de type str\+: ? va permettre de verifier tout seul si le str est le bon et que le \+: est bien présent avec prévention maximal des crashs 
 
 
-\begin{DoxyParams}{Paramètres}
+\begin{DoxyParams}{Parameters}
 {\em str\+Check} & une string qui va devoirs être la même que celle avant le \+: dans le fichier yaml \\
 \hline
 {\em ligne\+Courante} & en général une ligne récupérée d\textquotesingle{}un fichier yaml avec getline(ifs, ligne\+Courante) sous forme str\+: ? \\
 \hline
 \end{DoxyParams}
-\begin{DoxyReturn}{Renvoie}
+\begin{DoxyReturn}{Returns}
 vrai si la ligne est considéré comme corrompu, donc le check n\textquotesingle{}est pas possible ou faux false si tout va bien 
 \end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{predicat_8cpp_source_l00021}{21}} of file \mbox{\hyperlink{predicat_8cpp_source}{predicat.\+cpp}}.
+
 \Hypertarget{labyrinthe_8h_a8c0ba949687656a43b6d9fd130ddbfd8}\label{labyrinthe_8h_a8c0ba949687656a43b6d9fd130ddbfd8} 
 \index{labyrinthe.h@{labyrinthe.h}!estValide@{estValide}}
 \index{estValide@{estValide}!labyrinthe.h@{labyrinthe.h}}
@@ -83,14 +93,22 @@ vrai si la ligne est considéré comme corrompu, donc le check n\textquotesingle
 
 utilisé dans labyrinth pour générer le labyrinthe aléatoirement 
 
-\begin{DoxyAuthor}{Auteur}
+\begin{DoxyAuthor}{Author}
 ? 
 \end{DoxyAuthor}
+
+
+Definition at line \mbox{\hyperlink{predicat_8cpp_source_l00039}{39}} of file \mbox{\hyperlink{predicat_8cpp_source}{predicat.\+cpp}}.
+
 \Hypertarget{labyrinthe_8h_a19d7fa1c5cd467374ba3ed7259ff04bf}\label{labyrinthe_8h_a19d7fa1c5cd467374ba3ed7259ff04bf} 
 \index{labyrinthe.h@{labyrinthe.h}!genererLabyrinthe@{genererLabyrinthe}}
 \index{genererLabyrinthe@{genererLabyrinthe}!labyrinthe.h@{labyrinthe.h}}
 \doxysubsubsection{\texorpdfstring{genererLabyrinthe()}{genererLabyrinthe()}}
 {\footnotesize\ttfamily void generer\+Labyrinthe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{labyrinthe,  }\item[{unsigned}]{nb\+Lignes,  }\item[{unsigned}]{nb\+Colonnes,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Drapeau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{labyrinthe_8cpp_source_l00022}{22}} of file \mbox{\hyperlink{labyrinthe_8cpp_source}{labyrinthe.\+cpp}}.
 
 \Hypertarget{labyrinthe_8h_a47933e9570e85528960275a988461c91}\label{labyrinthe_8h_a47933e9570e85528960275a988461c91} 
 \index{labyrinthe.h@{labyrinthe.h}!initJeuFichier@{initJeuFichier}}
@@ -98,11 +116,19 @@ utilisé dans labyrinth pour générer le labyrinthe aléatoirement
 \doxysubsubsection{\texorpdfstring{initJeuFichier()}{initJeuFichier()}}
 {\footnotesize\ttfamily bool init\+Jeu\+Fichier (\begin{DoxyParamCaption}\item[{const string \&}]{nom\+Fichier,  }\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Joueur,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Drapeau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{labyrinthe_8cpp_source_l00180}{180}} of file \mbox{\hyperlink{labyrinthe_8cpp_source}{labyrinthe.\+cpp}}.
+
 \Hypertarget{labyrinthe_8h_a9f1862c7632d05584331da677027137d}\label{labyrinthe_8h_a9f1862c7632d05584331da677027137d} 
 \index{labyrinthe.h@{labyrinthe.h}!placerUnElementDansMat@{placerUnElementDansMat}}
 \index{placerUnElementDansMat@{placerUnElementDansMat}!labyrinthe.h@{labyrinthe.h}}
 \doxysubsubsection{\texorpdfstring{placerUnElementDansMat()}{placerUnElementDansMat()}}
 {\footnotesize\ttfamily bool placer\+Un\+Element\+Dans\+Mat (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{const \mbox{\hyperlink{structposition}{position}} \&}]{pos\+Elem,  }\item[{const char}]{symbol }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{labyrinthe_8cpp_source_l00105}{105}} of file \mbox{\hyperlink{labyrinthe_8cpp_source}{labyrinthe.\+cpp}}.
 
 \Hypertarget{labyrinthe_8h_a8bcb6cf816f96af0996fb9a8aeb2868f}\label{labyrinthe_8h_a8bcb6cf816f96af0996fb9a8aeb2868f} 
 \index{labyrinthe.h@{labyrinthe.h}!recupUnePosition@{recupUnePosition}}
@@ -116,9 +142,17 @@ utilisé dans labyrinth pour générer le labyrinthe aléatoirement
 \doxysubsubsection{\texorpdfstring{recupUnsignedNbrDepuisLigne()}{recupUnsignedNbrDepuisLigne()}}
 {\footnotesize\ttfamily bool recup\+Unsigned\+Nbr\+Depuis\+Ligne (\begin{DoxyParamCaption}\item[{unsigned \&}]{n,  }\item[{ifstream \&}]{ifs,  }\item[{const string}]{prefix }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{labyrinthe_8cpp_source_l00137}{137}} of file \mbox{\hyperlink{labyrinthe_8cpp_source}{labyrinthe.\+cpp}}.
+
 \Hypertarget{labyrinthe_8h_af648b0f2886f05d44edcb83543c19ec6}\label{labyrinthe_8h_af648b0f2886f05d44edcb83543c19ec6} 
 \index{labyrinthe.h@{labyrinthe.h}!rempliMat@{rempliMat}}
 \index{rempliMat@{rempliMat}!labyrinthe.h@{labyrinthe.h}}
 \doxysubsubsection{\texorpdfstring{rempliMat()}{rempliMat()}}
 {\footnotesize\ttfamily bool rempli\+Mat (\begin{DoxyParamCaption}\item[{const unsigned}]{nbrL,  }\item[{const unsigned}]{nbrC,  }\item[{ifstream \&}]{ifs,  }\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{labyrinthe_8cpp_source_l00149}{149}} of file \mbox{\hyperlink{labyrinthe_8cpp_source}{labyrinthe.\+cpp}}.
 

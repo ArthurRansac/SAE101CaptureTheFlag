@@ -1,5 +1,5 @@
-\doxysection{Référence du fichier affichage.\+cpp}
-\hypertarget{affichage_8cpp}{}\label{affichage_8cpp}\index{affichage.cpp@{affichage.cpp}}
+\doxysection{tp10/affichage.cpp File Reference}
+\hypertarget{affichage_8cpp}{}\label{affichage_8cpp}\index{tp10/affichage.cpp@{tp10/affichage.cpp}}
 
 
 tout ce qui est liée à l\textquotesingle{}affichage, aide du tp10  
@@ -12,14 +12,15 @@ tout ce qui est liée à l\textquotesingle{}affichage, aide du tp10
 {\ttfamily \#include $<$termios.\+h$>$}\newline
 {\ttfamily \#include $<$unistd.\+h$>$}\newline
 {\ttfamily \#include $<$algorithm$>$}\newline
-Graphe des dépendances par inclusion de affichage.\+cpp\+:\nopagebreak
+Include dependency graph for affichage.\+cpp\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{affichage_8cpp__incl}
 \end{center}
 \end{figure}
-\doxysubsubsection*{Fonctions}
+\doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
 char \mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{getch}} ()
@@ -40,10 +41,10 @@ void \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficher
 \end{DoxyCompactItemize}
 
 
-\doxysubsection{Description détaillée}
+\doxysubsection{Detailed Description}
 tout ce qui est liée à l\textquotesingle{}affichage, aide du tp10 
 
-\begin{DoxyAuthor}{Auteur}
+\begin{DoxyAuthor}{Author}
 Ransac Arthur 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Date}
@@ -51,12 +52,20 @@ Ransac Arthur
 \end{DoxyDate}
 
 
-\doxysubsection{Documentation des fonctions}
+Definition in file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+
+
+
+\doxysubsection{Function Documentation}
 \Hypertarget{affichage_8cpp_acb2f04c108d4ef8b392131778512e06e}\label{affichage_8cpp_acb2f04c108d4ef8b392131778512e06e} 
 \index{affichage.cpp@{affichage.cpp}!afficheMatrice2D@{afficheMatrice2D}}
 \index{afficheMatrice2D@{afficheMatrice2D}!affichage.cpp@{affichage.cpp}}
 \doxysubsubsection{\texorpdfstring{afficheMatrice2D()}{afficheMatrice2D()}}
 {\footnotesize\ttfamily void affiche\+Matrice2D (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00057}{57}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe}\label{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe} 
 \index{affichage.cpp@{affichage.cpp}!afficherDansUneBox@{afficherDansUneBox}}
@@ -64,11 +73,19 @@ Ransac Arthur
 \doxysubsubsection{\texorpdfstring{afficherDansUneBox()}{afficherDansUneBox()}}
 {\footnotesize\ttfamily void afficher\+Dans\+Une\+Box (\begin{DoxyParamCaption}\item[{const string}]{Ktext,  }\item[{const unsigned}]{KbordureW,  }\item[{const unsigned}]{KbordureH,  }\item[{const unsigned}]{Kcoul\+Police,  }\item[{const unsigned}]{Kcoul\+Fond }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00090}{90}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+
 \Hypertarget{affichage_8cpp_ac37d743071591f6b82a307469de76883}\label{affichage_8cpp_ac37d743071591f6b82a307469de76883} 
 \index{affichage.cpp@{affichage.cpp}!afficherPlusieursBoxCoteACote@{afficherPlusieursBoxCoteACote}}
 \index{afficherPlusieursBoxCoteACote@{afficherPlusieursBoxCoteACote}!affichage.cpp@{affichage.cpp}}
 \doxysubsubsection{\texorpdfstring{afficherPlusieursBoxCoteACote()}{afficherPlusieursBoxCoteACote()}}
 {\footnotesize\ttfamily void afficher\+Plusieurs\+Box\+Cote\+ACote (\begin{DoxyParamCaption}\item[{const vector$<$ string $>$}]{Vec\+Ktext,  }\item[{vector$<$ unsigned $>$}]{Vec\+KbordureW,  }\item[{vector$<$ unsigned $>$}]{Vec\+KbordureH,  }\item[{const vector$<$ unsigned $>$}]{Vec\+Kcoul\+Police,  }\item[{const vector$<$ unsigned $>$}]{Vec\+Kcoul\+Fond,  }\item[{const string}]{decalage\+Adroit }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00136}{136}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}\label{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f} 
 \index{affichage.cpp@{affichage.cpp}!clearScreen@{clearScreen}}
@@ -76,11 +93,19 @@ Ransac Arthur
 \doxysubsubsection{\texorpdfstring{clearScreen()}{clearScreen()}}
 {\footnotesize\ttfamily void clear\+Screen (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00040}{40}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+
 \Hypertarget{affichage_8cpp_aeaeb6d16a6a6345210240a17c3e51b17}\label{affichage_8cpp_aeaeb6d16a6a6345210240a17c3e51b17} 
 \index{affichage.cpp@{affichage.cpp}!compare2unsigned@{compare2unsigned}}
 \index{compare2unsigned@{compare2unsigned}!affichage.cpp@{affichage.cpp}}
 \doxysubsubsection{\texorpdfstring{compare2unsigned()}{compare2unsigned()}}
 {\footnotesize\ttfamily bool compare2unsigned (\begin{DoxyParamCaption}\item[{const unsigned}]{u1,  }\item[{const unsigned}]{u2 }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00130}{130}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}\label{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd} 
 \index{affichage.cpp@{affichage.cpp}!couleurFond@{couleurFond}}
@@ -88,11 +113,19 @@ Ransac Arthur
 \doxysubsubsection{\texorpdfstring{couleurFond()}{couleurFond()}}
 {\footnotesize\ttfamily void couleur\+Fond (\begin{DoxyParamCaption}\item[{const unsigned \&}]{coul }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00049}{49}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+
 \Hypertarget{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}\label{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0} 
 \index{affichage.cpp@{affichage.cpp}!couleurPolice@{couleurPolice}}
 \index{couleurPolice@{couleurPolice}!affichage.cpp@{affichage.cpp}}
 \doxysubsubsection{\texorpdfstring{couleurPolice()}{couleurPolice()}}
 {\footnotesize\ttfamily void couleur\+Police (\begin{DoxyParamCaption}\item[{const unsigned \&}]{coul }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00044}{44}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
 
 \Hypertarget{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}\label{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e} 
 \index{affichage.cpp@{affichage.cpp}!getch@{getch}}
@@ -104,6 +137,10 @@ Ransac Arthur
 
 Fonction POSIX pour lire un caractère sans Entrée et sans l\textquotesingle{}afficher. 
 
-\begin{DoxyAuthor}{Auteur}
+\begin{DoxyAuthor}{Author}
 Alain Casali 
 \end{DoxyAuthor}
+
+
+Definition at line \mbox{\hyperlink{affichage_8cpp_source_l00022}{22}} of file \mbox{\hyperlink{affichage_8cpp_source}{affichage.\+cpp}}.
+

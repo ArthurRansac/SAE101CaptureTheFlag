@@ -13,9 +13,12 @@
 #include <affichage.h>
 #include <algorithm>
 
-/*
- * le chargement des scores vérifie plein d'erreur et récupère
+
+/**
+ * @brief le chargement des scores vérifie plein d'erreur et récupère
  *  le plus de scores valide possible sans s'arréter à la première erreur
+ * @param nomFichier le nom du fichier yaml qui contient le classement
+ * @return la liste de tout les scores valide récupérés dans le fichier qui
  */
 vector<score> chargerScores (const string & nomFichier)
 {
@@ -60,12 +63,23 @@ vector<score> chargerScores (const string & nomFichier)
     return VecScore;
 }
 
-
+/**
+ * @brief permet de rajouter un score à la fin d'une liste de score
+ * @param listeScores la liste des scores provenant de chargerScores
+ * @param nouveauScore un objet de type score qui va être ajouté à la listeScores
+ */
 void ajouterScore (vector<score> & listeScores, const score & nouveauScore)
 {
-    listeScores.push_back(score{nouveauScore.pseudo, nouveauScore.nbCoups, nouveauScore.niveau});
+    listeScores.push_back(nouveauScore);
 }
 
+/**
+ * @brief sauvegarde dans le fichier scores.yaml au bon format une liste de scores
+ * @param nomFichier le nom du fichier yaml qui contient le classement
+ * @param listeScores la liste des scores provenant de chargerScores et modifié par ajouterScore à la fin d'une partie
+ * @param nouveauScore un objet de type score qui va être ajouté à la listeScores
+ * @return vrai si la sauvegarde fonctionne et faux sinon
+ */
 bool sauvegarderScores (const string & nomFichier, const vector<score> & listeScores)
 {
 
@@ -84,23 +98,37 @@ bool sauvegarderScores (const string & nomFichier, const vector<score> & listeSc
         ofs << "    nbCoups: " << cel.nbCoups << endl;
         ofs << "    niveau: " << cel.niveau << endl;
     }
-
     return true;
 }
 
-
+/**
+ * @brief fonction pour permettre le trie avec sort
+ * @param s1 premier score
+ * @param s2 second score
+ * @return vrai si le nbCoup du score s1 et inférieur au nbCoup du score s2
+ */
 bool comparePourTrieNbCoup(score s1, score s2)
 {
     return s1.nbCoups < s2.nbCoups;
 }
 
+/**
+ * @brief va trier dans l'ordre croissant la liste de score puis la réduire à une taille de 10
+ * @param listeScores la liste des scores provenant de chargerScores et modifié par ajouterScore à la fin d'une partie
+ */
 void triListeScore(vector<score> & listeScores)
 {
     sort(listeScores.begin(), listeScores.end(), comparePourTrieNbCoup);
-    listeScores.resize(10);
+    listeScores.resize(10); // demandé tp13
 }
 
-
+/**
+ * @brief permet en fonction d'un choix entre les différents attributs de score de le récupérer et de le passer sous forme de string si il le faut
+ * @param choixParam une string qui permet de différencier qu'elle attributs on veut dans la struct score <pseudo>,<nbCoups>,<niveau>
+ * @param index l'index dans la listeScores pour récupérer le bon élement de 0 à listeScores.size()-1
+ * @param listeScores la liste des scores provenant de chargerScores et modifié par ajouterScore à la fin d'une partie
+ * @return une string qui est la valeurs du score.choixPram
+ */
 string recupStringDepuisScore(const string & choixParam, const unsigned index, const vector<score> & listeScores)
 {
     if (choixParam == "Pseudo: ")
@@ -113,6 +141,11 @@ string recupStringDepuisScore(const string & choixParam, const unsigned index, c
         return "Pseudo: "; // on sait jamais que ça crash pas le prgm
 }
 
+/**
+ * @brief permet d'afficher une ligne du classement en fonction d'un choix d'un des attributs de score
+ * @param choixParam une string qui permet de différencier qu'elle attributs on veut dans la struct score <pseudo>,<nbCoups>,<niveau>
+ * @param listeScores la liste des scores provenant de chargerScores et modifié par ajouterScore à la fin d'une partie
+ */
 void afficherLigneDepuisScore(const string & choixParam, const vector<score> & listeScores)
 {
     // affichage ligne nbCoups
@@ -141,8 +174,10 @@ void afficherLigneDepuisScore(const string & choixParam, const vector<score> & l
 }
 
 
-
-
+/**
+ * @brief fonction ayant pour but d'afficher un top 10 des score dans un tableau et avec des couleurs
+ * @param listeScores pour récupérer les scores des 10 premiers joueurs
+ */
 void afficherTop10 (const vector<score> & listeScores)
 {
     clearScreen();

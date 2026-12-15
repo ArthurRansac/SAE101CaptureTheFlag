@@ -35,12 +35,15 @@ void pause(double duree) // en seconde peut être utile à voir
 string menuPrincipal(const parametres & params)
 {
 
+    // seed pour l'aléatoire
+    srand(time(NULL));
+
     unsigned posCurseur (0);
     couleurPolice(kNoir);
     couleurFond(kBlanc);
-
-    vector<unsigned> BorduresW {13,8,1,4};
-    vector<unsigned> BorduresH {1,2,8,1};
+    cout << rand() << endl;
+    vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2)};
+    vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1)};
     vector<unsigned> CouleursPolice {kMagenta,kNoir,kRouge,kCyan};
     vector<unsigned> CouleursFond {kVert,kMagenta,kCyan,kRouge};
 
@@ -142,8 +145,8 @@ void afficheTop10Menu(const vector<score> & ListeScores)
  */
 void afficheSelectionModeDeJeu(const parametres & params,vector<score> & ListeScores)
 {
-    vector<unsigned> BorduresW {13,8,1,1};
-    vector<unsigned> BorduresH {1,2,3,4};
+    vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2)};
+    vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1)};
     vector<unsigned> CouleursPolice {kMagenta,kRouge,kCyan,kBlanc};
     vector<unsigned> CouleursFond {kVert,kCyan,kRouge,kNoir};
 
@@ -161,7 +164,6 @@ void afficheSelectionModeDeJeu(const parametres & params,vector<score> & ListeSc
         afficherPlusieursBoxCoteACote(TextsBoutonModeJeu, BorduresW,BorduresH,CouleursPolice,CouleursFond);
         CouleursFond[posCurseur] = garderAncienCouleur;
 
-        cout << posCurseur << endl;
         char c;
         c = getch();
         GestionCuseur(posCurseur,c,params);
@@ -186,6 +188,7 @@ void afficheSelectionModeDeJeu(const parametres & params,vector<score> & ListeSc
  */
 bool GestionMenuChoixMode(const string choix,const parametres & params, vector<score> & ListeScores)
 {
+    clearScreen();
     if (choix == TextsBoutonModeJeu[0])
     {
         // lancement du jeu

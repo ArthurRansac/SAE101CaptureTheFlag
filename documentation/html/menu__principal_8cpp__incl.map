@@ -1,13 +1,13 @@
-<map id="menu_principal.cpp" name="menu_principal.cpp">
-<area shape="rect" id="Node000001" title="gestion du menu principal avec des boutons" alt="" coords="194,5,343,31"/>
+<map id="tp10/menu_principal.cpp" name="tp10/menu_principal.cpp">
+<area shape="rect" id="Node000001" title="gestion du menu principal avec des boutons" alt="" coords="177,5,360,31"/>
 <area shape="rect" id="Node000002" href="$menu__principal_8h.html" title="header des différents fonction du menu principal" alt="" coords="141,79,276,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="261,33,229,70,225,66,257,29"/>
 <area shape="rect" id="Node000005" href="$constantes_8h.html" title="header des différentes constantes du projet" alt="" coords="115,225,220,251"/>
-<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="194,33,103,53,64,66,40,81,20,104,10,127,10,150,22,176,37,194,57,207,102,225,100,230,55,212,34,198,17,179,5,151,5,125,16,101,36,77,62,61,101,47,193,28"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="191,33,101,53,64,66,40,81,20,104,10,127,10,150,22,176,37,194,57,207,102,225,100,230,55,212,34,198,17,179,5,151,5,125,16,101,36,77,62,61,100,48,190,28"/>
 <area shape="rect" id="Node000008" href="$affichage_8h.html" title="header de l&#39;affichage" alt="" coords="480,79,575,104"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="311,28,473,72,472,78,309,33"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="31,152,111,177"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="194,32,108,52,73,65,52,80,46,94,47,109,58,139,53,141,41,110,41,93,48,77,71,60,107,47,193,27"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="189,33,106,53,72,65,52,80,46,94,47,109,58,139,53,141,41,110,41,93,48,77,70,61,104,47,188,28"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="301,79,359,104"/>
 <area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="281,29,313,66,309,70,277,33"/>
 <area shape="rect" id="Node000011" title=" " alt="" coords="383,79,455,104"/>

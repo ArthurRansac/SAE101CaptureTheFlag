@@ -1,5 +1,5 @@
-<map id="labyrinthe.h" name="labyrinthe.h">
-<area shape="rect" id="Node000001" title="header des différentes fonction pour générer le labyrinthe" alt="" coords="40,5,140,31"/>
+<map id="tp10/labyrinthe.h" name="tp10/labyrinthe.h">
+<area shape="rect" id="Node000001" title="header des différentes fonction pour générer le labyrinthe" alt="" coords="23,5,157,31"/>
 <area shape="rect" id="Node000002" href="$type_8h.html" title="header des différentes type custom du projet" alt="" coords="59,79,121,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,31,93,65,87,65,87,31"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,152,68,177"/>

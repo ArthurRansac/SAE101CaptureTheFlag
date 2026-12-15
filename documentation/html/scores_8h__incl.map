@@ -1,5 +1,5 @@
-<map id="scores.h" name="scores.h">
-<area shape="rect" id="Node000001" title="header pour les différentes fonctions qui gère le score persistant avec fichier yaml" alt="" coords="88,5,164,31"/>
+<map id="tp10/scores.h" name="tp10/scores.h">
+<area shape="rect" id="Node000001" title="header pour les différentes fonctions qui gère le score persistant avec fichier yaml" alt="" coords="71,5,181,31"/>
 <area shape="rect" id="Node000002" href="$type_8h.html" title="header des différentes type custom du projet" alt="" coords="95,79,157,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,31,129,65,123,65,123,31"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,152,68,177"/>

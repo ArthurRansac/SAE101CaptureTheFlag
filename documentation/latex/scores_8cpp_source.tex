@@ -1,0 +1,175 @@
+\doxysection{scores.\+cpp}
+\hypertarget{scores_8cpp_source}{}\label{scores_8cpp_source}\index{tp10/scores.cpp@{tp10/scores.cpp}}
+\mbox{\hyperlink{scores_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{scores_8h}{scores.h}}>}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{labyrinthe_8h}{labyrinthe.h}}>}\ \textcolor{comment}{//\ pour\ utiliser\ les\ certaines\ fonction\ de\ chargement\ et\ lecture\ de\ fichier\ yaml}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00012}00012\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ qui\ peuvent\ fonctionner\ pour\ le\ chargement\ des\ scores}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{affichage_8h}{affichage.h}}>}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00023}\mbox{\hyperlink{scores_8cpp_a0490ac0797b841ff30a29f9259702cb1}{00023}}\ vector<score>\ \mbox{\hyperlink{scores_8cpp_a0490ac0797b841ff30a29f9259702cb1}{chargerScores}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00024}00024\ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00026}00026\ \ \ \ \ ifstream\ ifs;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00027}00027\ \ \ \ \ ifs.open(nomFichier);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00028}00028\ \ \ \ \ vector<score>\ VecScore;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ifs.is\_open())}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ VecScore;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00033}00033\ \ \ \ \ \textcolor{keywordtype}{string}\ ligneCourante;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00035}00035\ \ \ \ \ \textcolor{comment}{//\ verif\ first\ line}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00036}00036\ \ \ \ \ getline(ifs,\ ligneCourante);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00037}00037\ \ \ \ \ \textcolor{keywordflow}{if}\ (ligneCourante\ !=\ \textcolor{stringliteral}{"{}scores:"{}})}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00038}00038\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}fichier\ corompu\ aucun\ score\ lu"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ VecScore;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00041}00041\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00044}00044\ \ \ \ \ \textcolor{keywordflow}{for}\ (getline(ifs,\ ligneCourante)\ ;!ifs.eof();\ getline(ifs,\ ligneCourante))}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00045}00045\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ pseudo}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}\ \ -\/\ pseudo"{}},\ ligneCourante))\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ pseudo\ =\ ligneCourante.substr(ligneCourante.find(\textcolor{charliteral}{':'})+2);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ nbCoup}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ nbCoup;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{labyrinthe_8cpp_aa4533ce49b7c9611800d33d260afe305}{recupUnsignedNbrDepuisLigne}}(nbCoup,\ ifs,\ \textcolor{stringliteral}{"{}\ \ \ \ nbCoups"{}}))\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ niveau}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ getline(ifs,\ ligneCourante);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ ifs.eof()\ ||\ \mbox{\hyperlink{labyrinthe_8h_a64c17f157ab6c3072cf326bc2cab78fc}{estCorrompu}}(\textcolor{stringliteral}{"{}\ \ \ \ niveau"{}},\ ligneCourante)\ )\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ niveau\ =\ ligneCourante.substr(ligneCourante.find(\textcolor{charliteral}{':'})+2);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ VecScore.push\_back(\mbox{\hyperlink{structscore}{score}}\{pseudo,nbCoup,niveau\});}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00061}00061\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00063}00063\ \ \ \ \ \textcolor{keywordflow}{return}\ VecScore;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00064}00064\ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00071}\mbox{\hyperlink{scores_8cpp_a8a3f69f7d6deecd20b12011ecded24cd}{00071}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scores_8cpp_a8a3f69f7d6deecd20b12011ecded24cd}{ajouterScore}}\ (vector<score>\ \&\ listeScores,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structscore}{score}}\ \&\ nouveauScore)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00072}00072\ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00073}00073\ \ \ \ \ listeScores.push\_back(nouveauScore);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00074}00074\ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00083}\mbox{\hyperlink{scores_8cpp_a489e73da3a02d8d4fa0a08ddf805bbc3}{00083}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{scores_8cpp_a489e73da3a02d8d4fa0a08ddf805bbc3}{sauvegarderScores}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ nomFichier,\ \textcolor{keyword}{const}\ vector<score>\ \&\ listeScores)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00084}00084\ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00086}00086\ \ \ \ \ ofstream\ ofs;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00087}00087\ \ \ \ \ ofs.open(nomFichier);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00088}00088\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ofs.is\_open())}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00089}00089\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00090}00090\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}le\ fichier\ n'existe\ pas"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00091}00091\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00092}00092\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00094}00094\ \ \ \ \ ofs\ <<\ \textcolor{stringliteral}{"{}scores:"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00095}00095\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{structscore}{score}}\ \&\ cel\ :\ listeScores)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00096}00096\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ ofs\ <<\ \textcolor{stringliteral}{"{}\ \ -\/\ pseudo:\ "{}}\ <<\ cel.pseudo\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ ofs\ <<\ \textcolor{stringliteral}{"{}\ \ \ \ nbCoups:\ "{}}\ <<\ cel.nbCoups\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ ofs\ <<\ \textcolor{stringliteral}{"{}\ \ \ \ niveau:\ "{}}\ <<\ cel.niveau\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00100}00100\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00101}00101\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00102}00102\ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00110}\mbox{\hyperlink{scores_8cpp_a6a76e7ade82be2e743bdc8f968f95441}{00110}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{scores_8cpp_a6a76e7ade82be2e743bdc8f968f95441}{comparePourTrieNbCoup}}(\mbox{\hyperlink{structscore}{score}}\ s1,\ \mbox{\hyperlink{structscore}{score}}\ s2)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00111}00111\ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00112}00112\ \ \ \ \ \textcolor{keywordflow}{return}\ s1.\mbox{\hyperlink{structscore_af467760f3e2483f80f93e66e1150632a}{nbCoups}}\ <\ s2.\mbox{\hyperlink{structscore_af467760f3e2483f80f93e66e1150632a}{nbCoups}};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00113}00113\ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00119}\mbox{\hyperlink{scores_8cpp_ab64efadec9b2a9dbdc93d8a8010e2c3f}{00119}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scores_8cpp_ab64efadec9b2a9dbdc93d8a8010e2c3f}{triListeScore}}(vector<score>\ \&\ listeScores)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00120}00120\ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00121}00121\ \ \ \ \ sort(listeScores.begin(),\ listeScores.end(),\ \mbox{\hyperlink{scores_8cpp_a6a76e7ade82be2e743bdc8f968f95441}{comparePourTrieNbCoup}});}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00122}00122\ \ \ \ \ listeScores.resize(10);\ \textcolor{comment}{//\ demandé\ tp13}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00123}00123\ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00132}\mbox{\hyperlink{scores_8cpp_a11a313ae7d9874c25c21462998ac428f}{00132}}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{scores_8cpp_a11a313ae7d9874c25c21462998ac428f}{recupStringDepuisScore}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ choixParam,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ index,\ \textcolor{keyword}{const}\ vector<score>\ \&\ listeScores)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00133}00133\ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00134}00134\ \ \ \ \ \textcolor{keywordflow}{if}\ (choixParam\ ==\ \textcolor{stringliteral}{"{}Pseudo:\ "{}})}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00135}00135\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ listeScores[index-\/1].pseudo;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00136}00136\ \ \ \ \ \textcolor{keywordflow}{if}(choixParam\ ==\ \textcolor{stringliteral}{"{}NbCoup:\ "{}})}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00137}00137\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ to\_string(listeScores[index-\/1].nbCoups);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00138}00138\ \ \ \ \ \textcolor{keywordflow}{if}\ (choixParam\ ==\ \textcolor{stringliteral}{"{}Niveau:\ "{}})}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00139}00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ listeScores[index-\/1].niveau;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00140}00140\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00141}00141\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Pseudo:\ "{}};\ \textcolor{comment}{//\ on\ sait\ jamais\ que\ ça\ crash\ pas\ le\ prgm}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00142}00142\ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00149}\mbox{\hyperlink{scores_8cpp_a508d409526f1024a8cf5cd2b08ede249}{00149}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scores_8cpp_a508d409526f1024a8cf5cd2b08ede249}{afficherLigneDepuisScore}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&\ choixParam,\ \textcolor{keyword}{const}\ vector<score>\ \&\ listeScores)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00150}00150\ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00151}00151\ \ \ \ \ \textcolor{comment}{//\ affichage\ ligne\ nbCoups}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00152}00152\ \ \ \ \ vector<string>\ Text\ (listeScores.size()+1);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00153}00153\ \ \ \ \ Text[0]\ =\ choixParam;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00154}00154\ \ \ \ \ vector<unsigned>\ borduresW\ (11,2);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00155}00155\ \ \ \ \ borduresW.resize(listeScores.size()+1);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00156}00156\ \ \ \ \ vector<unsigned>\ borduresH\ (11,1);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00157}00157\ \ \ \ \ borduresH.resize(listeScores.size()+1);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00158}00158\ \ \ \ \ vector<unsigned>\ couleursFond\ \{\mbox{\hyperlink{constantes_8h_a160bba536ed3c49355d02a5fbab004d4}{kMagenta}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}}\};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00159}00159\ \ \ \ \ couleursFond.resize(listeScores.size()+1);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00160}00160\ \ \ \ \ vector<unsigned>\ couleursPolice\ (11,\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}});}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00161}00161\ \ \ \ \ couleursPolice.resize(listeScores.size()+1);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00162}00162\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ i\ (1);\ i<Text.size();\ ++i)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00163}00163\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00164}00164\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ la\ faut\ voir\ !!!}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00165}00165\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ TmpVar\ =\ \mbox{\hyperlink{scores_8cpp_a11a313ae7d9874c25c21462998ac428f}{recupStringDepuisScore}}(choixParam,i,listeScores);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00166}00166\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (TmpVar.size()\%2==0)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ TmpVar+=\textcolor{stringliteral}{"{}\ "{}};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (TmpVar.size()\ >\ \mbox{\hyperlink{constantes_8h_aa3d68374e653e9134aecdc164dba15b2}{kTailleMaxDuPseudo}})}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00169}00169\ \ \ \ \ \ \ \ \ \ \ \ \ TmpVar.resize(\mbox{\hyperlink{constantes_8h_aa3d68374e653e9134aecdc164dba15b2}{kTailleMaxDuPseudo}});\ \textcolor{comment}{//\ toncature\ du\ pseudo}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ Text[i]\ =\ TmpVar;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00171}00171\ \ \ \ \ \ \ \ \ borduresW[i]\ =\ (\mbox{\hyperlink{constantes_8h_aa3d68374e653e9134aecdc164dba15b2}{kTailleMaxDuPseudo}}-\/TmpVar.size())/2;\ \textcolor{comment}{//\ taille\ pseudo\ fonctionne\ tjr\ car\ c'est\ la\ taille\ des\ boxs\ en\ gros}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00172}00172\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00173}00173\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficherPlusieursBoxCoteACote}}(Text,borduresW,borduresH,couleursPolice,couleursFond);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00174}00174\ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00175}00175\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00181}\mbox{\hyperlink{scores_8cpp_a22652578a517e77aa4a632d02788137b}{00181}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scores_8cpp_a22652578a517e77aa4a632d02788137b}{afficherTop10}}\ (\textcolor{keyword}{const}\ vector<score>\ \&\ listeScores)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00182}00182\ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00183}00183\ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}();}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00184}00184\ \ \ \ \ \textcolor{comment}{//\ faut\ trouver\ les\ meilleurs\ doit\ afficher\ proprement}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00185}00185\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00187}00187\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ affichage\ la\ ligne\ des\ rangs}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00188}00188\ \ \ \ \ \ \ \ \ vector<string>\ rangsTexte\ (listeScores.size());}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00189}00189\ \ \ \ \ \ \ \ \ vector<unsigned>\ couleursFond\ \{\mbox{\hyperlink{constantes_8h_aabbfcb8375519eca3dc4d7c008d2a653}{kJaune}},\mbox{\hyperlink{constantes_8h_ab50a66fb881221cd33e64c6bf96ee62c}{kCyan}},\mbox{\hyperlink{constantes_8h_a160bba536ed3c49355d02a5fbab004d4}{kMagenta}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}},\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}}\};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00190}00190\ \ \ \ \ \ \ \ \ couleursFond.resize(listeScores.size());}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00191}00191\ \ \ \ \ \ \ \ \ vector<unsigned>\ borduresW\ (10,5);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00192}00192\ \ \ \ \ \ \ \ \ borduresW.resize(listeScores.size());}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00193}00193\ \ \ \ \ \ \ \ \ vector<unsigned>\ borduresH\ (10,1);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00194}00194\ \ \ \ \ \ \ \ \ borduresH.resize(listeScores.size());}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00195}00195\ \ \ \ \ \ \ \ \ vector<unsigned>\ couleursPolice\ (10,\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}});}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00196}00196\ \ \ \ \ \ \ \ \ couleursPolice.resize(listeScores.size());}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00197}00197\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00198}00198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ i\ (0);i<rangsTexte.size();++i)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00199}00199\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ rang;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ stri\ =\ to\_string(i+1);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ ==\ 0)}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00203}00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rang\ =\ stri+\textcolor{stringliteral}{"{}er"{}};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rang\ =\ stri+\textcolor{stringliteral}{"{}em"{}};}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ rangsTexte[i]\ =\ rang;}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00207}00207\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00208}00208\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficherPlusieursBoxCoteACote}}(rangsTexte,borduresW,borduresH,couleursPolice,couleursFond,\ \textcolor{stringliteral}{"{}\ \ \ \ \ \ \ \ \ \ \ \ \ "{}});}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00209}00209\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00210}00210\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00211}00211\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00212}00212\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a508d409526f1024a8cf5cd2b08ede249}{afficherLigneDepuisScore}}(\textcolor{stringliteral}{"{}Pseudo:\ "{}},listeScores);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00213}00213\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a508d409526f1024a8cf5cd2b08ede249}{afficherLigneDepuisScore}}(\textcolor{stringliteral}{"{}NbCoup:\ "{}},listeScores);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00214}00214\ \ \ \ \ \mbox{\hyperlink{scores_8cpp_a508d409526f1024a8cf5cd2b08ede249}{afficherLigneDepuisScore}}(\textcolor{stringliteral}{"{}Niveau:\ "{}},listeScores);}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00215}00215\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00216}00216\ \}}
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00217}00217\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00218}00218\ }
+\DoxyCodeLine{\Hypertarget{scores_8cpp_source_l00219}00219\ }
+
+\end{DoxyCode}

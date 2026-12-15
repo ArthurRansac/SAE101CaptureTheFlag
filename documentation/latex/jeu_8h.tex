@@ -1,5 +1,5 @@
-\doxysection{Référence du fichier jeu.\+h}
-\hypertarget{jeu_8h}{}\label{jeu_8h}\index{jeu.h@{jeu.h}}
+\doxysection{tp10/jeu.h File Reference}
+\hypertarget{jeu_8h}{}\label{jeu_8h}\index{tp10/jeu.h@{tp10/jeu.h}}
 
 
 header des fonctions qui gère le jeu  
@@ -8,21 +8,23 @@ header des fonctions qui gère le jeu
 {\ttfamily \#include $<$type.\+h$>$}\newline
 {\ttfamily \#include $<$constantes.\+h$>$}\newline
 {\ttfamily \#include $<$iostream$>$}\newline
-Graphe des dépendances par inclusion de jeu.\+h\+:\nopagebreak
+Include dependency graph for jeu.\+h\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=273pt]{jeu_8h__incl}
 \end{center}
 \end{figure}
-Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier \+:\nopagebreak
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{jeu_8h__dep__incl}
 \end{center}
 \end{figure}
-\doxysubsubsection*{Fonctions}
+\doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{jeu_8h_a9c4734b69668b6e32e17afa07029313b}{bouge\+Jeton}} (\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&mat, char deplacement, \mbox{\hyperlink{structposition}{position}} \&pos, ushort \&nb\+Coup, const \mbox{\hyperlink{structparametres}{parametres}} \&params)
@@ -45,10 +47,10 @@ void \mbox{\hyperlink{jeu_8h_a210fcd4854d71b3f2790d3e7b349b22b}{Lancer\+Mode\+Al
 \end{DoxyCompactItemize}
 
 
-\doxysubsection{Description détaillée}
+\doxysubsection{Detailed Description}
 header des fonctions qui gère le jeu 
 
-\begin{DoxyAuthor}{Auteur}
+\begin{DoxyAuthor}{Author}
 Ransac Arthur 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Date}
@@ -56,12 +58,20 @@ Ransac Arthur
 \end{DoxyDate}
 
 
-\doxysubsection{Documentation des fonctions}
+Definition in file \mbox{\hyperlink{jeu_8h_source}{jeu.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
 \Hypertarget{jeu_8h_aee548de8faa64f05e804d7ed182ffb74}\label{jeu_8h_aee548de8faa64f05e804d7ed182ffb74} 
 \index{jeu.h@{jeu.h}!actualiseJoueur@{actualiseJoueur}}
 \index{actualiseJoueur@{actualiseJoueur}!jeu.h@{jeu.h}}
 \doxysubsubsection{\texorpdfstring{actualiseJoueur()}{actualiseJoueur()}}
 {\footnotesize\ttfamily void actualise\+Joueur (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos,  }\item[{int}]{x,  }\item[{int}]{y,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00086}{86}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_a9c4734b69668b6e32e17afa07029313b}\label{jeu_8h_a9c4734b69668b6e32e17afa07029313b} 
 \index{jeu.h@{jeu.h}!bougeJeton@{bougeJeton}}
@@ -69,11 +79,19 @@ Ransac Arthur
 \doxysubsubsection{\texorpdfstring{bougeJeton()}{bougeJeton()}}
 {\footnotesize\ttfamily void bouge\+Jeton (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{char}]{deplacement,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos,  }\item[{ushort \&}]{nb\+Coup,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00021}{21}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
 \Hypertarget{jeu_8h_adb198392209d076240097620e3443ae3}\label{jeu_8h_adb198392209d076240097620e3443ae3} 
 \index{jeu.h@{jeu.h}!chargerConfigYAML@{chargerConfigYAML}}
 \index{chargerConfigYAML@{chargerConfigYAML}!jeu.h@{jeu.h}}
 \doxysubsubsection{\texorpdfstring{chargerConfigYAML()}{chargerConfigYAML()}}
 {\footnotesize\ttfamily map$<$ string, char $>$ charger\+Config\+YAML (\begin{DoxyParamCaption}\item[{const string \&}]{nom\+Fichier,  }\item[{const map$<$ string, char $>$ \&}]{config\+Defaut }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00100}{100}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_a7dfc45381af34b98e171a35a3fcbdb71}\label{jeu_8h_a7dfc45381af34b98e171a35a3fcbdb71} 
 \index{jeu.h@{jeu.h}!initMat@{initMat}}
@@ -81,11 +99,19 @@ Ransac Arthur
 \doxysubsubsection{\texorpdfstring{initMat()}{initMat()}}
 {\footnotesize\ttfamily void init\+Mat (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{unsigned}]{nb\+Ligne,  }\item[{unsigned}]{nb\+Column,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{position\+Joueur,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{pos\+Drapeau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00073}{73}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
 \Hypertarget{jeu_8h_aa87f0d77a04fa424a62edd4a9ea38eb4}\label{jeu_8h_aa87f0d77a04fa424a62edd4a9ea38eb4} 
 \index{jeu.h@{jeu.h}!initMatVide@{initMatVide}}
 \index{initMatVide@{initMatVide}!jeu.h@{jeu.h}}
 \doxysubsubsection{\texorpdfstring{initMatVide()}{initMatVide()}}
 {\footnotesize\ttfamily void init\+Mat\+Vide (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{unsigned}]{nb\+Ligne,  }\item[{unsigned}]{nb\+Column }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00062}{62}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_ae64de15868ef908a32d7c3cfd73db125}\label{jeu_8h_ae64de15868ef908a32d7c3cfd73db125} 
 \index{jeu.h@{jeu.h}!initParams@{initParams}}
@@ -93,11 +119,19 @@ Ransac Arthur
 \doxysubsubsection{\texorpdfstring{initParams()}{initParams()}}
 {\footnotesize\ttfamily void init\+Params (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{const string \&}]{nom\+Fichier\+Config }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00138}{138}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
 \Hypertarget{jeu_8h_ad86339c571b2bfd2a68149e90fc13d68}\label{jeu_8h_ad86339c571b2bfd2a68149e90fc13d68} 
 \index{jeu.h@{jeu.h}!LancementJeuOriginal@{LancementJeuOriginal}}
 \index{LancementJeuOriginal@{LancementJeuOriginal}!jeu.h@{jeu.h}}
 \doxysubsubsection{\texorpdfstring{LancementJeuOriginal()}{LancementJeuOriginal()}}
 {\footnotesize\ttfamily void Lancement\+Jeu\+Original (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}} \&}]{mat,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{joueur,  }\item[{\mbox{\hyperlink{structposition}{position}} \&}]{drapeau,  }\item[{ushort \&}]{nb\+Coups,  }\item[{const string}]{niveau,  }\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{Liste\+Scores }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00215}{215}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 
 \Hypertarget{jeu_8h_a210fcd4854d71b3f2790d3e7b349b22b}\label{jeu_8h_a210fcd4854d71b3f2790d3e7b349b22b} 
 \index{jeu.h@{jeu.h}!LancerModeAleatoire@{LancerModeAleatoire}}
@@ -105,9 +139,17 @@ Ransac Arthur
 \doxysubsubsection{\texorpdfstring{LancerModeAleatoire()}{LancerModeAleatoire()}}
 {\footnotesize\ttfamily void Lancer\+Mode\+Aleatoire (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structparametres}{parametres}} \&}]{params,  }\item[{vector$<$ \mbox{\hyperlink{structscore}{score}} $>$ \&}]{Liste\+Scores }\end{DoxyParamCaption})}
 
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00152}{152}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
+
 \Hypertarget{jeu_8h_a0f0eff3a4520a4bb6c5f5fa8edf6eccd}\label{jeu_8h_a0f0eff3a4520a4bb6c5f5fa8edf6eccd} 
 \index{jeu.h@{jeu.h}!operator==@{operator==}}
 \index{operator==@{operator==}!jeu.h@{jeu.h}}
 \doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
 {\footnotesize\ttfamily bool operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structposition}{position}} \&}]{p1,  }\item[{const \mbox{\hyperlink{structposition}{position}} \&}]{p2 }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{jeu_8cpp_source_l00094}{94}} of file \mbox{\hyperlink{jeu_8cpp_source}{jeu.\+cpp}}.
 

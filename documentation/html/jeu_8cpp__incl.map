@@ -1,15 +1,15 @@
-<map id="jeu.cpp" name="jeu.cpp">
-<area shape="rect" id="Node000001" title="le fonctionnement du jeu (joueur et initialisation) à l&#39;aide du tp13/10" alt="" coords="241,5,310,31"/>
+<map id="tp10/jeu.cpp" name="tp10/jeu.cpp">
+<area shape="rect" id="Node000001" title="le fonctionnement du jeu (joueur et initialisation) à l&#39;aide du tp13/10" alt="" coords="224,5,327,31"/>
 <area shape="rect" id="Node000002" href="$jeu_8h.html" title="header des fonctions qui gère le jeu" alt="" coords="87,79,142,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,33,154,75,152,71,249,28"/>
 <area shape="rect" id="Node000003" href="$type_8h.html" title="header des différentes type custom du projet" alt="" coords="306,152,368,177"/>
-<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="311,21,415,41,465,56,484,66,496,77,504,94,501,109,490,122,473,133,429,149,382,159,381,154,428,144,471,128,487,118,496,107,499,94,492,80,481,70,463,61,414,46,310,26"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="328,23,426,43,469,58,496,77,504,94,501,109,490,122,473,133,429,149,382,159,381,154,428,144,471,128,487,118,496,107,499,94,492,80,467,63,424,48,327,29"/>
 <area shape="rect" id="Node000005" href="$constantes_8h.html" title="header des différentes constantes du projet" alt="" coords="100,225,206,251"/>
-<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="241,23,201,28,154,37,106,54,63,81,46,97,37,112,26,153,23,165,26,176,38,191,53,203,88,220,86,225,50,207,34,194,21,179,18,165,21,151,32,110,42,93,59,77,104,50,153,32,200,22,241,18"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="224,25,186,30,143,40,101,57,63,81,46,97,37,112,26,153,23,165,26,176,38,191,53,203,88,220,86,225,50,207,34,194,21,179,18,165,21,151,32,110,42,93,59,77,98,52,141,35,185,25,223,19"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="25,299,76,324"/>
-<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="241,26,127,46,71,62,50,71,36,81,20,103,11,128,8,156,10,185,23,241,41,285,36,287,18,242,5,186,3,156,6,127,15,100,32,77,48,66,69,57,125,41,240,21"/>
+<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="224,28,116,48,67,63,36,81,20,103,11,128,8,156,10,185,23,241,41,285,36,287,18,242,5,186,3,156,6,127,15,100,32,77,65,58,115,43,223,23"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="36,152,116,177"/>
-<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="241,21,201,23,155,32,111,50,92,63,76,80,70,93,67,108,70,138,65,139,62,108,65,92,72,77,89,59,109,45,154,27,200,18,240,15"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="224,21,186,25,145,35,107,53,90,65,76,80,70,93,67,108,70,138,65,139,62,108,65,92,72,77,87,61,104,48,143,30,185,20,224,16"/>
 <area shape="rect" id="Node000009" href="$labyrinthe_8h.html" title="header des différentes fonction pour générer le labyrinthe" alt="" coords="166,79,266,104"/>
 <area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="268,33,236,70,232,66,264,29"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="408,79,482,104"/>
@@ -17,9 +17,9 @@
 <area shape="rect" id="Node000011" href="$affichage_8h.html" title="header de l&#39;affichage" alt="" coords="290,79,384,104"/>
 <area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="288,29,320,66,316,70,284,33"/>
 <area shape="rect" id="Node000012" href="$predicat_8h.html" title="header des différents fonction prédicat qui peuvent être utile dans plusieurs fichiés" alt="" coords="628,152,715,177"/>
-<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="310,18,391,22,491,32,585,49,622,61,648,77,659,90,667,106,673,137,668,138,662,107,655,93,645,81,620,66,584,54,490,37,390,27,310,23"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="327,18,409,23,504,33,590,50,624,62,648,77,659,90,667,106,673,137,668,138,662,107,655,93,645,81,622,67,589,56,503,39,408,29,327,24"/>
 <area shape="rect" id="Node000013" href="$scores_8h.html" title="header pour les différentes fonctions qui gère le score persistant avec fichier yaml" alt="" coords="558,79,634,104"/>
-<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="311,24,545,76,543,81,310,30"/>
+<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="328,28,545,76,544,81,326,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="143,99,293,147,291,152,141,104"/>
 <area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="120,104,149,211,144,213,115,105"/>
 <area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="110,106,91,141,86,139,106,103"/>

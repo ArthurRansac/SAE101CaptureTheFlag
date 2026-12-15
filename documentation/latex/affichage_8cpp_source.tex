@@ -1,0 +1,211 @@
+\doxysection{affichage.\+cpp}
+\hypertarget{affichage_8cpp_source}{}\label{affichage_8cpp_source}\index{tp10/affichage.cpp@{tp10/affichage.cpp}}
+\mbox{\hyperlink{affichage_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{affichage_8h}{affichage.h}}>}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{constantes_8h}{constantes.h}}>}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{type_8h}{type.h}}>}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <termios.h>}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00016}00016\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00022}\mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{00022}}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{affichage_8cpp_af3facad10e05defa48d45b46eb9ebe7e}{getch}}()\ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordtype}{char}\ buf\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00024}00024\ \ \ \ \ \textcolor{keyword}{struct\ }termios\ old\_tio,\ new\_tio;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00026}00026\ \ \ \ \ tcgetattr(STDIN\_FILENO,\ \&old\_tio);\ \textcolor{comment}{//\ Sauvegarde\ des\ paramètres\ actuels}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00027}00027\ \ \ \ \ new\_tio\ =\ old\_tio;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00028}00028\ \ \ \ \ new\_tio.c\_lflag\ \&=\ \string~(ICANON\ |\ ECHO);\ \textcolor{comment}{//\ Désactivation\ du\ mode\ canonique\ et\ de\ l'écho}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00029}00029\ \ \ \ \ tcsetattr(STDIN\_FILENO,\ TCSANOW,\ \&new\_tio);\ \textcolor{comment}{//\ Application\ des\ nouveaux\ paramètres}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00031}00031\ \ \ \ \ read(STDIN\_FILENO,\ \&buf,\ 1);\ \textcolor{comment}{//\ Lecture\ d'un\ seul\ caractère}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00033}00033\ \ \ \ \ tcsetattr(STDIN\_FILENO,\ TCSANOW,\ \&old\_tio);\ \textcolor{comment}{//\ Restauration\ des\ paramètres\ initiaux}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00034}00034\ \ \ \ \ \textcolor{keywordflow}{return}\ buf;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00035}00035\ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00040}\mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{00040}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{affichage_8cpp_a9d7e8af417b6d543da691e9c0e2f6f9f}{clearScreen}}\ ()\ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00041}00041\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)033[H\(\backslash\)033[2J"{}};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00042}00042\ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00044}\mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{00044}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \&\ coul)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00045}00045\ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00046}00046\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)033["{}}\ <<\ coul\ <<\textcolor{stringliteral}{"{}m"{}};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00047}00047\ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00049}\mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{00049}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \&\ coul)\ \textcolor{comment}{//\ changement\ des\ couleurs\ du\ fond\ sur\ les\ meme\ const\ que\ les\ changement\ des\ couleurs\ de\ la\ police\ avec\ le\ cas\ 0\ qui\ doit\ être\ pris\ en\ compte}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00050}00050\ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00051}00051\ \ \ \ \ \textcolor{keywordflow}{if}\ (coul\ ==\ 0)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)033["{}}\ <<\ coul\ <<\textcolor{stringliteral}{"{}m"{}};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)033["{}}\ <<\ coul+10\ <<\textcolor{stringliteral}{"{}m"{}};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00055}00055\ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00057}\mbox{\hyperlink{affichage_8cpp_acb2f04c108d4ef8b392131778512e06e}{00057}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{affichage_8cpp_acb2f04c108d4ef8b392131778512e06e}{afficheMatrice2D}}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{type_8h_ae204457ea87f70dff02fa99855b711ed}{matrice2D}}\ \&\ mat,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structparametres}{parametres}}\ \&\ params)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00058}00058\ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00059}00059\ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00060}00060\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ k\ (0);\ k\ <\ mat[0].size();\ k\ =\ k\ +\ 1)\ \ \textcolor{comment}{//\ on\ peut\ se\ premettre\ de\ mettre\ k[0]\ car\ tout\ les\ la\ grille\ est\ rectangulaire}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/"{}};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00062}00062\ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00064}00064\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ i\ (0);\ i\ <\ mat.size();\ i\ =\ i\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00065}00065\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ j\ (0);\ j\ <\ mat[i].size();\ j\ =\ j\ +\ 1)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (mat[i][j]\ ==\ params.\mbox{\hyperlink{structparametres_ac6afe440650dd6f266ac2a897951cc15}{symboleMur}})}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(params.\mbox{\hyperlink{structparametres_a1f0214a96de1bb9db845c6b8e6bd5c38}{couleurMur}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (mat[i][j]\ ==\ params.\mbox{\hyperlink{structparametres_afa31b4bf3259ef7aa0e16d44c9e585b8}{symboleJoueur}})}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(params.\mbox{\hyperlink{structparametres_a4ab5ff73b19d8cddfd7596ce44240f09}{couleurJoueur}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (mat[i][j]\ ==\ params.\mbox{\hyperlink{structparametres_a2f95a6dae2920e2c97e3338af11d9d68}{symboleDrapeau}})}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(params.\mbox{\hyperlink{structparametres_a57953b74e848180d4a95d5d2c91e20e7}{couleurDrapeau}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ mat[i][j];}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(\mbox{\hyperlink{constantes_8h_a48dd28244214718f7e20ef7d4eeb1c4f}{kReset}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00081}00081\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00083}00083\ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ k2\ (0);\ k2\ <\ mat[0].size();\ k2\ =\ k2\ +\ 1)\ \ \textcolor{comment}{//\ on\ peut\ se\ premettre\ de\ mettre\ k[0]\ car\ tout\ les\ la\ grille\ est\ rectangulaire}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}-\/"{}};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00086}00086\ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00087}00087\ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00089}00089\ \textcolor{comment}{//\ permet\ d'afficher\ de\ manière\ modulaire\ et\ stylé\ du\ texte\ pour\ faire\ des\ zones\ de\ texte\ ou\ des\ boutons}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00090}\mbox{\hyperlink{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe}{00090}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{affichage_8cpp_ac2035fc0a14eef62a2a9e9bdbe70afbe}{afficherDansUneBox}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ Ktext,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ KbordureW,\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ KbordureH,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ KcoulPolice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ KcoulFond)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00091}00091\ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ i\ (0);\ i\ <\ 1+2+KbordureH*2;\ ++i)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00094}00094\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00096}00096\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(KcoulPolice);}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(KcoulFond);}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ ==\ (1+2+KbordureH*2)/2)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00100}00100\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ j\ (0);\ j\ <\ KbordureW*2;\ ++j)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (j==KbordureW)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ Ktext\ <<\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00106}00106\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00107}00107\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00108}00108\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00109}00109\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ j\ (0);\ j\ <\ Ktext.size()+KbordureW*2;\ ++j)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ ==\ 0\ ||\ i\ ==\ 2+KbordureH*2)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'-\/'};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(KcoulPolice);}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(KcoulFond);}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00125}00125\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00126}00126\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00128}00128\ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00129}00129\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00130}\mbox{\hyperlink{affichage_8cpp_aeaeb6d16a6a6345210240a17c3e51b17}{00130}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{affichage_8cpp_aeaeb6d16a6a6345210240a17c3e51b17}{compare2unsigned}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ u1,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ u2)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00131}00131\ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00132}00132\ \ \ \ \ \textcolor{keywordflow}{return}\ u1\ >\ u2;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00133}00133\ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00136}\mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{00136}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{affichage_8cpp_ac37d743071591f6b82a307469de76883}{afficherPlusieursBoxCoteACote}}(\textcolor{keyword}{const}\ vector<string>\ VecKtext,\ \ vector<unsigned>\ VecKbordureW,\ vector<unsigned>\ VecKbordureH,}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<unsigned>\ VecKcoulPolice,\ \textcolor{keyword}{const}\ vector<unsigned>\ VecKcoulFond,\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ decalageAdroit)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00138}00138\ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00139}00139\ \ \ \ \ \textcolor{comment}{//\ trouver\ la\ plus\ grande\ borderH\ (0\ accent\ dans\ VecKtext)}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00140}00140\ \ \ \ \ vector<unsigned>\ VecTmp\ =\ VecKbordureH;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00141}00141\ \ \ \ \ sort(VecTmp.begin(),VecTmp.end(),\ \mbox{\hyperlink{affichage_8cpp_aeaeb6d16a6a6345210240a17c3e51b17}{compare2unsigned}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00142}00142\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ KbordureHMax\ =\ VecTmp[0];}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00144}00144\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ i\ (0);\ i\ <\ 1+2+KbordureHMax*2;\ ++i)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00145}00145\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ cout\ <<\ decalageAdroit;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00147}00147\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ k\ (0);\ k\ <\ VecKtext.size();\ ++k)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00148}00148\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00149}00149\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00150}00150\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ BordureMaxCoteACote;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00153}00153\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((k>0)\ \&\&\ (VecKbordureH[k]\ <\ VecKbordureH[k-\/1]))}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ BordureMaxCoteACote\ =\ VecKbordureH[k-\/1];}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ BordureMaxCoteACote\ =\ VecKbordureH[k];}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00157}00157\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ >=\ (1+KbordureHMax)-\/(BordureMaxCoteACote)-\/1\ \&\&\ i\ <=\ (1+KbordureHMax)+(BordureMaxCoteACote)+1)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'|'};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00160}00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00161}00161\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00162}00162\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ ==\ (1+KbordureHMax))}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(VecKcoulPolice[k]);}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ j\ (0);\ j\ <\ VecKbordureW[k]*2+1;\ ++j)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (j==VecKbordureW[k])}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(VecKcoulFond[k]);}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00169}00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ VecKtext[k];}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ //\ truc\ bizarre\ avec\ les\ accent\ qui\ compte\ pour\ plus\ de\ 1\ caratere\ dans\ size\ je\ crois\ je\ laisse\ au\ cas\ ou\ on\ veut\ des\ accents}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00171}00171\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ (k\ ==\ 0\ ||\ k\ ==\ VecKtext.size()-\/1)}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00172}00172\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00173}00173\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ couleurFond(VecKcoulFond[k]);}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00174}00174\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ '\ ';}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00175}00175\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00176}00176\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00177}00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00178}00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00180}00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(VecKcoulFond[k]);}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00181}00181\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00182}00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00183}00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00184}00184\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00185}00185\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (i\ >=\ (1+KbordureHMax)-\/(VecKbordureH[k])-\/1\ \&\&\ i\ <=\ (1+KbordureHMax)+(VecKbordureH[k])+1)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00186}00186\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00187}00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ j\ (0);\ j\ <\ VecKtext[k].size()+VecKbordureW[k]*2;\ ++j)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ ==\ (1+KbordureHMax)-\/(VecKbordureH[k])-\/1\ ||\ i\ ==\ (1+KbordureHMax)+(VecKbordureH[k])+1)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'-\/'};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00192}00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00195}00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(VecKcoulFond[k]);}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00196}00196\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ j\ (0);\ j\ <\ VecKtext[k].size()+VecKbordureW[k]*2;\ ++j)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'\ '};}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00202}00202\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00203}00203\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_a633c9ec0a75eb1a968833fe967589ca0}{couleurPolice}}(\mbox{\hyperlink{constantes_8h_ac0189151527e6442eb178ac8eb75eb0e}{kNoir}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00204}00204\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{affichage_8cpp_ae3b5273047fa3136bc193f8b83f10ffd}{couleurFond}}(\mbox{\hyperlink{constantes_8h_a9c8d0ff1228ae2bbb7f7774481984238}{kBlanc}});}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00205}00205\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00206}00206\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ >=\ (1+KbordureHMax)-\/(VecKbordureH[VecKtext.size()-\/1])-\/1\ \&\&\ i\ <=\ (1+KbordureHMax)+(VecKbordureH[VecKtext.size()-\/1])+1)}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}|"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00208}00208\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00209}00209\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{charliteral}{'\ '}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00210}00210\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00211}00211\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00212}00212\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00213}00213\ }
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00214}00214\ \}}
+\DoxyCodeLine{\Hypertarget{affichage_8cpp_source_l00215}00215\ }
+
+\end{DoxyCode}

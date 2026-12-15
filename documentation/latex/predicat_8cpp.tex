@@ -1,5 +1,5 @@
-\doxysection{Référence du fichier predicat.\+cpp}
-\hypertarget{predicat_8cpp}{}\label{predicat_8cpp}\index{predicat.cpp@{predicat.cpp}}
+\doxysection{tp10/predicat.cpp File Reference}
+\hypertarget{predicat_8cpp}{}\label{predicat_8cpp}\index{tp10/predicat.cpp@{tp10/predicat.cpp}}
 
 
 tout les prédicats est\+Qlqchose qui peuvent être utile dans plusieur fichié  
@@ -8,14 +8,15 @@ tout les prédicats est\+Qlqchose qui peuvent être utile dans plusieur fichié
 {\ttfamily \#include $<$predicat.\+h$>$}\newline
 {\ttfamily \#include $<$iostream$>$}\newline
 {\ttfamily \#include $<$string$>$}\newline
-Graphe des dépendances par inclusion de predicat.\+cpp\+:\nopagebreak
+Include dependency graph for predicat.\+cpp\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=262pt]{predicat_8cpp__incl}
 \end{center}
 \end{figure}
-\doxysubsubsection*{Fonctions}
+\doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
 bool \mbox{\hyperlink{predicat_8cpp_abbea7e5f61fc4eab318e3d35872f9f8c}{est\+Corrompu}} (const string str\+Check, string \&ligne\+Courante)
@@ -26,10 +27,10 @@ bool \mbox{\hyperlink{predicat_8cpp_ac7c396ad5668bff1b8618b841885376c}{is\+Strin
 \begin{DoxyCompactList}\small\item\em permet une extension de la fonction isdigit qui fonctionne que sur les char pour fonctionner sur les strings \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
-\doxysubsection{Description détaillée}
+\doxysubsection{Detailed Description}
 tout les prédicats est\+Qlqchose qui peuvent être utile dans plusieur fichié 
 
-\begin{DoxyAuthor}{Auteur}
+\begin{DoxyAuthor}{Author}
 Ransac Arthur 
 \end{DoxyAuthor}
 \begin{DoxyDate}{Date}
@@ -37,7 +38,11 @@ Ransac Arthur
 \end{DoxyDate}
 
 
-\doxysubsection{Documentation des fonctions}
+Definition in file \mbox{\hyperlink{predicat_8cpp_source}{predicat.\+cpp}}.
+
+
+
+\doxysubsection{Function Documentation}
 \Hypertarget{predicat_8cpp_abbea7e5f61fc4eab318e3d35872f9f8c}\label{predicat_8cpp_abbea7e5f61fc4eab318e3d35872f9f8c} 
 \index{predicat.cpp@{predicat.cpp}!estCorrompu@{estCorrompu}}
 \index{estCorrompu@{estCorrompu}!predicat.cpp@{predicat.cpp}}
@@ -49,15 +54,19 @@ Ransac Arthur
 dans un fichier yaml de type str\+: ? va permettre de verifier tout seul si le str est le bon et que le \+: est bien présent avec prévention maximal des crashs 
 
 
-\begin{DoxyParams}{Paramètres}
+\begin{DoxyParams}{Parameters}
 {\em str\+Check} & une string qui va devoirs être la même que celle avant le \+: dans le fichier yaml \\
 \hline
 {\em ligne\+Courante} & en général une ligne récupérée d\textquotesingle{}un fichier yaml avec getline(ifs, ligne\+Courante) sous forme str\+: ? \\
 \hline
 \end{DoxyParams}
-\begin{DoxyReturn}{Renvoie}
+\begin{DoxyReturn}{Returns}
 vrai si la ligne est considéré comme corrompu, donc le check n\textquotesingle{}est pas possible ou faux false si tout va bien 
 \end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{predicat_8cpp_source_l00021}{21}} of file \mbox{\hyperlink{predicat_8cpp_source}{predicat.\+cpp}}.
+
 \Hypertarget{predicat_8cpp_a8c0ba949687656a43b6d9fd130ddbfd8}\label{predicat_8cpp_a8c0ba949687656a43b6d9fd130ddbfd8} 
 \index{predicat.cpp@{predicat.cpp}!estValide@{estValide}}
 \index{estValide@{estValide}!predicat.cpp@{predicat.cpp}}
@@ -68,9 +77,13 @@ vrai si la ligne est considéré comme corrompu, donc le check n\textquotesingle
 
 utilisé dans labyrinth pour générer le labyrinthe aléatoirement 
 
-\begin{DoxyAuthor}{Auteur}
+\begin{DoxyAuthor}{Author}
 ? 
 \end{DoxyAuthor}
+
+
+Definition at line \mbox{\hyperlink{predicat_8cpp_source_l00039}{39}} of file \mbox{\hyperlink{predicat_8cpp_source}{predicat.\+cpp}}.
+
 \Hypertarget{predicat_8cpp_ac7c396ad5668bff1b8618b841885376c}\label{predicat_8cpp_ac7c396ad5668bff1b8618b841885376c} 
 \index{predicat.cpp@{predicat.cpp}!isStringDigit@{isStringDigit}}
 \index{isStringDigit@{isStringDigit}!predicat.cpp@{predicat.cpp}}
@@ -82,10 +95,14 @@ utilisé dans labyrinth pour générer le labyrinthe aléatoirement
 permet une extension de la fonction isdigit qui fonctionne que sur les char pour fonctionner sur les strings 
 
 
-\begin{DoxyParams}{Paramètres}
-{\em ligne} & une string que l\textquotesingle{}on ne modifie pas pour vérifier si c\textquotesingle{}est bien que des chiffre \\
+\begin{DoxyParams}{Parameters}
+{\em ligne} & une string que l\textquotesingle{}on ne modifie pas pour vérifier si c\textquotesingle{}est bien que des chiffres \\
 \hline
 \end{DoxyParams}
-\begin{DoxyReturn}{Renvoie}
+\begin{DoxyReturn}{Returns}
 vrai si il y a que des chiffres et faux sinon 
 \end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{predicat_8cpp_source_l00050}{50}} of file \mbox{\hyperlink{predicat_8cpp_source}{predicat.\+cpp}}.
+

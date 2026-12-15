@@ -1,5 +1,5 @@
-<map id="jeu.h" name="jeu.h">
-<area shape="rect" id="Node000001" title="header des fonctions qui gère le jeu" alt="" coords="117,5,172,31"/>
+<map id="tp10/jeu.h" name="tp10/jeu.h">
+<area shape="rect" id="Node000001" title="header des fonctions qui gère le jeu" alt="" coords="101,5,188,31"/>
 <area shape="rect" id="Node000002" href="$type_8h.html" title="header des différentes type custom du projet" alt="" coords="44,79,107,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,33,98,71,94,67,131,29"/>
 <area shape="rect" id="Node000004" href="$constantes_8h.html" title="header des différentes constantes du projet" alt="" coords="92,152,197,177"/>

@@ -1,42 +1,42 @@
-<map id="type.h" name="type.h">
-<area shape="rect" id="Node000001" title="header des différentes type custom du projet" alt="" coords="387,5,450,31"/>
-<area shape="rect" id="Node000002" href="$affichage_8cpp.html" title="tout ce qui est liée à l&#39;affichage, aide du tp10" alt="" coords="5,152,115,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="373,24,300,30,215,41,137,57,108,68,87,81,75,97,67,116,63,152,57,151,62,115,70,94,84,77,105,63,136,52,214,35,300,25,373,19"/>
-<area shape="rect" id="Node000003" href="$affichage_8h.html" title="header de l&#39;affichage" alt="" coords="98,79,193,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="374,34,190,81,189,76,373,28"/>
-<area shape="rect" id="Node000004" href="$jeu_8cpp.html" title="le fonctionnement du jeu (joueur et initialisation) à l&#39;aide du tp13/10" alt="" coords="253,152,323,177"/>
-<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="374,25,344,30,311,41,282,57,258,80,253,97,257,116,279,150,275,153,252,118,248,97,254,77,279,52,309,36,342,25,373,19"/>
-<area shape="rect" id="Node000005" href="$main_8cpp.html" title="Point d&#39;entrée principal de l&#39;application. aide du tp13/10." alt="" coords="520,152,603,177"/>
-<area shape="poly" id="edge20_Node000001_Node000005" title=" " alt="" coords="464,19,531,24,608,35,677,52,703,63,721,77,726,91,721,106,702,121,672,134,604,156,602,151,670,129,699,116,717,102,721,91,717,80,700,68,675,57,607,40,531,30,464,24"/>
-<area shape="rect" id="Node000008" href="$jeu_8h.html" title="header des fonctions qui gère le jeu" alt="" coords="651,79,706,104"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="464,28,641,76,652,79,650,84,639,81,463,34"/>
-<area shape="rect" id="Node000009" href="$labyrinthe_8cpp.html" title="création du labyrinthe" alt="" coords="627,152,741,177"/>
-<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="464,18,536,23,619,33,693,50,722,62,741,77,746,87,747,98,738,119,721,139,703,154,699,150,717,135,734,117,742,97,741,89,737,80,719,67,692,55,618,38,535,28,464,24"/>
-<area shape="rect" id="Node000010" href="$labyrinthe_8h.html" title="header des différentes fonction pour générer le labyrinthe" alt="" coords="369,79,469,104"/>
-<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="421,44,421,79,416,79,416,44"/>
-<area shape="rect" id="Node000011" href="$menu__principal_8h.html" title="header des différents fonction du menu principal" alt="" coords="493,79,627,104"/>
-<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="455,34,538,76,536,81,452,39"/>
-<area shape="rect" id="Node000012" href="$scores_8h.html" title="header pour les différentes fonctions qui gère le score persistant avec fichier yaml" alt="" coords="269,79,345,104"/>
-<area shape="poly" id="edge24_Node000001_Node000012" title=" " alt="" coords="390,40,326,81,324,76,387,36"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="123,115,76,154,72,150,120,110"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="182,108,266,149,263,154,179,112"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="207,99,508,149,520,152,519,157,508,155,206,104"/>
-<area shape="rect" id="Node000006" href="$menu__principal_8cpp.html" title="gestion du menu principal avec des boutons" alt="" coords="347,152,496,177"/>
-<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="204,105,377,149,376,154,202,110"/>
-<area shape="rect" id="Node000007" href="$scores_8cpp.html" title="gestion des scores persistant à l&#39;aide du tp13" alt="" coords="139,152,229,177"/>
-<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="161,115,180,151,175,153,156,118"/>
-<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="639,107,553,123,485,132,419,140,335,155,324,157,323,152,334,149,418,135,485,127,552,118,638,101"/>
-<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="649,113,582,154,579,149,647,109"/>
-<area shape="poly" id="edge13_Node000008_Node000006" title=" " alt="" coords="639,107,465,155,463,149,637,102"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="683,118,686,152,680,152,678,118"/>
-<area shape="poly" id="edge16_Node000010_Node000004" title=" " alt="" coords="387,113,311,154,308,149,384,108"/>
-<area shape="poly" id="edge18_Node000010_Node000005" title=" " alt="" coords="455,108,539,149,537,154,452,112"/>
-<area shape="poly" id="edge19_Node000010_Node000007" title=" " alt="" coords="369,110,223,154,221,149,367,105"/>
-<area shape="poly" id="edge17_Node000010_Node000009" title=" " alt="" coords="475,105,642,149,640,154,474,110"/>
-<area shape="poly" id="edge22_Node000011_Node000005" title=" " alt="" coords="563,118,564,152,558,152,558,118"/>
-<area shape="poly" id="edge23_Node000011_Node000006" title=" " alt="" coords="527,113,445,154,443,149,524,108"/>
-<area shape="poly" id="edge25_Node000012_Node000004" title=" " alt="" coords="303,118,294,153,288,151,298,117"/>
-<area shape="poly" id="edge26_Node000012_Node000005" title=" " alt="" coords="358,104,521,149,520,155,357,109"/>
-<area shape="poly" id="edge27_Node000012_Node000006" title=" " alt="" coords="338,109,404,150,401,154,335,113"/>
-<area shape="poly" id="edge28_Node000012_Node000007" title=" " alt="" coords="277,113,205,154,203,149,274,108"/>
+<map id="tp10/type.h" name="tp10/type.h">
+<area shape="rect" id="Node000001" title="header des différentes type custom du projet" alt="" coords="469,5,565,31"/>
+<area shape="rect" id="Node000002" href="$affichage_8cpp.html" title="tout ce qui est liée à l&#39;affichage, aide du tp10" alt="" coords="5,152,148,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="455,23,364,27,260,36,165,54,129,66,104,81,91,97,84,116,79,152,74,152,79,115,87,94,100,77,127,61,164,49,259,31,364,22,455,18"/>
+<area shape="rect" id="Node000003" href="$affichage_8h.html" title="header de l&#39;affichage" alt="" coords="115,79,241,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="456,35,233,81,232,76,455,30"/>
+<area shape="rect" id="Node000004" href="$jeu_8cpp.html" title="le fonctionnement du jeu (joueur et initialisation) à l&#39;aide du tp13/10" alt="" coords="320,152,423,177"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="456,31,367,51,329,64,307,80,302,89,302,98,313,118,331,135,352,150,349,154,328,139,308,121,297,100,297,88,303,77,327,60,365,45,455,26"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html" title="Point d&#39;entrée principal de l&#39;application. aide du tp13/10." alt="" coords="654,152,769,177"/>
+<area shape="poly" id="edge20_Node000001_Node000005" title=" " alt="" coords="579,17,664,20,760,30,845,47,878,60,900,77,906,91,900,106,879,121,847,135,769,155,768,150,845,130,877,117,896,102,901,91,896,80,875,65,844,52,759,35,664,26,578,22"/>
+<area shape="rect" id="Node000008" href="$jeu_8h.html" title="header des fonctions qui gère le jeu" alt="" coords="799,79,885,104"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="578,30,799,78,798,83,577,35"/>
+<area shape="rect" id="Node000009" href="$labyrinthe_8cpp.html" title="création du labyrinthe" alt="" coords="793,152,941,177"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="578,16,668,19,770,28,819,36,862,46,896,59,920,77,926,87,927,98,918,119,902,138,885,154,881,150,899,135,914,116,921,97,921,89,916,80,894,64,860,51,818,41,770,33,668,24,578,22"/>
+<area shape="rect" id="Node000010" href="$labyrinthe_8h.html" title="header des différentes fonction pour générer le labyrinthe" alt="" coords="450,79,583,104"/>
+<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="519,44,519,79,514,79,514,44"/>
+<area shape="rect" id="Node000011" href="$menu__principal_8h.html" title="header des différents fonction du menu principal" alt="" coords="608,79,775,104"/>
+<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="558,33,664,76,662,81,556,38"/>
+<area shape="rect" id="Node000012" href="$scores_8h.html" title="header pour les différentes fonctions qui gère le score persistant avec fichier yaml" alt="" coords="317,79,426,104"/>
+<area shape="poly" id="edge24_Node000001_Node000012" title=" " alt="" coords="482,39,396,81,394,76,480,34"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="152,114,95,154,92,150,149,110"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="223,106,341,149,339,154,221,111"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="256,99,642,149,654,151,653,156,642,155,255,104"/>
+<area shape="rect" id="Node000006" href="$menu__principal_8cpp.html" title="gestion du menu principal avec des boutons" alt="" coords="447,152,629,177"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="250,104,480,149,479,155,249,109"/>
+<area shape="rect" id="Node000007" href="$scores_8cpp.html" title="gestion des scores persistant à l&#39;aide du tp13" alt="" coords="172,152,296,177"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="198,113,227,150,223,154,194,117"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="785,107,608,132,434,155,423,156,423,151,434,149,608,126,785,102"/>
+<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="810,113,734,154,731,149,807,108"/>
+<area shape="poly" id="edge13_Node000008_Node000006" title=" " alt="" coords="786,108,588,155,586,149,785,103"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="853,116,866,151,861,153,848,118"/>
+<area shape="poly" id="edge16_Node000010_Node000004" title=" " alt="" coords="482,112,396,154,394,149,480,108"/>
+<area shape="poly" id="edge18_Node000010_Node000005" title=" " alt="" coords="561,106,680,149,679,154,560,111"/>
+<area shape="poly" id="edge19_Node000010_Node000007" title=" " alt="" coords="459,110,280,154,279,149,457,105"/>
+<area shape="poly" id="edge17_Node000010_Node000009" title=" " alt="" coords="587,104,811,149,810,155,586,109"/>
+<area shape="poly" id="edge22_Node000011_Node000005" title=" " alt="" coords="701,117,711,151,706,153,696,118"/>
+<area shape="poly" id="edge23_Node000011_Node000006" title=" " alt="" coords="656,112,564,154,562,149,653,107"/>
+<area shape="poly" id="edge25_Node000012_Node000004" title=" " alt="" coords="374,118,374,152,369,152,369,118"/>
+<area shape="poly" id="edge26_Node000012_Node000005" title=" " alt="" coords="440,104,657,149,656,155,439,109"/>
+<area shape="poly" id="edge27_Node000012_Node000006" title=" " alt="" coords="412,107,512,149,510,154,410,112"/>
+<area shape="poly" id="edge28_Node000012_Node000007" title=" " alt="" coords="339,113,258,154,255,149,336,108"/>
 </map>
