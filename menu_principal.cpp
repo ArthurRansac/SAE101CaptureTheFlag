@@ -221,6 +221,12 @@ bool GestionMenuChoixMode(const string choix,const parametres & params, vector<s
     return true;
 }
 
+
+/**
+ * @brief permet de récupérer avec une demande bien stylisé un entier naturel impaire par l'utilisateur, va redemander en boucle jusqua donner une bonne réponse
+ * @param kTextDemande une string qui va expliquer à quoi va correspondre l'entier naturel demandé
+ * @return l'entier naturel impaire demandé à l'utilisateur forcément valide car on redemande
+ */
 unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande)
 {
     afficherDansUneBox(kTextDemande,2,1,kNoir,kCyan); // pas de couleur en base
@@ -230,6 +236,10 @@ unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande)
     return unsigned(stoi(Tmp));
 }
 
+/**
+ * @brief gère l'affichage du choix de la taille des grille
+ * @param params pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la config
+ */
 void afficheChoixModificationTailleGrillePourModeAleatoire(parametres & params)
 {
     clearScreen();
