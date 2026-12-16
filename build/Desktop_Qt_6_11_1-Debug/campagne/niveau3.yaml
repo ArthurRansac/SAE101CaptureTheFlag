@@ -6,6 +6,13 @@ joueur:
 drapeau:
   ordonnee: 5
   abscisse: 9
+nbClePorte: 1
+cle:
+  ordonnee: 2
+  abscisse: 5
+porte:
+  ordonnee: 6
+  abscisse: 3
 grille:
   ###########
   #   #     #
@@ -14,6 +21,3 @@ grille:
   # ##### # #
   #       # #
   ###########
-  
-  
-  
