@@ -41,6 +41,8 @@ struct parametres {
     unsigned couleurJoueur  = kRouge;
     unsigned couleurDrapeau = kBleu;
     unsigned couleurMur     = kMagenta;
+    unsigned couleurPorte   = kNoir;
+    unsigned couleurCle     = kVert;
 
     unsigned nbrL = kNbrLigneDefaut;
     unsigned nbrC = kNbrColonneDefaut;

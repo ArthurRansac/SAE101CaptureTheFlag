@@ -215,6 +215,7 @@ bool rempliMat(const unsigned nbrL, const unsigned nbrC,ifstream & ifs, matrice2
  *       drapeau:
  *         ordonnee: 5
  *         abscisse: 9
+*        nbClePorte: 0
  *       grille:
  *         ...
  *
@@ -261,7 +262,31 @@ bool initJeuFichier (const string & nomFichier,
     if (estCorrompu("drapeau", ligneCourante) || !recupUnePosition(posDrapeau, ifs))
         return false;
 
+    // nbrClePorte
+    unsigned nbrClePorte;
+    if (!recupUnsignedNbrDepuisLigne(nbrClePorte, ifs , "nbClePorte"))
+        return false;
+    vector<position> VecCle (nbrClePorte);
+    vector<position> VecPorte (nbrClePorte);
 
+    // cle
+    for (unsigned i (0); i < nbrClePorte; ++i)
+    {
+        getline(ifs, ligneCourante);
+        if (estCorrompu("cle", ligneCourante) || !recupUnePosition(VecCle[i], ifs))
+            return false;
+    }
+
+    cout << "DEBUG1" << endl;
+    // porte
+    for (unsigned i (0); i < nbrClePorte; ++i)
+    {
+        getline(ifs, ligneCourante);
+        if (estCorrompu("porte", ligneCourante) || !recupUnePosition(VecPorte[i], ifs))
+            return false;
+    }
+
+    cout << "DEBUG2" << endl;
     // grille chargement
     getline(ifs, ligneCourante);
     if (estCorrompu("grille", ligneCourante))
@@ -270,10 +295,21 @@ bool initJeuFichier (const string & nomFichier,
     if (!rempliMat(nbrL, nbrC, ifs, mat,  params))
         return false;
 
+
+    cout << "DEBUG" << endl;
+
     // placement du joueur
     //vérification de la position
     placerUnElementDansMat(mat, posJoueur, params.symboleJoueur);
     placerUnElementDansMat(mat, posDrapeau, params.symboleDrapeau);
+
+    // placement cle et porte
+    //vérification de la position
+    for (unsigned i (0); i < nbrClePorte; ++i)
+    {
+        placerUnElementDansMat(mat, VecCle[i], params.symboleCle);
+        placerUnElementDansMat(mat, VecPorte[i], params.symbolePorte);
+    }
 
     ifs.close();
 
@@ -340,7 +376,7 @@ void AjouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & par
 
     //cout << "debug: " << nbrPorteMax << endl;
     //afficheMatrice2D(mat,params,1000,posJoueur);
-    cout << "peut prendre qlq temps à générer les " << nbrPorte << " porte." << endl;
+    cout << "peut prendre qlq temps à générer les " << nbrPorte << " porte" << endl;
     if (nbrPorte == 0)
         return;
     unsigned nbrPorteDejaAjoute (0);
@@ -371,7 +407,6 @@ void AjouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & par
             }
         }
     }
-
     mat = matFinal;
 }
 

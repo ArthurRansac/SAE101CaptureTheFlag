@@ -107,6 +107,10 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
                 couleurPolice(params.couleurJoueur);
             else if (mat[i][j] == params.symboleDrapeau)
                 couleurPolice(params.couleurDrapeau);
+            else if (mat[i][j] == params.symbolePorte)
+                couleurPolice(params.couleurPorte);
+            else if (mat[i][j] == params.symboleCle)
+                couleurPolice(params.couleurCle);
             couleurFond(kBlanc);
             if (unsigned(abs(int(posJoueur.ordonnee)-int(i))+abs(int(posJoueur.abscisse)-int(j))) <= rayonBrouillardDeGuerre)
                 cout << mat[i][j];
