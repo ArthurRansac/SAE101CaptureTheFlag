@@ -351,29 +351,23 @@ void AjouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & par
 
     for (; nbrPorteDejaAjoute < nbrPorte;) // nbrPorte
     {
-        matrice2D matModif = matFinal;
+        matrice2D matModif = mat;
         position posCle {unsigned(size_t(rand())%(mat[0].size()-1)),unsigned(size_t(rand())%(mat.size()-1))};
         position posPor {unsigned(size_t(rand())%(mat[0].size()-1)),unsigned(size_t(rand())%(mat.size()-1))};
         if ( matFinal[posCle.ordonnee][posCle.abscisse] == params.symboleVide && matFinal[posPor.ordonnee][posPor.abscisse] == params.symboleVide
                 && a2VoisinOuPlus(matFinal, posPor, params)
-            && ( chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posCle, posPor)  ) )
+             ) // &&  chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posCle, posPor)
         {
             matFinal[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;
             matModif[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;
-            matrice2D matModif = matFinal;
             if ( chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posJoueur, posCle))
             {
                 matFinal[posCle.ordonnee][posCle.abscisse] = params.symboleCle;
-                matModif[posPor.ordonnee][posPor.abscisse] = params.symboleCle;
                 nbrPorteDejaAjoute += 1;
-                cout << nbrPorteDejaAjoute;
-
             }
             else
             {
                 matFinal[posPor.ordonnee][posPor.abscisse] = params.symboleVide;
-                matModif[posPor.ordonnee][posPor.abscisse] = params.symboleVide;
-
             }
         }
     }

@@ -263,10 +263,10 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     // choix
     string niveau;
 
-
     initMat(mat, params.nbrL, params.nbrC, joueur, drapeau, params);
     niveau = "rand" + to_string(params.nbrC) + 'x' + to_string(params.nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
     AjouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur);
+
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
     lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
 }

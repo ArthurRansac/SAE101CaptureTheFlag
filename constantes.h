@@ -38,9 +38,9 @@ const char kToucheDroiteDefaut = 'd';
 const char kToucheSelectDefaut = 'h';
 
 
-const unsigned kNbrLigneDefaut = 15;
-const unsigned kNbrColonneDefaut = 31;
-const unsigned kNbrPorteMax = 8;
+const unsigned kNbrLigneDefaut = 31;
+const unsigned kNbrColonneDefaut = 161;
+const unsigned kNbrPorteMax = 12;
 const unsigned kRayonBrouillardDeGuerreJourDefaut = 300;
 const unsigned kRayonBrouillardDeGuerreNuitDefaut = 100;
 

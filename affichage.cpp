@@ -65,6 +65,25 @@ void couleurFond (const unsigned & coul) // changement des couleurs du fond sur 
 
 
 /**
+ * @brief permet d'afficher une ligne de la taille que l'on veut avec le symbole que l'on veut avec plusieurs parametres <decalageAdroite prefix car*nbrCar suffix>
+ * @param nbrCar le nombre de caractère à afficher
+ * @param car le caractère qui va faire le principale de la ligne sémantiquement parlant
+ * @param decalageAdroite une chaine de caractère positionner avec le prefix
+ * @param prefix une chaine de caractère se positionant entre le decalageAdroite et le car
+ * @param suffix une chaine de caractère se positionant à la fin de la ligne
+ **/
+void afficherLigneSymbole(const unsigned nbrCar,char car,string decalageAdroite, string prefix,string suffix)
+{
+    cout << decalageAdroite;
+    cout << prefix;
+
+    for (unsigned i (0); i < nbrCar; ++i)
+        cout << car;
+    cout << suffix;
+}
+
+
+/**
  * @brief affichage de la matrice du jeu et gestion du brouillard de guerre en fonction de la posduJoueur et de son rayon
  * @param mat la grille du jeu avec le joueur et le drapeau les murs et autres/ le labyrinthe
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
@@ -73,13 +92,12 @@ void couleurFond (const unsigned & coul) // changement des couleurs du fond sur 
  **/
 void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur)
 {
-    cout << '|';
-    for (unsigned k (0); k < mat[0].size(); k = k + 1)  // on peut se premettre de mettre k[0] car tout les la grille est rectangulaire
-        cout << "-";
-    cout << '|' << endl;
+    afficherLigneSymbole(mat[0].size(),'-', "                      ","|","|");
+    cout << endl;
 
     for (unsigned i (0); i < mat.size(); i = i + 1)
     {
+        afficherLigneSymbole(0,' ', "                      ","","");
         cout << '|';
         for (unsigned j (0); j < mat[i].size(); j = j + 1)
         {
@@ -104,10 +122,6 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
         cout << '|' << endl;
     }
 
-    cout << '|';
-    for (unsigned k2 (0); k2 < mat[0].size(); k2 = k2 + 1)  // on peut se premettre de mettre k[0] car tout les la grille est rectangulaire
-        cout << "-";
-    cout << '|' << endl;
 }
 
 
@@ -252,8 +266,6 @@ void afficherPlusieursBoxCoteACote(const vector<string> VecKtext,  vector<unsign
         else
             cout << ' ' << endl;
     }
-
-
-
 }
+
 

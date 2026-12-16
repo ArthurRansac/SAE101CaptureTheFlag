@@ -33,9 +33,14 @@ bool chercheSiIlExisteUnCheminEntrePointAetB(const parametres & params,matrice2D
 
     // debug affichage
     /*
-    matModif[posFinal.ordonnee][posFinal.abscisse] = 'W';
+    char tmp1 = matModif[posDepart.ordonnee][posDepart.abscisse];
+    char tmp2 = matModif[posFinal.ordonnee][posFinal.abscisse];
+    matModif[posDepart.ordonnee][posDepart.abscisse] = '2';
+    matModif[posFinal.ordonnee][posFinal.abscisse] = '8';
+
     afficheMatrice2D(matModif,params,1000,posDepart);
-    matModif[posFinal.ordonnee][posFinal.abscisse] = params.symboleVide;
+    matModif[posDepart.ordonnee][posDepart.abscisse] = tmp1;
+    matModif[posFinal.ordonnee][posFinal.abscisse] = tmp2;
     */
     if (posDepart == posFinal)
     {
@@ -78,9 +83,6 @@ bool chercheSiIlExisteUnCheminEntrePointAetB(const parametres & params,matrice2D
     vector<bool> listeResultat (listeCaseAdjacenteVide.size());
     for (unsigned i (0); i < listeCaseAdjacenteVide.size(); ++i)
     {
-        for (const bool & res : listeResultat)
-            if (res)
-                return true; // nasa compatible ??  OPTIMISATION
         listeResultat[i] = chercheSiIlExisteUnCheminEntrePointAetB(params, matModif, listeCaseAdjacenteVide[i], posFinal);
     }
 

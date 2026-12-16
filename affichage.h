@@ -19,4 +19,6 @@ void afficherDansUneBox(const string Ktext, const unsigned KbordureW,const unsig
 void afficherPlusieursBoxCoteACote(const vector<string> VecKtext,  vector<unsigned> VecKbordureW, vector<unsigned> VecKbordureH,
                                     const vector<unsigned> VecKcoulPolice, const vector<unsigned> VecKcoulFond,const string decalageAdroite = "");
 
+void afficherLigneSymbole(const unsigned nbrCar,char car,string decalageAdroite, string prefix,string suffix);
+
 #endif // AFFICHAGE_H
