@@ -22,6 +22,7 @@ struct position
 
 typedef vector <char> ligne; // un type représentant une ligne de la grille
 typedef vector <ligne> matrice2D; // un type représentant la grille
+typedef map<position,position> Teleporteurs;
 
 // courskToucheSelectDefaut
 struct parametres {
@@ -37,6 +38,7 @@ struct parametres {
     char symboleVide    = kEmpty;
     char symboleCle     = kCle;
     char symbolePorte   = kPorte;
+    char symboleTeleporteur = kTeleporteur;
 
     unsigned couleurJoueur  = kRouge;
     unsigned couleurDrapeau = kBleu;

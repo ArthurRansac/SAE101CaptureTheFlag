@@ -30,6 +30,7 @@ const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kCle = 'K';
 const char kPorte = 'P';
+const char kTeleporteur = 'T';
 
 const char kToucheHautDefaut = 'z';
 const char kToucheBasDefaut = 's';

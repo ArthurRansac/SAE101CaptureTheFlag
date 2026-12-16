@@ -8,6 +8,7 @@
 #include <predicat.h>
 #include <iostream>
 #include <string>
+#include <labyrinthe.h>
 
 using namespace std;
 
@@ -65,4 +66,11 @@ bool isStringDigit(const string & ligne)
             return false;
     }
     return true;
+}
+
+bool operator<(const position & p1, const position & p2) // il faut que map puisse trier les différents element pour faire de la recherche et tt https://en.cppreference.com/cpp/concepts/strict_weak_order#1
+{
+    if (p1.abscisse != p2.abscisse)
+        return p1.abscisse < p2.abscisse;
+    return p1.ordonnee < p2.ordonnee;
 }

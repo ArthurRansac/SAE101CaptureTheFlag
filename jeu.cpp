@@ -21,7 +21,7 @@ using namespace std;
 
 /**
  * @brief permet de gérer les déplacement du joueur en gérant les débordements et les collisions, Et l'incrémentation du nombre de coup et
- *  du compteur pour le cycle jour nuit et gestion de l'ouverture des portes
+ *  du compteur pour le cycle jour nuit et gestion de l'ouverture des portes et l'utilisation de TP / fait trop de truc à découper surment
  * @param mat la grille de notre labyrtinthe
  * @param deplacement le caractère appuyer par l'utilisateur
  * @param posJoueur position du joueur
@@ -30,7 +30,7 @@ using namespace std;
  * @param compteurCoup pour compter vraiment le nombre de coup / déplacement contrairement à nbCoup
  * @param nbrCle le nombre de cle posséder par le joueur pour pouvoir savoir si on peut passer la porte et transférer à actualiseJoueur
  */
-void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup,unsigned & nbrCle)
+void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup,unsigned & nbrCle, Teleporteurs & mapTp)
 {
     // on a 4 cas
 
@@ -39,10 +39,17 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
         if (posJoueur.ordonnee > 0 && (mat[posJoueur.ordonnee-1][posJoueur.abscisse] != params.symboleMur) )
         {
 
-            if ( mat[posJoueur.ordonnee-1][posJoueur.abscisse] == params.symbolePorte && nbrCle > 0 )
+            if ( mat[posJoueur.ordonnee-1][posJoueur.abscisse] == params.symbolePorte && nbrCle > 0 ) // si on veut ouvrir une porte
             {
                 --nbrCle;
                 actualiseJoueur(mat, posJoueur, 0, -1, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
+            else if (mat[posJoueur.ordonnee-1][posJoueur.abscisse] == params.symboleTeleporteur)
+            {
+                actualiseJoueur(mat, posJoueur, 0, -1, params,nbrCle );
+                posJoueur = mapTp[posJoueur];
                 ++nbCoup;
                 ++compteurCoup;
             }
@@ -52,6 +59,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
                 ++nbCoup;
                 ++compteurCoup;
             }
+
         }
 
     }
@@ -66,12 +74,21 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
                 ++nbCoup;
                 ++compteurCoup;
             }
+            else if (mat[posJoueur.ordonnee+1][posJoueur.abscisse] == params.symboleTeleporteur)
+            {
+                actualiseJoueur(mat, posJoueur, 0, +1, params,nbrCle );
+                posJoueur = mapTp[posJoueur];
+                ++nbCoup;
+                ++compteurCoup;
+            }
             else if (mat[posJoueur.ordonnee+1][posJoueur.abscisse] != params.symbolePorte)
             {
                 actualiseJoueur(mat, posJoueur, 0, +1, params,nbrCle );
                 ++nbCoup;
                 ++compteurCoup;
             }
+
+
         }
     }
     else if (deplacement == params.toucheGauche)
@@ -85,12 +102,20 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
                 ++nbCoup;
                 ++compteurCoup;
             }
+            else if (mat[posJoueur.ordonnee][posJoueur.abscisse-1] == params.symboleTeleporteur)
+            {
+                actualiseJoueur(mat, posJoueur, -1, 0, params,nbrCle );
+                posJoueur = mapTp[posJoueur];
+                ++nbCoup;
+                ++compteurCoup;
+            }
             else if ( mat[posJoueur.ordonnee][posJoueur.abscisse-1] != params.symbolePorte)
             {
                 actualiseJoueur(mat, posJoueur, -1, 0, params,nbrCle );
                 ++nbCoup;
                 ++compteurCoup;
             }
+
         }
     }
     else if (deplacement == params.toucheDroite)
@@ -101,6 +126,13 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
             {
                 --nbrCle;
                 actualiseJoueur(mat, posJoueur, +1, 0, params,nbrCle );
+                ++nbCoup;
+                ++compteurCoup;
+            }
+            else if (mat[posJoueur.ordonnee][posJoueur.abscisse+1] == params.symboleTeleporteur)
+            {
+                actualiseJoueur(mat, posJoueur, 1, 0, params,nbrCle );
+                posJoueur = mapTp[posJoueur];
                 ++nbCoup;
                 ++compteurCoup;
             }
@@ -116,6 +148,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
     }
 
 }
+
 
 /**
  * @brief permet de générer une matrice / grille du labyrinthe selon une taille donnée
@@ -174,10 +207,13 @@ void actualiseJoueur(matrice2D & mat, position & posJoueur, int x, int y, const 
         // rajoute 1 cle
         ++nbrCle;
     }
-    mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleVide;
+    cout << "debug " << mat[posJoueur.ordonnee][posJoueur.abscisse] << endl;
+    if (mat[posJoueur.ordonnee][posJoueur.abscisse] == params.symboleJoueur)
+        mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleVide;
     posJoueur.ordonnee += y;
     posJoueur.abscisse += x;
-    mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleJoueur;
+    if (mat[posJoueur.ordonnee][posJoueur.abscisse] != params.symboleTeleporteur)
+        mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleJoueur;
 }
 
 /**
@@ -256,6 +292,7 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     couleurPolice (kNoir);
     couleurFond(kBlanc);
 
+    Teleporteurs mapTp;
     matrice2D mat;
     position joueur;
     position drapeau;
@@ -265,10 +302,11 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
 
     initMat(mat, params.nbrL, params.nbrC, joueur, drapeau, params);
     niveau = "rand" + to_string(params.nbrC) + 'x' + to_string(params.nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
-    AjouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur);
+    ajouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur);
+    mapTp = ajouterDesTeleporteursDansLeLabyrinthe(mat,params);
 
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
-    lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
+    lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
 }
 
 
@@ -285,7 +323,7 @@ void lancerModeCampagne(const parametres & params, vector<score> & ListeScores)
     matrice2D mat;
     position joueur;
     position drapeau;
-
+    Teleporteurs mapTp;
 
     clearScreen();
 
@@ -300,7 +338,7 @@ void lancerModeCampagne(const parametres & params, vector<score> & ListeScores)
             cout << "le fichier " << nomFichier << " est corrompu" << "on passe au prochaine niveau de la campagne" ;
             continue;
         }
-        lancementJeuOriginal(mat,joueur,drapeau, nbCoups, nomFichier,params, ListeScores);
+        lancementJeuOriginal(mat,joueur,drapeau, nbCoups, nomFichier,params, ListeScores,mapTp);
     }
     cout << "bien joueur vous avez réussi la campagne" << endl;
 
@@ -322,6 +360,8 @@ void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeSco
     position joueur;
     position drapeau;
     ushort nbCoups (0);
+    Teleporteurs mapTp;
+
     // choix
     string niveau;
 
@@ -338,7 +378,7 @@ void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeSco
     }
 
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur mode à voir.
-    lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores);
+    lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores,mapTp);
 
 }
 
@@ -392,7 +432,7 @@ void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const 
  * @param niveau une string étant le nom du fichier d'ou viens le niveau ou un nom si généré par aléatoire <randXxY>
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
  */
-void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores)
+void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores,Teleporteurs & mapTp)
 {
     unsigned rayonBrouillardDeGuerre = kRayonBrouillardDeGuerreJourDefaut;
     unsigned nbrCle = 0;
@@ -406,7 +446,7 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
     {
 
         char c =getch();
-        bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup, nbrCle);
+        bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup, nbrCle,mapTp);
         gestionCycleJourNuit(compteurCoup, estJour, rayonBrouillardDeGuerre);
         clearScreen();
         afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params,rayonBrouillardDeGuerre,estJour,nbrCle);

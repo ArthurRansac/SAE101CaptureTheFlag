@@ -33,7 +33,14 @@ bool initJeuFichier (const string & nomFichier,
 
 bool a2VoisinOuPlus(const matrice2D & mat,const position & pos, const parametres & params);
 
-void AjouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & params,const position & posJoueur);
+void ajouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & params,const position & posJoueur);
+
+Teleporteurs ajouterDesTeleporteursDansLeLabyrinthe(matrice2D & mat,const parametres & params);
+
+unsigned compterLeNbrDeVideDansLabyrinthe(const matrice2D & mat, const parametres & params);
+
+position choisirUnePositionAleatoireDansLeLabyrinthe(const matrice2D & mat);
+
 
 
 #endif // LABYRINTHE_H
