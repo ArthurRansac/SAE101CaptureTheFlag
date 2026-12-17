@@ -12,13 +12,18 @@
 #include <type.h>
 #include <vector>
 #include <string>
-vector<score> chargerScores (const string & nomFichier);
-void ajouterScore (vector<score> & listeScores, const score & nouveauScore);
-bool sauvegarderScores (const string & nomFichier, const vector<score> & listeScores);
-bool comparePourTrieNbCoup(score s1, score s2);
-void triListeScore(vector<score> & listeScores);
-void afficherTop10 (const vector<score> & listeScores);
-string recupStringDepuisScore(const string & choixParam, const unsigned index, const vector<score> & listeScores);
-void afficherLigneDepuisScore(const string & choixParam, const vector<score> & listeScores);
+
+
+void ajouterScore (std::vector<score> & listeScores, const score & nouveauScore);
+
+bool sauvegarderScores (const std::string & nomFichier, const std::vector<score> & listeScores);
+
+void triListeScore(std::vector<score> & listeScores);
+
+void afficherTop10 (const std::vector<score> & listeScores);
+
+std::string recupStringDepuisScore(const std::string & choixParam, const unsigned index, const std::vector<score> & listeScores);
+
+void afficherLigneDepuisScore(const std::string & choixParam, const std::vector<score> & listeScores);
 
 #endif // SCORES_H

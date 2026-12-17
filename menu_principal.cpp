@@ -15,6 +15,7 @@
 #include <jeu.h>
 #include <predicat.h>
 #include <fstream>
+#include <chargement_fichier.h>
 
 using namespace std;
 
@@ -53,7 +54,7 @@ string menuPrincipal(parametres & params)
     for (;;)
     {
 
-        afficherInfoDeplacementMenu(params);
+        sousMenuInfoDeplacement(params);
 
         unsigned garderAncienCouleur = CouleursFond[posCurseur];
         CouleursFond[posCurseur] = kCouleurSelection;
@@ -73,7 +74,7 @@ string menuPrincipal(parametres & params)
  * @brief permet d'afficher de manière dynamique les touches load depuis le fichier config.yaml ou la config default pour se déplacer dans les menus
  * @param params pour récupérer les différentes touches nécessaire dans la config
  */
-void afficherInfoDeplacementMenu(const parametres & params)
+void sousMenuInfoDeplacement(const parametres & params)
 {
     // afficher les instructions du menu (touches) la concaténation est un peu débile car il faut pas de constante et tt entre string et char
     string infoMenuTmp = " (<-) : ";
@@ -113,20 +114,20 @@ void gestionMenuPrincipal(const string choix,parametres & params, vector<score> 
     if (choix == TextsBoutonMenuPrincipale[0])
     {
         // lancement de sélection des différents mode de jeu
-        afficheSelectionModeDeJeu(params,ListeScores);
+        menuSelectionModeDeJeu(params,ListeScores);
     }
     if (choix == TextsBoutonMenuPrincipale[1])
     {
         // lancement du menu de modification de la taille de la grille aléatoire
-        afficheMenuChoixModificationTailleGrillePourModeAleatoire(params);
+        menuChoixModificationTailleGrillePourModeAleatoire(params);
     }
     if (choix == TextsBoutonMenuPrincipale[2])
     {
-        afficheTop10Menu(ListeScores);
+        menuTop10(ListeScores);
     }
     if (choix == TextsBoutonMenuPrincipale[3])
     {
-        afficheMenuRegle();
+        menuRegle();
     }
 }
 
@@ -142,7 +143,7 @@ void afficherRevenirAuMenuPrincipal()
  * @brief une fonction intermédiaire qui permet l'affichage à l'aide d'autre fonction du menu du classement, gère aussi l'affichage des indications pour en sortir et le fait d'en sortir
  * @param ListeScores pour récupérer les scores qui ont été chargé depuis le fichier scores.yaml et le transféré à la fonction afficherTop10
  */
-void afficheTop10Menu(const vector<score> & ListeScores)
+void menuTop10(const vector<score> & ListeScores)
 {
     afficherTop10(ListeScores);
     afficherRevenirAuMenuPrincipal();
@@ -154,7 +155,7 @@ void afficheTop10Menu(const vector<score> & ListeScores)
  * @param params pour récupérer les différentes touches nécessaire dans la config
  * @param ListeScores pour être transféré dans la selection du mode qui lui même la tranféfer au lancement du jeu qui en a besoin
  */
-void afficheSelectionModeDeJeu(const parametres & params,vector<score> & ListeScores)
+void menuSelectionModeDeJeu(const parametres & params, vector<score> & ListeScores)
 {
     vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2)};
     vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1)};
@@ -167,7 +168,7 @@ void afficheSelectionModeDeJeu(const parametres & params,vector<score> & ListeSc
     for (;;)
     {
 
-        afficherInfoDeplacementMenu(params);
+        sousMenuInfoDeplacement(params);
 
         unsigned garderAncienCouleur = CouleursFond[posCurseur];
         CouleursFond[posCurseur] = kCouleurSelection;
@@ -244,7 +245,7 @@ unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande)
  * @brief gère l'affichage du choix de la taille des grille et le retour au menu principal
  * @param params pour pouvoir être transféré dans les différents lancement qui en ont besoin dont le jeu qui a besoin de la config
  */
-void afficheMenuChoixModificationTailleGrillePourModeAleatoire(parametres & params)
+void menuChoixModificationTailleGrillePourModeAleatoire(parametres & params)
 {
     clearScreen();
     afficherDansUneBox("Choix des taille ",2,1,kNoir,kCyan);
@@ -252,35 +253,14 @@ void afficheMenuChoixModificationTailleGrillePourModeAleatoire(parametres & para
     params.nbrL =    recupererUnUnsignedImpaireDeUtilisateur("donner la taille vertical");
     afficherRevenirAuMenuPrincipal();
     getch(); // va attendre jusqua une entrée clavier pour arréter l'affichage et revenir au menu principal qui est la fonction qui l'appel
-
 }
 
-/**
- * @brief permet d'afficher le contenue d'un fichier ligne par ligne
- * @param nomFichier le nom du fichier à lire
- */
-void lireEtAfficherUnFichier(const string & nomFichier)
-{
-    ifstream ifs;
-    ifs.open(nomFichier);
-    if (!ifs.is_open())
-    {
-        cout << "le fichier est vide" << endl;
-        return; // on lit aucune règle
-    }
 
-    for (;!ifs.eof();)
-    {
-        string ligneCourante;
-        getline(ifs,ligneCourante);
-        cout << ligneCourante << endl;
-    }
-}
 
 /**
  * @brief gère l'affichage des règles et le retour au menu principal
  */
-void afficheMenuRegle()
+void menuRegle()
 {
     clearScreen();
     afficherDansUneBox("les regles: ",2,1,kCyan,kRouge);

@@ -11,8 +11,6 @@
 #include <vector>
 #include <constantes.h>
 
-using namespace std;
-
 
 struct position
 {
@@ -20,9 +18,9 @@ struct position
     unsigned ordonnee;
 }; // un type représentant une coordonnée dans la grille
 
-typedef vector <char> ligne; // un type représentant une ligne de la grille
-typedef vector <ligne> matrice2D; // un type représentant la grille
-typedef map<position,position> Teleporteurs;
+typedef std::vector <char> ligne; // un type représentant une ligne de la grille
+typedef std::vector <ligne> matrice2D; // un type représentant la grille
+typedef std::map<position,position> Teleporteurs;
 
 // courskToucheSelectDefaut
 struct parametres {
@@ -54,9 +52,9 @@ struct parametres {
 
 struct score
 {
-    string pseudo;
+    std::string pseudo;
     unsigned nbCoups;
-    string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
+    std::string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
 };
 
 

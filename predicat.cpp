@@ -74,3 +74,25 @@ bool operator<(const position & p1, const position & p2) // il faut que map puis
         return p1.abscisse < p2.abscisse;
     return p1.ordonnee < p2.ordonnee;
 }
+
+/**
+ * @brief permet l'utilisation du trie <sort> pour pouvoir comparer 2 entier naturel (pas utiliser)
+ * @param u1 le permier entier naturel
+ * @param u2 le deuxième entier naturel
+ * @return vrai si u1 est supérieur à u2
+ **/
+bool compare2unsigned(const unsigned u1, const unsigned u2)
+{
+    return u1 > u2;
+}
+
+/**
+ * @brief fonction pour permettre le trie avec sort
+ * @param s1 premier score
+ * @param s2 second score
+ * @return vrai si le nbCoup du score s1 et inférieur au nbCoup du score s2
+ */
+bool comparePourTrieNbCoup(score s1, score s2)
+{
+    return s1.nbCoups < s2.nbCoups;
+}

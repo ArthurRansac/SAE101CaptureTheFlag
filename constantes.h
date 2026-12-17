@@ -11,7 +11,6 @@
 
 #include <string>
 #include <map>
-using namespace std;
 
 const unsigned kReset   (0);
 const unsigned kNoir    (30);
@@ -47,14 +46,14 @@ const unsigned kRayonBrouillardDeGuerreNuitDefaut = 100;
 
 const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi
 
-const vector<string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
-const vector<string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne", "revenir au menu pricipal"};
+const std::vector<std::string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
+const std::vector<std::string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne", "revenir au menu pricipal"};
 
-const vector<string> TextsNomFichiersCampagne {"campagne/niveau1.yaml", "campagne/niveau2.yaml", "campagne/niveau3.yaml", "campagne/niveau4.yaml", "campagne/niveau5.yaml"};
+const std::vector<std::string> TextsNomFichiersCampagne {"campagne/niveau1.yaml", "campagne/niveau2.yaml", "campagne/niveau3.yaml", "campagne/niveau4.yaml", "campagne/niveau5.yaml"};
 
-const string kNomFichierRegle = "regle";
+const std::string kNomFichierRegle = "regle";
 
-const map<string, char> kConfigDefaut =
+const std::map<std::string, char> kConfigDefaut =
 {
     {"toucheHaut",     kToucheHautDefaut},
     {"toucheBas",      kToucheBasDefaut},

@@ -19,6 +19,7 @@
 #include <predicat.h>
 #include <menu_principal.h>
 #include <chemin.h>
+#include <chargement_fichier.h>
 
 using namespace std;
 

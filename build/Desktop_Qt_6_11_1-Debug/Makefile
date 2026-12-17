@@ -53,6 +53,7 @@ OBJECTS_DIR   = ./
 ####### Files
 
 SOURCES       = ../../affichage.cpp \
+		../../chargement_fichier.cpp \
 		../../chemin.cpp \
 		../../jeu.cpp \
 		../../labyrinthe.cpp \
@@ -61,6 +62,7 @@ SOURCES       = ../../affichage.cpp \
 		../../predicat.cpp \
 		../../scores.cpp 
 OBJECTS       = affichage.o \
+		chargement_fichier.o \
 		chemin.o \
 		jeu.o \
 		labyrinthe.o \
@@ -299,6 +301,7 @@ DIST          = /opt/Qt-6.11/6.11.1/gcc_64/mkspecs/features/spec_pre.prf \
 		/opt/Qt-6.11/6.11.1/gcc_64/mkspecs/features/yacc.prf \
 		/opt/Qt-6.11/6.11.1/gcc_64/mkspecs/features/lex.prf \
 		../../../../tp10.pro affichage.h \
+		chargement_fichier.h \
 		chemin.h \
 		constantes.h \
 		jeu.h \
@@ -307,6 +310,7 @@ DIST          = /opt/Qt-6.11/6.11.1/gcc_64/mkspecs/features/spec_pre.prf \
 		predicat.h \
 		scores.h \
 		type.h ../../affichage.cpp \
+		../../chargement_fichier.cpp \
 		../../chemin.cpp \
 		../../jeu.cpp \
 		../../labyrinthe.cpp \
@@ -833,12 +837,18 @@ compiler_clean:
 
 affichage.o: ../../affichage.cpp ../../affichage.h \
 		../../type.h \
-		../../constantes.h
+		../../constantes.h \
+		../../predicat.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o affichage.o ../../affichage.cpp
+
+chargement_fichier.o: ../../chargement_fichier.cpp ../../chargement_fichier.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o chargement_fichier.o ../../chargement_fichier.cpp
 
 chemin.o: ../../chemin.cpp ../../chemin.h \
 		../../type.h \
-		../../constantes.h
+		../../constantes.h \
+		../../predicat.h \
+		../../affichage.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o chemin.o ../../chemin.cpp
 
 jeu.o: ../../jeu.cpp ../../jeu.h \
@@ -853,7 +863,10 @@ jeu.o: ../../jeu.cpp ../../jeu.h \
 labyrinthe.o: ../../labyrinthe.cpp ../../labyrinthe.h \
 		../../type.h \
 		../../constantes.h \
-		../../jeu.h
+		../../jeu.h \
+		../../affichage.h \
+		../../chemin.h \
+		../../predicat.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o labyrinthe.o ../../labyrinthe.cpp
 
 main.o: ../../main.cpp ../../constantes.h \
@@ -863,7 +876,8 @@ main.o: ../../main.cpp ../../constantes.h \
 		../../labyrinthe.h \
 		../../scores.h \
 		../../predicat.h \
-		../../menu_principal.h
+		../../menu_principal.h \
+		../../chemin.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
 
 menu_principal.o: ../../menu_principal.cpp ../../menu_principal.h \
@@ -875,7 +889,10 @@ menu_principal.o: ../../menu_principal.cpp ../../menu_principal.h \
 		../../predicat.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o menu_principal.o ../../menu_principal.cpp
 
-predicat.o: ../../predicat.cpp ../../predicat.h
+predicat.o: ../../predicat.cpp ../../predicat.h \
+		../../type.h \
+		../../constantes.h \
+		../../labyrinthe.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o predicat.o ../../predicat.cpp
 
 scores.o: ../../scores.cpp ../../scores.h \

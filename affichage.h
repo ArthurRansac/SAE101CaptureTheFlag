@@ -11,14 +11,23 @@
 #include <type.h>
 
 char getch();
-void clearScreen ();
-void couleurPolice (const unsigned & coul) ;
-void couleurFond (const unsigned & coul);
-void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur);
-void afficherDansUneBox(const string Ktext, const unsigned KbordureW,const unsigned KbordureH, const unsigned KcoulPolice, const unsigned KcoulFond);
-void afficherPlusieursBoxCoteACote(const vector<string> VecKtext,  vector<unsigned> VecKbordureW, vector<unsigned> VecKbordureH,
-                                    const vector<unsigned> VecKcoulPolice, const vector<unsigned> VecKcoulFond,const string decalageAdroite = "");
 
-void afficherLigneSymbole(const unsigned nbrCar,char car,string decalageAdroite, string prefix,string suffix);
+void clearScreen ();
+
+void couleurPolice (const unsigned & coul) ;
+
+void couleurFond (const unsigned & coul);
+
+void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur);
+
+void afficherDansUneBox(const std::string Ktext, const unsigned KbordureW,const unsigned KbordureH, const unsigned KcoulPolice, const unsigned KcoulFond);
+
+void afficherPlusieursBoxCoteACote(const std::vector<std::string> VecKtext,  std::vector<unsigned> VecKbordureW, std::vector<unsigned> VecKbordureH,
+                                    const std::vector<unsigned> VecKcoulPolice, const std::vector<unsigned> VecKcoulFond,const std::string decalageAdroite = "");
+
+void afficherLigneSymbole(const unsigned nbrCar,char car,std::string decalageAdroite, std::string prefix,std::string suffix);
+
+void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const std::string niveau,
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle);
 
 #endif // AFFICHAGE_H

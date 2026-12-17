@@ -15,13 +15,13 @@
 #include <affichage.h>
 #include <predicat.h>
 #include <scores.h>
+#include <chargement_fichier.h>
 
 using namespace std;
 
 
 /**
- * @brief permet de gérer les déplacement du joueur en gérant les débordements et les collisions, Et l'incrémentation du nombre de coup et
- *  du compteur pour le cycle jour nuit et gestion de l'ouverture des portes et l'utilisation de TP / fait trop de truc à découper surment
+ * @brief permet de gérer les déplacement du joueur haut bas gauche droite
  * @param mat la grille de notre labyrtinthe
  * @param deplacement le caractère appuyer par l'utilisateur
  * @param posJoueur position du joueur
@@ -29,164 +29,29 @@ using namespace std;
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
  * @param compteurCoup pour compter vraiment le nombre de coup / déplacement contrairement à nbCoup
  * @param nbrCle le nombre de cle posséder par le joueur pour pouvoir savoir si on peut passer la porte et transférer à actualiseJoueur
+ * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
  */
 void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup,unsigned & nbrCle, Teleporteurs & mapTp)
 {
     // on a 4 cas
 
-    if (deplacement == params.toucheHaut)
+    if (deplacement == tolower(params.toucheHaut))
     {
-        if (posJoueur.ordonnee > 0 && (mat[posJoueur.ordonnee-1][posJoueur.abscisse] != params.symboleMur) )
-        {
-
-            if ( mat[posJoueur.ordonnee-1][posJoueur.abscisse] == params.symbolePorte && nbrCle > 0 ) // si on veut ouvrir une porte
-            {
-                --nbrCle;
-                actualiseJoueur(mat, posJoueur, 0, -1, params,nbrCle );
-                ++nbCoup;
-                ++compteurCoup;
-            }
-            else if (mat[posJoueur.ordonnee-1][posJoueur.abscisse] == params.symboleTeleporteur)
-            {
-                actualiseJoueur(mat, posJoueur, 0, -1, params,nbrCle );
-                posJoueur = mapTp[posJoueur];
-                ++nbCoup;
-                ++compteurCoup;
-            }
-            else if (mat[posJoueur.ordonnee-1][posJoueur.abscisse] != params.symbolePorte)
-            {
-                actualiseJoueur(mat, posJoueur, 0, -1, params,nbrCle );
-                ++nbCoup;
-                ++compteurCoup;
-            }
-
-        }
-
+        gestionCollisionEtInteractionObjet(mat,posJoueur,0,-1,params,nbrCle,mat.size(),0,nbCoup,compteurCoup,mapTp, posJoueur.ordonnee);
     }
-    else if (deplacement == params.toucheBas)
+    else if (deplacement == tolower(params.toucheBas))
     {
-        if (posJoueur.ordonnee < mat.size()-1 && (mat[posJoueur.ordonnee+1][posJoueur.abscisse] != params.symboleMur) )
-        {
-            if ( mat[posJoueur.ordonnee+1][posJoueur.abscisse] == params.symbolePorte && nbrCle > 0 )
-            {
-                --nbrCle;
-                actualiseJoueur(mat, posJoueur, 0, +1, params,nbrCle );
-                ++nbCoup;
-                ++compteurCoup;
-            }
-            else if (mat[posJoueur.ordonnee+1][posJoueur.abscisse] == params.symboleTeleporteur)
-            {
-                actualiseJoueur(mat, posJoueur, 0, +1, params,nbrCle );
-                posJoueur = mapTp[posJoueur];
-                ++nbCoup;
-                ++compteurCoup;
-            }
-            else if (mat[posJoueur.ordonnee+1][posJoueur.abscisse] != params.symbolePorte)
-            {
-                actualiseJoueur(mat, posJoueur, 0, +1, params,nbrCle );
-                ++nbCoup;
-                ++compteurCoup;
-            }
-
-
-        }
+        cout << "bas" << endl;
+        gestionCollisionEtInteractionObjet(mat,posJoueur,0,+1,params,nbrCle,mat.size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur.ordonnee);
     }
-    else if (deplacement == params.toucheGauche)
+    else if (deplacement == tolower(params.toucheGauche))
     {
-        if (posJoueur.abscisse > 0 && (mat[posJoueur.ordonnee][posJoueur.abscisse-1] != params.symboleMur) )
-        {
-            if ( mat[posJoueur.ordonnee][posJoueur.abscisse-1] == params.symbolePorte && nbrCle > 0 )
-            {
-                --nbrCle;
-                actualiseJoueur(mat, posJoueur, -1, 0, params,nbrCle );
-                ++nbCoup;
-                ++compteurCoup;
-            }
-            else if (mat[posJoueur.ordonnee][posJoueur.abscisse-1] == params.symboleTeleporteur)
-            {
-                actualiseJoueur(mat, posJoueur, -1, 0, params,nbrCle );
-                posJoueur = mapTp[posJoueur];
-                ++nbCoup;
-                ++compteurCoup;
-            }
-            else if ( mat[posJoueur.ordonnee][posJoueur.abscisse-1] != params.symbolePorte)
-            {
-                actualiseJoueur(mat, posJoueur, -1, 0, params,nbrCle );
-                ++nbCoup;
-                ++compteurCoup;
-            }
-
-        }
+        gestionCollisionEtInteractionObjet(mat,posJoueur,-1,0,params,nbrCle,mat[0].size(),0,nbCoup,compteurCoup,mapTp,posJoueur.abscisse);
     }
-    else if (deplacement == params.toucheDroite)
+    else if (deplacement == tolower(params.toucheDroite))
     {
-        if (posJoueur.abscisse < mat[0].size()-1 && (mat[posJoueur.ordonnee][posJoueur.abscisse+1] != params.symboleMur) )
-        {
-            if ( mat[posJoueur.ordonnee][posJoueur.abscisse+1] == params.symbolePorte && nbrCle > 0 )
-            {
-                --nbrCle;
-                actualiseJoueur(mat, posJoueur, +1, 0, params,nbrCle );
-                ++nbCoup;
-                ++compteurCoup;
-            }
-            else if (mat[posJoueur.ordonnee][posJoueur.abscisse+1] == params.symboleTeleporteur)
-            {
-                actualiseJoueur(mat, posJoueur, 1, 0, params,nbrCle );
-                posJoueur = mapTp[posJoueur];
-                ++nbCoup;
-                ++compteurCoup;
-            }
-            else if ( mat[posJoueur.ordonnee][posJoueur.abscisse+1] != params.symbolePorte)
-            {
-                actualiseJoueur(mat, posJoueur, +1, 0, params,nbrCle );
-                ++nbCoup;
-                ++compteurCoup;
-            }
-
-
-        }
+        gestionCollisionEtInteractionObjet(mat,posJoueur,1,0,params,nbrCle,mat[0].size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur.abscisse);
     }
-
-}
-
-
-/**
- * @brief permet de générer une matrice / grille du labyrinthe selon une taille donnée
- * @param mat la grille de notre labyrtinthe
- * @param nbLigne nombre de ligne de notre grille du labyrinthe
- * @param nbColumn nombre de colonne de notre grille du labyrinthe
- */
-void initMatVide (matrice2D & mat, unsigned nbLigne, unsigned nbColumn )
-{
-
-    // initialisation vide
-    mat.resize(nbLigne);
-    for ( unsigned i = 0; i < mat.size() ; i = i + 1)
-    {
-        mat[i].resize(nbColumn);
-    }
-}
-
-/**
- * @brief permet de générer un labyrinthe aléatoire à partir de différent parametres
- * @param mat la grille de notre labyrtinthe pour qui va être reset et initilisée
- * @param nbLigne nombre de ligne de notre grille du labyrinthe
- * @param nbColumn nombre de colonne de notre grille du labyrinthe
- * @param positionJoueur position du joueur sur la grille
- * @param posDrapeau position du drapeau sur la grille
- * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
- */
-void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
-             position & positionJoueur, position & posDrapeau, const parametres & params)
-{
-    initMatVide(mat, nbLigne, nbColumn);
-    genererLabyrinthe(mat, nbLigne, nbColumn, posDrapeau, params);
-
-
-
-    positionJoueur.abscisse = nbColumn-1;
-    positionJoueur.ordonnee = 0;
-
 }
 
 /**
@@ -217,69 +82,48 @@ void actualiseJoueur(matrice2D & mat, position & posJoueur, int x, int y, const 
 }
 
 /**
- * @brief permet crée une map / dictionnaire cle: valeur depuis un fichier config.yaml
- * @param nomFichier le nom du fichier config en .yaml avec le format 'cle: valeur' par ligne dedans
- * @param configDefaut est une config par défaut sur laquelle on va se baser et modifier dedans si la cle existe déjà ou ajouté sinon
- * @return on renvoie notre nouveau dictionnaire avec tout notre config pour être utilisé notamment dans le initParams
+ * @brief permet de modifier la matrice après le déplacement du joueur en rempalcant par le bon élément l'ancienne position
+ *  et faire bouger le joueur selon un décalage en abscisse et oronnée
+ * @param mat la grille de notre labyrtinthe pour qui va être reset et initilisée
+ * @param posJoueur position du joueur sur la grille
+ * @param x le décalage du joueur en abscisse pour se prochaine position
+ * @param y le décalage du joueur en ordonnée pour se prochaine position
+ * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param nbrCle incrémenter de 1 si jamais on marche sur une cle et avance et fait disparaitre la cle
+ * @param seuilFin pour pouvoir vérifier si le prochain déplacement ne va pas faire de débordement de tableau positif
+ * @param seuilDeb  pour pouvoir vérifier si le prochain déplacement ne va pas faire de débordement de tableau negatif
+ * @param nbCoup nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
+ * @param compteurCoup pour compter vraiment le nombre de coup / déplacement contrairement à nbCoup
+ * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
+ * @param posElemAVerif la position qui va être vérifier avec le seuilFin et seuilDeb car ça peut être ordonnee ou abscisse en fonction d'aller haut bad ou gauche droite
  */
-map<string, char> chargerConfigYAML (const string & nomFichier,
-                                    const map<string, char> & configDefaut)
+void gestionCollisionEtInteractionObjet(matrice2D & mat, position & posJoueur, int x, int y, const parametres & params, unsigned & nbrCle, const unsigned & seuilFin,
+                                        const int & seuilDeb, ushort & nbCoup, unsigned & compteurCoup, Teleporteurs & mapTp,const unsigned & posElemAVerif)
 {
-
-    map<string, char> configResult = configDefaut; // semble bien créer une copie
-    ifstream ifs;
-    ifs.open(nomFichier);
-
-    if (!ifs.is_open())
+    if (int(posElemAVerif) > seuilDeb && posElemAVerif < seuilFin && (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] != params.symboleMur) )
     {
-        cout << "erreur le fichier existe pas" << endl;
-        return configResult;
-    }
-
-    for ( ;!ifs.eof() ;)
-    {
-
-        string line;
-        getline(ifs, line);
-        // partie pour séparer cle valeur
-        if (!ifs.eof())
+        if ( mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] == params.symbolePorte && nbrCle > 0 ) // si on veut ouvrir une porte
         {
-            string cle;
-            char valeur;
-            for (const char c : line)
-                cle += c;
-            // sachant que valeur est un char
-            if (cle.size()>=3)
-            {
-                cle.resize(cle.size()-3);
-                valeur = char(line[line.size()-1]);
-                configResult[cle] = valeur;
-            }
+            --nbrCle;
+            actualiseJoueur(mat, posJoueur, x, y, params,nbrCle );
+            ++nbCoup;
+            ++compteurCoup;
+        }
+        else if (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] == params.symboleTeleporteur)
+        {
+            actualiseJoueur(mat, posJoueur, x, y, params,nbrCle );
+            posJoueur = mapTp[posJoueur];
+            ++nbCoup;
+            ++compteurCoup;
+        }
+        else if (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] != params.symbolePorte)
+        {
+            cout << "dep base" << endl;
+            actualiseJoueur(mat, posJoueur, x, y, params,nbrCle );
+            ++nbCoup;
+            ++compteurCoup;
         }
     }
-
-
-    return configResult;
-}
-
-/**
- * @brief va récupérer notre config par défaut dans un fichier .yaml et va modifier params avec les changements spécifiés
- * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
- * @param nomFichierConfig  le nom du fichier config en .yaml transféré à la fonction chargerConfigYAML
- */
-void initParams (parametres & params, const string & nomFichierConfig)
-{
-    map <string, char> config;
-    config = chargerConfigYAML(nomFichierConfig, kConfigDefaut);
-    params.toucheHaut = config["toucheHaut"];
-    params.toucheBas = config["toucheBas"];
-    params.toucheGauche = config["toucheGauche"];
-    params.toucheDroite = config["toucheDroite"];
-    params.symboleJoueur = config["symboleJoueur"];
-    params.symboleDrapeau = config["symboleDrapeau"];
-    params.toucheSelect = config["toucheSelect"];
-    params.symboleCle = config["symboleCle"];
-    params.symbolePorte = config["symbolePorte"];
 }
 
 /**
@@ -333,7 +177,7 @@ void lancerModeCampagne(const parametres & params, vector<score> & ListeScores)
         ushort nbCoups (0); // on reset bien le nombre de coup à chaque lancement de niveau
 
         // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur mode à voir.
-        if (!initJeuFichier(nomFichier, mat, joueur, drapeau, params))
+        if (!initJeuFichier(nomFichier, mat, joueur, drapeau, params, mapTp))
         {
             cout << "le fichier " << nomFichier << " est corrompu" << "on passe au prochaine niveau de la campagne" ;
             continue;
@@ -373,7 +217,7 @@ void lancerModeDepuisFichier(const parametres & params, vector<score> & ListeSco
         string nomFichier;
         cout << "donner le nom du fichier pour le load:" << endl;
         cin >> nomFichier;
-        loadSucces = initJeuFichier(nomFichier, mat, joueur, drapeau, params);
+        loadSucces = initJeuFichier(nomFichier, mat, joueur, drapeau, params, mapTp);
         niveau = nomFichier;
     }
 
@@ -400,28 +244,6 @@ void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour, unsigned & ra
         rayonBrouillardDeGuerre = kRayonBrouillardDeGuerreNuitDefaut;
 }
 
-/**
- * @brief affiche UI dont le nom du niveau actuel et les informations nécessaire en jeu (ou debug)
- * @param mat la grille de notre labyrtinthe pour qui va être reset et initilisée
- * @param joueur position du joueur sur la grille
- * @param niveau une string étant le nom du fichier d'ou viens le niveau ou un nom si généré par aléatoire <randXxY>
- * @param nbCoups nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
- * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
- * @param estJour permet de savoir si il fait jour ou pas vrai si oui faux sinon
- * @param rayonBrouillardDeGuerre la taille de vision autours du joueur qui change ici en fonction de jour nuit
- * @param nbrCle le nombbre de cle détenu par le joueur pour pouvoir lui afficher
- */
-void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
-                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle)
-{
-    cout << "niveau : " << niveau << endl;
-    afficheMatrice2D(mat, params, rayonBrouillardDeGuerre, joueur);
-    cout << "nb coup: " << nbCoups << endl;
-    //cout << "compteurJourNuit :" << compteurCoup << endl;
-    cout << "est Jour: " << estJour << endl;
-    cout << "nbr cle: " << nbrCle << endl;
-
-}
 
 /**
  * @brief lance le jeu de base en fonction de plusieurs paramêtre, est une fonction générique permettant
@@ -431,6 +253,7 @@ void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const 
  * @param nbCoups nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
  * @param niveau une string étant le nom du fichier d'ou viens le niveau ou un nom si généré par aléatoire <randXxY>
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
  */
 void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores,Teleporteurs & mapTp)
 {

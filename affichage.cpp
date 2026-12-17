@@ -13,6 +13,7 @@
 #include <unistd.h>
 #include <algorithm>
 #include <cmath> // abs
+#include <predicat.h>
 
 using namespace std;
 
@@ -107,7 +108,7 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
                 couleurPolice(params.couleurMur);
             else if (mat[i][j] == params.symboleJoueur || (posJoueur.abscisse == j && posJoueur.ordonnee == i)) // faudrait look la position plutôt
             {
-                couleurFond(kNoir);
+                couleurFond(kVert);
                 couleurPolice(params.couleurJoueur);
             }
             else if (mat[i][j] == params.symboleDrapeau)
@@ -180,16 +181,6 @@ void afficherDansUneBox(const string Ktext, const unsigned KbordureW,const unsig
 
 }
 
-/**
- * @brief permet l'utilisation du trie <sort> pour pouvoir comparer 2 entier naturel
- * @param u1 le permier entier naturel
- * @param u2 le deuxième entier naturel
- * @return vrai si u1 est supérieur à u2
- **/
-bool compare2unsigned(const unsigned u1, const unsigned u2)
-{
-    return u1 > u2;
-}
 
 /**
  * @briefpermet d'afficher de manière modulaire et stylé du texte pour faire des si on veut une ou plus zones de texte et boutons les un après les autres (compliqué d'avoir ce résultat sur un terminal)
@@ -276,4 +267,26 @@ void afficherPlusieursBoxCoteACote(const vector<string> VecKtext,  vector<unsign
     }
 }
 
+/**
+ * @brief affiche UI dont le nom du niveau actuel et les informations nécessaire en jeu (ou debug)
+ * @param mat la grille de notre labyrtinthe pour qui va être reset et initilisée
+ * @param joueur position du joueur sur la grille
+ * @param niveau une string étant le nom du fichier d'ou viens le niveau ou un nom si généré par aléatoire <randXxY>
+ * @param nbCoups nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
+ * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param estJour permet de savoir si il fait jour ou pas vrai si oui faux sinon
+ * @param rayonBrouillardDeGuerre la taille de vision autours du joueur qui change ici en fonction de jour nuit
+ * @param nbrCle le nombbre de cle détenu par le joueur pour pouvoir lui afficher
+ */
+void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle)
+{
+    cout << "niveau : " << niveau << endl;
+    afficheMatrice2D(mat, params, rayonBrouillardDeGuerre, joueur);
+    cout << "nb coup: " << nbCoups << endl;
+    //cout << "compteurJourNuit :" << compteurCoup << endl;
+    cout << "est Jour: " << estJour << endl;
+    cout << "nbr cle: " << nbrCle << endl;
+
+}
 

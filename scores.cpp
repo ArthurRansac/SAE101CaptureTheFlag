@@ -12,56 +12,10 @@
                         // qui peuvent fonctionner pour le chargement des scores
 #include <affichage.h>
 #include <algorithm> // sort
+#include <predicat.h>
+#include <chargement_fichier.h>
 
-
-/**
- * @brief le chargement des scores vérifie plein d'erreur et récupère
- *  le plus de scores valide possible sans s'arréter à la première erreur
- * @param nomFichier le nom du fichier yaml qui contient le classement
- * @return la liste de tout les scores valide récupérés dans le fichier qui
- */
-vector<score> chargerScores (const string & nomFichier)
-{
-
-    ifstream ifs;
-    ifs.open(nomFichier);
-    vector<score> VecScore;
-
-    if (!ifs.is_open())
-        return VecScore;
-
-    string ligneCourante;
-
-    // verif first line
-    getline(ifs, ligneCourante);
-    if (ligneCourante != "scores:")
-    {
-        cout << "fichier corompu aucun score lu" << endl;
-        return VecScore;
-    }
-
-
-    for (getline(ifs, ligneCourante) ;!ifs.eof(); getline(ifs, ligneCourante))
-    {
-        // pseudo
-        if (estCorrompu("  - pseudo", ligneCourante)) continue;
-        string pseudo = ligneCourante.substr(ligneCourante.find(':')+2);
-
-        // nbCoup
-        unsigned nbCoup;
-        if (!recupUnsignedNbrDepuisLigne(nbCoup, ifs, "    nbCoups")) continue;
-
-        // niveau
-        getline(ifs, ligneCourante);
-        if ( ifs.eof() || estCorrompu("    niveau", ligneCourante) ) continue;
-        string niveau = ligneCourante.substr(ligneCourante.find(':')+2);
-
-        VecScore.push_back(score{pseudo,nbCoup,niveau});
-
-    }
-
-    return VecScore;
-}
+using namespace std;
 
 /**
  * @brief permet de rajouter un score à la fin d'une liste de score
@@ -101,16 +55,7 @@ bool sauvegarderScores (const string & nomFichier, const vector<score> & listeSc
     return true;
 }
 
-/**
- * @brief fonction pour permettre le trie avec sort
- * @param s1 premier score
- * @param s2 second score
- * @return vrai si le nbCoup du score s1 et inférieur au nbCoup du score s2
- */
-bool comparePourTrieNbCoup(score s1, score s2)
-{
-    return s1.nbCoups < s2.nbCoups;
-}
+
 
 /**
  * @brief va trier dans l'ordre croissant la liste de score puis la réduire à une taille de 10

@@ -13,6 +13,19 @@ cle:
 porte:
   ordonnee: 6
   abscisse: 3
+nbTeleporteur: 2
+tp1:
+  ordonnee: 3
+  abscisse: 9
+tp2:
+  ordonnee: 1
+  abscisse: 9
+tp1:
+  ordonnee: 2
+  abscisse: 9
+tp2:
+  ordonnee: 4
+  abscisse: 9
 grille:
   ###########
   #   #     #

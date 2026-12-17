@@ -13,17 +13,27 @@
 
 
 void pause(double duree);
-string menuPrincipal(parametres & params);
-void gestionMenuPrincipal(const string choix,parametres & params, vector<score> & ListeScores);
-void LancerModeDepuisFichier(const parametres & params, vector<score> & ListeScores);
-void afficherInfoDeplacementMenu(const parametres & params);
-void afficheTop10Menu(const vector<score> & ListeScores);
-void afficheSelectionModeDeJeu(const parametres & params, vector<score> & ListeScores);
-void afficherRevenirAuMenuPrincipal();
+
+std::string menuPrincipal(parametres & params);
+
+void gestionMenuPrincipal(const std::string choix,parametres & params, std::vector<score> & ListeScores);
+
+void sousMenuInfoDeplacement(const parametres & params);
+
+void menuTop10(const std::vector<score> & ListeScores);
+
+void menuSelectionModeDeJeu(const parametres & params, std::vector<score> & ListeScores);
+
+void sousMenuRevenirAuMenuPrincipal();
+
 void GestionCuseur(unsigned & posCurseur,const char c, const parametres & params);
-bool GestionMenuChoixMode(const string choix,const parametres & params, vector<score> & ListeScores);
-unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande);
-void afficheMenuChoixModificationTailleGrillePourModeAleatoire(parametres & params);
-void afficheMenuRegle();
+
+bool GestionMenuChoixMode(const std::string choix,const parametres & params, std::vector<score> & ListeScores);
+
+unsigned recupererUnUnsignedImpaireDeUtilisateur(const std::string & kTextDemande);
+
+void menuChoixModificationTailleGrillePourModeAleatoire(parametres & params);
+
+void menuRegle();
 
 #endif // MENU_PRINCIPAL_H

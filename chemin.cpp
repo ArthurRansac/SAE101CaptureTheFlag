@@ -1,3 +1,4 @@
+
 /**
  * @file chemin.h
  * @brief le différents fonction de recherche de chemin pour le placement de porte ou ennemi
@@ -13,7 +14,7 @@
 #include <predicat.h>
 #include <affichage.h>
 
-
+using namespace std;
 
 // pas opti au max mais ça semble bien marcher explication énorme à venir
 /**
@@ -76,9 +77,6 @@ bool chercheSiIlExisteUnCheminEntrePointAetB(const parametres & params,matrice2D
 
     if (listeCaseAdjacenteVide.size() == 0)
         return false;
-
-
-
 
     vector<bool> listeResultat (listeCaseAdjacenteVide.size());
     for (unsigned i (0); i < listeCaseAdjacenteVide.size(); ++i)

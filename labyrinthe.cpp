@@ -21,6 +21,8 @@
 #include <predicat.h>
 
 
+using namespace std;
+
 /**
  * @author Alain Casali
  */
@@ -121,202 +123,46 @@ bool placerUnElementDansMat(matrice2D & mat, const position & posElem, const cha
     return true;
 }
 
+
 /**
- * @brief permet de récupérer une position dans un fichier yaml avec la notation abscisse: 123  tout en gérant les erreurs potentiels
- *                                                                               ordonnee: 123
- * @param pos une position qui va recevoir les élements
- * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
- * @return vrai si l'extraction de la position fonctionne faut sinon
- * @bug ne prend pas en compte si la valeurs associé est pas un chiffre
+ * @brief permet de générer une matrice / grille du labyrinthe selon une taille donnée
+ * @param mat la grille de notre labyrtinthe
+ * @param nbLigne nombre de ligne de notre grille du labyrinthe
+ * @param nbColumn nombre de colonne de notre grille du labyrinthe
  */
-bool recupUnePosition(position & pos,ifstream & ifs)
+void initMatVide (matrice2D & mat, unsigned nbLigne, unsigned nbColumn )
 {
-    string ligne;
-    // on peut pas utiliser recupUnsignedNbrDepuisLigne car il prend un ifs pour récup la prochaine ligne donc pas compatible
-    getline(ifs, ligne);
-    // vérification
-    if (estCorrompu("  ordonnee", ligne))
-        return false;
-    pos.ordonnee = stoi(ligne.substr(ligne.find(':')+2));
 
-    getline(ifs, ligne);
-    // vérification
-    if (estCorrompu("  abscisse", ligne))
-        return false;
-    pos.abscisse = stoi(ligne.substr(ligne.find(':')+2));
-
-    return true;
+    // initialisation vide
+    mat.resize(nbLigne);
+    for ( unsigned i = 0; i < mat.size() ; i = i + 1)
+    {
+        mat[i].resize(nbColumn);
+    }
 }
 
 /**
- * @brief permet de récupérer un nombre entier naturel sur la prochaine ligne avec vérification du prefix mais pas du type prefix: 123
- * @param n une référence de la variable qui va recevoir l'entier naturel récupéré
- * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
- * @param prefix une string pour comparer la première partie de la ligne du fichier yaml pour éviter des erreurs
- * @return vrai si l'extraction du nombre entier fonctionne faut sinon
- * @bug ne prend pas en compte si la valeurs associé est pas un chiffre
+ * @brief permet de générer un labyrinthe aléatoire à partir de différent parametres
+ * @param mat la grille de notre labyrtinthe pour qui va être reset et initilisée
+ * @param nbLigne nombre de ligne de notre grille du labyrinthe
+ * @param nbColumn nombre de colonne de notre grille du labyrinthe
+ * @param positionJoueur position du joueur sur la grille
+ * @param posDrapeau position du drapeau sur la grille
+ * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
  */
-bool recupUnsignedNbrDepuisLigne(unsigned & n,ifstream & ifs, const string prefix)
+void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
+             position & positionJoueur, position & posDrapeau, const parametres & params)
 {
-    string ligne;
-    getline(ifs, ligne);
-    // vérification
-    if (estCorrompu(prefix, ligne))
-        return false;
-    n = unsigned(stoi(ligne.substr(ligne.find(':')+2))); // > 0
+    initMatVide(mat, nbLigne, nbColumn);
+    genererLabyrinthe(mat, nbLigne, nbColumn, posDrapeau, params);
 
-    return true;
+
+
+    positionJoueur.abscisse = nbColumn-1;
+    positionJoueur.ordonnee = 0;
+
 }
 
-/**
- * @brief on remplit la matrice en évitant tout débordement mais sans return false si jamais on a des lignes pas de la bonne taille
-    dans ce cas la on remplit la ligne de vide pour garder la labyrinthe jouable et de bonne taille
-    on s'arrete si jamais c'est la fin du fichier
- * @param nbrL le nombre de ligne de la grille donné dans plus tôt dans le fichier
- * @param nbrL le nombre de colonne de la grille donné dans plus tôt dans le fichier
- * @param ifs le lecteur du fichier pour pouvoir récuprer les lignes nécessaire avec getline(ifs, ligne)
- * @param mat la matrice qui a déjà les bone dimension
- * @param params la config récupérer depuis config.yaml pour pouvoir récupérer les symboles associés au mur et au vide (plus tard ennemi et autre)
- * @return vrai si on a réussi à écrire chaque le bon nombre de ligne sinon faux
- */
-bool rempliMat(const unsigned nbrL, const unsigned nbrC,ifstream & ifs, matrice2D & mat, const parametres & params)
-{
-    string ligne;
-    getline(ifs, ligne);
-    unsigned i (0);
-    for (; (i < nbrL && !ifs.eof() && ligne.size() == nbrC+2) ; ++i ) // +2 car on substr après pour éviter faire plusieurs fois
-    {
-        //cout << i << ligne << endl;
-        ligne = ligne.substr(2);
-        for (unsigned j (0) ; j < nbrC ; ++j)
-        {
-            if (ligne[j] == '#')
-                mat[i][j] = params.symboleMur;
-            else  // on prend en compte tt le reste comme vide on va pas faire une erreur pour ça
-                mat[i][j] = params.symboleVide;
-        }
-        getline(ifs, ligne);
-    }
-    if (i != nbrL)  // si on arrive à la fin de la boucle c'est que tt va bien
-    {
-        cout << "le fichier est corrompu" << endl;
-        return false;
-    }
-    return true;
-}
-
-/**
- * @brief     va initialiser si on a les bon nom (ex: si <JOueur> au lieu de <joueur:> on accepte pas).
- *            les bon espacement avant et après le ':' qui est le caratere de séparation, et bon type (évite pas trop les négatif)
- *            il faut garder l'ordre sans sauter de ligne :
- *       nbLignes: 7
- *       nbColonnes: 11
- *       joueur:
- *         ordonnee: 1
- *         abscisse: 1
- *       drapeau:
- *         ordonnee: 5
- *         abscisse: 9
-*        nbClePorte: 0
- *       grille:
- *         ...
- *
- * @param nomFichier le nombre de ligne de la grille donné dans plus tôt dans le fichier
- * @param mat la grille du jeu qui va être initialisé et rempli depuis le fichier niveauX.yaml
- * @param posJoueur la position du joueur qui va être modifié avec le fichier niveauX.yaml
- * @param posDrapeau la position du drapeau qui va être modifié avec le fichier niveauX.yaml
- * @param params la config récupérer depuis config.yaml pour pouvoir la transférer à différentes fonctions qui en on besoin
- * @return vrai si on a réussi chargé depuis le fichier on peut donc lancer le jeu sinon faux et on redemande un nom de fichier
- */
-bool initJeuFichier (const string & nomFichier,
-                    matrice2D & mat,
-                    position & posJoueur,
-                    position & posDrapeau,
-                    const parametres & params)
-{
-
-    ifstream ifs;
-    ifs.open(nomFichier);
-    if (!ifs.is_open())
-    {
-        cout << "le fichier existe pas " << endl;
-        return false;
-    }
-
-    string ligneCourante;
-    // nbr ligne
-    unsigned nbrL;
-    if (!recupUnsignedNbrDepuisLigne(nbrL, ifs , "nbLignes"))
-        return false;
-
-    // nbr colonnes
-    unsigned nbrC;
-    if (!recupUnsignedNbrDepuisLigne(nbrC, ifs , "nbColonnes"))
-        return false;
-
-    // joueur
-    getline(ifs, ligneCourante);
-    if (estCorrompu("joueur", ligneCourante) || !recupUnePosition(posJoueur, ifs))
-        return false;
-
-    // drapeau
-    getline(ifs, ligneCourante);
-    if (estCorrompu("drapeau", ligneCourante) || !recupUnePosition(posDrapeau, ifs))
-        return false;
-
-    // nbrClePorte
-    unsigned nbrClePorte;
-    if (!recupUnsignedNbrDepuisLigne(nbrClePorte, ifs , "nbClePorte"))
-        return false;
-    vector<position> VecCle (nbrClePorte);
-    vector<position> VecPorte (nbrClePorte);
-
-    // cle
-    for (unsigned i (0); i < nbrClePorte; ++i)
-    {
-        getline(ifs, ligneCourante);
-        if (estCorrompu("cle", ligneCourante) || !recupUnePosition(VecCle[i], ifs))
-            return false;
-    }
-
-    cout << "DEBUG1" << endl;
-    // porte
-    for (unsigned i (0); i < nbrClePorte; ++i)
-    {
-        getline(ifs, ligneCourante);
-        if (estCorrompu("porte", ligneCourante) || !recupUnePosition(VecPorte[i], ifs))
-            return false;
-    }
-
-    cout << "DEBUG2" << endl;
-    // grille chargement
-    getline(ifs, ligneCourante);
-    if (estCorrompu("grille", ligneCourante))
-        return false;
-    initMatVide(mat,nbrL,nbrC);
-    if (!rempliMat(nbrL, nbrC, ifs, mat,  params))
-        return false;
-
-
-    cout << "DEBUG" << endl;
-
-    // placement du joueur
-    //vérification de la position
-    placerUnElementDansMat(mat, posJoueur, params.symboleJoueur);
-    placerUnElementDansMat(mat, posDrapeau, params.symboleDrapeau);
-
-    // placement cle et porte
-    //vérification de la position
-    for (unsigned i (0); i < nbrClePorte; ++i)
-    {
-        placerUnElementDansMat(mat, VecCle[i], params.symboleCle);
-        placerUnElementDansMat(mat, VecPorte[i], params.symbolePorte);
-    }
-
-    ifs.close();
-
-    return true;
-}
 
 /**
  * @brief permet de regarder tout les voisins d'une position dans la grille du labyrinthe en évitant tout débordement et de voir si il y a au moins 1 qui est vide
@@ -341,7 +187,13 @@ bool a2VoisinOuPlus(const matrice2D & mat,const position & pos, const parametres
     return false;
 }
 
-
+/**
+ * @brief a pour but de savoir combien il y a d'espace dans la grille du labyrinthe, très utile car aucun vide ne peut être isolé dans la génération aléatoire du labyrinthe,
+ *  pour les niveaux fait main l'aléatoire ne rentre pas en jeu normalement donc aucun soucis
+ * @param mat la grille du labyrinthe
+ * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
+ * @return la position aléatoire choisit
+ */
 unsigned compterLeNbrDeVideDansLabyrinthe(const matrice2D & mat, const parametres & params)
 {
     unsigned compteurVide = 0;
@@ -357,16 +209,26 @@ unsigned compterLeNbrDeVideDansLabyrinthe(const matrice2D & mat, const parametre
     return compteurVide;
 }
 
+/**
+ * @brief permet de choisir une position aléatoire dans la grille du labyrinthe sans se soucier de débordement de tableau
+ * @param mat la grille du labyrinthe
+ * @return la position aléatoire choisit
+ */
 position choisirUnePositionAleatoireDansLeLabyrinthe(const matrice2D & mat)
 {
     return position {unsigned(size_t(rand())%(mat[0].size()-1)),unsigned(size_t(rand())%(mat.size()-1))};
 }
 
+/**
+ * @brief calcul avec pythagore la distance entre 2 position
+ * @param p1 position 1
+ * @param p2 position 2
+ * @return la distance en entieur naturel entre p1 et p2
+ */
 unsigned calculerDistanceEntre2Position(const position & p1, const position & p2)
 {
     return sqrt(pow(p1.ordonnee-p2.ordonnee,2)+pow(p1.abscisse-p2.abscisse,2) );
 }
-
 
 /**
  * @brief permet d'ajouter un nombre de couple cle porte avec chaque cle qui peut ourvir une fois n'importe qu'elle porte on gère la vérification du bon fonctionement du labyrinthe,
@@ -447,7 +309,7 @@ Teleporteurs ajouterDesTeleporteursDansLeLabyrinthe(matrice2D & mat,const parame
     {
         position posTp1 = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
         position posTp2 = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
-        if (calculerDistanceEntre2Position(posTp1, posTp2) >= distanceMinEntreTp && mat[posTp1.ordonnee][posTp1.abscisse] == params.symboleVide && mat[posTp2.ordonnee][posTp2.abscisse] == params.symboleVide)
+        if (calculerDistanceEntre2Position(posTp1, posTp2) >= distanceMinEntreTp && mat[posTp1.ordonnee][posTp1.abscisse] == params.symboleVide && mat[posTp2.ordonnee][posTp2.abscisse] == params.symboleVide) // faudrait check que il y ait 0 tp autours en vrai de vrai aussi des portes  car flemme d'être bloqué entre 2 porte mdr
         {
             placerUnElementDansMat(mat,posTp1,params.symboleTeleporteur);
             placerUnElementDansMat(mat,posTp2,params.symboleTeleporteur);
