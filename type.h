@@ -37,6 +37,7 @@ struct parametres {
     char symboleCle     = kCle;
     char symbolePorte   = kPorte;
     char symboleTeleporteur = kTeleporteur;
+    char symboleBonus   = kBonus;
 
     unsigned couleurJoueur  = kRouge;
     unsigned couleurDrapeau = kBleu;

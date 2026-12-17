@@ -24,19 +24,19 @@ const unsigned kBlanc   (97);
 const unsigned kCouleurSelection = kJaune;
 
 const char kMur    = '#';
-const char kEmpty = ' ';
+const char kEmpty  = ' ';
 const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kCle = 'K';
 const char kPorte = 'P';
 const char kTeleporteur = 'T';
+const char kBonus = 'B';
 
 const char kToucheHautDefaut = 'z';
 const char kToucheBasDefaut = 's';
 const char kToucheGaucheDefaut = 'q';
 const char kToucheDroiteDefaut = 'd';
 const char kToucheSelectDefaut = 'h';
-
 
 const unsigned kNbrLigneDefaut = 31;
 const unsigned kNbrColonneDefaut = 161;

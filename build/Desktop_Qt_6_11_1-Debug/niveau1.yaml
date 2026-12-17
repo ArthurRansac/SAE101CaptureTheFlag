@@ -26,6 +26,10 @@ tp1:
 tp2:
   ordonnee: 4
   abscisse: 9
+nbBonus: 1
+bonus:
+  ordonnee: 4
+  abscisse: 7
 grille:
   ###########
   #   #     #

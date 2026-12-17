@@ -82,8 +82,6 @@ void initParams (parametres & params, const string & nomFichierConfig)
     params.symbolePorte = config["symbolePorte"];
 }
 
-
-
 /**
  * @brief permet de récupérer une position dans un fichier yaml avec la notation abscisse: 123  tout en gérant les erreurs potentiels
  *                                                                               ordonnee: 123
@@ -224,8 +222,14 @@ bool initJeuFichier (const string & nomFichier,
     // recup la position des couples de teleporteurs
     if (!recupLesCoupleTeleporteur(mapTp,ifs)) return false;
 
+    // recup la position des bonus
+    vector<position> vecBonus;
+    if (!recupLesPositionBonus(vecBonus, ifs)) return false;
+
     // grille chargement
     if (!recupLaGrille(mat,ifs,nbrC,nbrL,params)) return false;
+
+
 
     // après avoir rempli la matrice
     // placement du joueur et drapeau
@@ -245,6 +249,12 @@ bool initJeuFichier (const string & nomFichier,
     {
         placerUnElementDansMat(mat,val.first, params.symboleTeleporteur);
         placerUnElementDansMat(mat,val.second, params.symboleTeleporteur);
+    }
+
+    // placement bonus
+    for (unsigned i (0); i < vecBonus.size(); ++i)
+    {
+        placerUnElementDansMat(mat,vecBonus[i],params.symboleBonus);
     }
 
     ifs.close();
@@ -380,6 +390,23 @@ bool recupLaGrille(matrice2D & mat, ifstream & ifs, const unsigned & nbrC, const
     initMatVide(mat,nbrL,nbrC);
     if (!rempliMat(nbrL, nbrC, ifs, mat,  params))
         return false;
+    return true;
+}
+
+bool recupLesPositionBonus(vector<position> & vecBonus, ifstream & ifs)
+{
+    string ligneCourante; // peut être redéfini plutôt que donner en parametre , porté des variables ok
+    unsigned nbrBonus;
+    if (!recupUnsignedNbrDepuisLigne(nbrBonus, ifs , "nbBonus"))
+        return false;
+    vecBonus.resize(nbrBonus);
+
+    for (unsigned i (0); i < nbrBonus; ++i)
+    {
+        getline(ifs, ligneCourante);
+        if (estCorrompu("bonus", ligneCourante) || !recupUnePosition(vecBonus[i], ifs))
+            return false;
+    }
     return true;
 }
 

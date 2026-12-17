@@ -72,7 +72,6 @@ void actualiseJoueur(matrice2D & mat, position & posJoueur, int x, int y, const 
         // rajoute 1 cle
         ++nbrCle;
     }
-    cout << "debug " << mat[posJoueur.ordonnee][posJoueur.abscisse] << endl;
     if (mat[posJoueur.ordonnee][posJoueur.abscisse] == params.symboleJoueur)
         mat[posJoueur.ordonnee][posJoueur.abscisse] = params.symboleVide;
     posJoueur.ordonnee += y;
@@ -116,6 +115,13 @@ void gestionCollisionEtInteractionObjet(matrice2D & mat, position & posJoueur, i
             ++nbCoup;
             ++compteurCoup;
         }
+        else if (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] == params.symboleBonus)
+        {
+            actualiseJoueur(mat, posJoueur, x, y, params,nbrCle );
+            if (nbCoup >= 5 ) nbCoup -= 5;
+            else
+                nbCoup = 0;
+        }
         else if (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] != params.symbolePorte)
         {
             cout << "dep base" << endl;
@@ -123,6 +129,7 @@ void gestionCollisionEtInteractionObjet(matrice2D & mat, position & posJoueur, i
             ++nbCoup;
             ++compteurCoup;
         }
+
     }
 }
 
@@ -145,10 +152,12 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     string niveau;
 
     initMat(mat, params.nbrL, params.nbrC, joueur, drapeau, params);
+    cout << mat.size() << endl;
     niveau = "rand" + to_string(params.nbrC) + 'x' + to_string(params.nbrL); // utilisation de to_string pour la concaténation https://en.cppreference.com/cpp/string/basic_string/to_string
+
     ajouterDesPorteEtCleDansLeLabyrinthe(mat,params, joueur);
     mapTp = ajouterDesTeleporteursDansLeLabyrinthe(mat,params);
-
+    ajouterDesBonusDansLeLabyrinthe(mat,params);
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
     lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
 }

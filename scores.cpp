@@ -52,8 +52,10 @@ bool sauvegarderScores (const string & nomFichier, const vector<score> & listeSc
         ofs << "    nbCoups: " << cel.nbCoups << endl;
         ofs << "    niveau: " << cel.niveau << endl;
     }
-    return true;
+
     ofs.close();
+    return true;
+
 }
 
 

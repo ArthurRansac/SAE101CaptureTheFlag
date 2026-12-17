@@ -1,31 +1,31 @@
 scores:
-  - pseudo: eae
-    nbCoups: 6
-    niveau: rand5x5
-  - pseudo: eaueaz
-    nbCoups: 6
-    niveau: rand5x5
-  - pseudo: sda
-    nbCoups: 6
-    niveau: rand5x5
-  - pseudo: dada
-    nbCoups: 6
-    niveau: rand5x5
-  - pseudo: eazeaz
-    nbCoups: 8
-    niveau: rand7x7
-  - pseudo: z
-    nbCoups: 8
-    niveau: rand7x7
-  - pseudo: dilan
-    nbCoups: 12
-    niveau: rand7x7
-  - pseudo: dadaeaze
-    nbCoups: 12
-    niveau: rand7x7
-  - pseudo: eaz
-    nbCoups: 12
-    niveau: rand7x7
-  - pseudo: wtf
-    nbCoups: 12
-    niveau: rand7x7
+  - pseudo: sssss
+    nbCoups: 22
+    niveau: niveau1.yaml
+  - pseudo: 
+    nbCoups: 0
+    niveau: 
+  - pseudo: 
+    nbCoups: 0
+    niveau: 
+  - pseudo: 
+    nbCoups: 0
+    niveau: 
+  - pseudo: 
+    nbCoups: 0
+    niveau: 
+  - pseudo: 
+    nbCoups: 0
+    niveau: 
+  - pseudo: 
+    nbCoups: 0
+    niveau: 
+  - pseudo: 
+    nbCoups: 0
+    niveau: 
+  - pseudo: 
+    nbCoups: 0
+    niveau: 
+  - pseudo: 
+    nbCoups: 0
+    niveau: 

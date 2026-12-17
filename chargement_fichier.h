@@ -34,4 +34,7 @@ bool recupLesCoupleTeleporteur(Teleporteurs & mapTp, std::ifstream & ifs);
 
 bool recupLaGrille(matrice2D & mat, std::ifstream & ifs, const unsigned & nbrC, const unsigned & nbrL, const parametres & params);
 
+bool recupLesPositionBonus(std::vector<position> & vecBonus, std::ifstream & ifs);
+
+
 #endif // CHARGEMENT_FICHIER_H

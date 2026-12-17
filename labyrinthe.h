@@ -12,7 +12,7 @@
 
 
 
-void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & posDrapeau, const parametres & params);
+void genererLabyrinthe(matrice2D & labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & posDrapeau, const parametres & params);
 
 bool placerUnElementDansMat(matrice2D & mat, const position & posElem, const char symbol);
 
@@ -31,6 +31,6 @@ unsigned compterLeNbrDeVideDansLabyrinthe(const matrice2D & mat, const parametre
 
 position choisirUnePositionAleatoireDansLeLabyrinthe(const matrice2D & mat);
 
-
+std::vector<position> ajouterDesBonusDansLeLabyrinthe(matrice2D & mat, const parametres & params);
 
 #endif // LABYRINTHE_H

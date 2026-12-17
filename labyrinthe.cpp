@@ -26,7 +26,7 @@ using namespace std;
 /**
  * @author Alain Casali
  */
-void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & posDrapeau, const parametres & params) {
+void genererLabyrinthe(matrice2D & labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & posDrapeau, const parametres & params) {
     // 1. Initialiser toute la grille avec des murs
     labyrinthe.assign(nbLignes, ligne(nbColonnes, params.symboleMur));
 
@@ -85,7 +85,6 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
             pile.pop();
         }
     }
-
     // 4. Placer l'entrée (E) en haut et la sortie (S) en bas
     labyrinthe[0][nbColonnes-1] = params.symboleJoueur;
 
@@ -153,9 +152,11 @@ void initMatVide (matrice2D & mat, unsigned nbLigne, unsigned nbColumn )
 void initMat (matrice2D & mat, unsigned nbLigne, unsigned nbColumn,
              position & positionJoueur, position & posDrapeau, const parametres & params)
 {
-    initMatVide(mat, nbLigne, nbColumn);
-    genererLabyrinthe(mat, nbLigne, nbColumn, posDrapeau, params);
 
+    initMatVide(mat, nbLigne, nbColumn);
+    positionJoueur.abscisse = 1;
+    positionJoueur.ordonnee = 1;
+    genererLabyrinthe(mat, nbLigne, nbColumn, posDrapeau, params);
 
 
     positionJoueur.abscisse = nbColumn-1;
@@ -206,6 +207,7 @@ unsigned compterLeNbrDeVideDansLabyrinthe(const matrice2D & mat, const parametre
                 //il faut éviter que du vide soit inacessible au pire on aura des portes inacessible
             }
         }
+
     return compteurVide;
 }
 
@@ -245,14 +247,12 @@ void ajouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & par
 
     if (compteurVide == 0)
         return; // on a pas la place pour mettre des portes potentiels
-
     // choisir le nombre de porte max en fonction de la taille de la matrice
     unsigned nbrPorte = (int(sqrt(compteurVide)/5+1)); // permet d'avoir un chiffre en fonction de la taille de la matrice
     if (nbrPorte > kNbrPorteMax) nbrPorte = kNbrPorteMax;// recadré pour avoir max 4 porte à générer car sinon c abuseee
 
-    //cout << "debug: " << nbrPorteMax << endl;
     //afficheMatrice2D(mat,params,1000,posJoueur);
-    cout << "peut prendre qlq temps à générer les " << nbrPorte << " porte" << endl;
+    cout << "peut prendre qlq temps à générer les " << nbrPorte << " porte" << compteurVide << endl;
     if (nbrPorte == 0)
         return;
     unsigned nbrPorteDejaAjoute (0);
@@ -267,8 +267,8 @@ void ajouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & par
         position posCle = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
         position posPor = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
         if ( matFinal[posCle.ordonnee][posCle.abscisse] == params.symboleVide && matFinal[posPor.ordonnee][posPor.abscisse] == params.symboleVide
-                && a2VoisinOuPlus(matFinal, posPor, params)
-             ) // &&  chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posCle, posPor)
+            && a2VoisinOuPlus(matFinal, posPor, params)
+            ) // &&  chercheSiIlExisteUnCheminEntrePointAetB(params,matModif,posCle, posPor)
         {
             matFinal[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;
             matModif[posPor.ordonnee][posPor.abscisse] = params.symbolePorte;
@@ -321,4 +321,27 @@ Teleporteurs ajouterDesTeleporteursDansLeLabyrinthe(matrice2D & mat,const parame
     }
     return mapTp;
 
+}
+
+vector<position> ajouterDesBonusDansLeLabyrinthe(matrice2D & mat, const parametres & params)
+{
+    vector<position> vecPosBonus;
+
+    unsigned compteurVide = compterLeNbrDeVideDansLabyrinthe(mat,params);
+    if (compteurVide == 0)
+        return vecPosBonus;
+
+    unsigned nbrBonus = (int(sqrt(compteurVide)/5+1)); // permet d'avoir un chiffre en fonction de la taille de la matrice
+
+    unsigned nbrBonusAjoute = 0;
+    for (;nbrBonusAjoute < nbrBonus;)
+    {
+        position posBonus = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
+        if (mat[posBonus.ordonnee][posBonus.abscisse] == params.symboleVide)
+        {
+            placerUnElementDansMat(mat,posBonus,params.symboleBonus);
+            ++nbrBonusAjoute;
+        }
+    }
+    return vecPosBonus;
 }
