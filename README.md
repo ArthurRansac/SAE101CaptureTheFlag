@@ -5,15 +5,16 @@ university project in team of 3, dev a Capture the flag in the terminal on Ubunt
 
 # Important #
 
-- Objet interactif,  bonusNbCoup('B'), Teleporteur('T') 
-- Lore
-- Ecran fin de partie
-- ennemi 'M' 
-- mode 2 joueur avec sous menu pour affrontement et coopération avec different mode de jeu que pour le mode 2 joueur
+- Objet interactif,  bonusNbCoup('B'), 
+- Lore implémentation et création
+- Rédiger les regles à la fin plutôt mais on peut commencer
+- Ecran fin de partie implémentation(easy) et création
+- ennemi 'M' all
+- mode 2 joueur avec sous menu pour affrontement et coopération avec different mode de jeu que pour le mode 2 joueur all
 
 # En plus #
 
 - Meilleurs affichage couleurs VT100 et tt 
 - Regler les potentiel bug sur les entrées / lecture fichier
-- plus de modularité dans les différents mode de jeu
-- mieux ranger toute les fonctions dans des fichier différents .cpp / .h
+- plus de modularité dans les différents mode de jeu à voir plus tard avec les modes 2 joueur et ennemi
+- un peu mieux ranger toute les fonctions dans des fichier différents cpp/h bien que ce soit déjà pas mal

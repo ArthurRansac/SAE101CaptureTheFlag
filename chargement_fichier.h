@@ -24,4 +24,14 @@ std::vector<score> chargerScores (const std::string & nomFichier);
 
 void lireEtAfficherUnFichier(const std::string & nomFichier);
 
+bool recupInfoTailleGrille(unsigned & nbrL, unsigned & nbrC, std::ifstream & ifs);
+
+bool recupPositionJoueurDrapeau(position & posJoueur, position & posDrapeau, std::ifstream & ifs);
+
+bool recupPositionDesCouplesClePorte(std::vector<position> & vecCle, std::vector<position> & vecPorte, std::ifstream & ifs);
+
+bool recupLesCoupleTeleporteur(Teleporteurs & mapTp, std::ifstream & ifs);
+
+bool recupLaGrille(matrice2D & mat, std::ifstream & ifs, const unsigned & nbrC, const unsigned & nbrL, const parametres & params);
+
 #endif // CHARGEMENT_FICHIER_H

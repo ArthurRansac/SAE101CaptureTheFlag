@@ -53,6 +53,7 @@ bool sauvegarderScores (const string & nomFichier, const vector<score> & listeSc
         ofs << "    niveau: " << cel.niveau << endl;
     }
     return true;
+    ofs.close();
 }
 
 
@@ -152,7 +153,6 @@ void afficherTop10 (const vector<score> & listeScores)
         }
         afficherPlusieursBoxCoteACote(rangsTexte,borduresW,borduresH,couleursPolice,couleursFond, "             ");
     }
-
 
     afficherLigneDepuisScore("Pseudo: ",listeScores);
     afficherLigneDepuisScore("NbCoup: ",listeScores);

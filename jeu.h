@@ -33,7 +33,7 @@ void lancerModeAleatoire(const parametres & params, std::vector<score> & ListeSc
 
 void lancerModeDepuisFichier(const parametres & params, std::vector<score> & ListeScores);
 
-
+void gestionScoreFinPartie(std::vector<score> & ListeScores,const ushort & nbCoups,const std::string & niveau);
 
 
 #endif // JEU_H

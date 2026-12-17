@@ -253,6 +253,7 @@ void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour, unsigned & ra
  * @param nbCoups nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
  * @param niveau une string étant le nom du fichier d'ou viens le niveau ou un nom si généré par aléatoire <randXxY>
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param ListeScores pour être transféré dans gestionScoreFinPartie
  * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
  */
 void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores,Teleporteurs & mapTp)
@@ -279,6 +280,19 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
     cout << "gagné" << endl;
 
     // part score
+    gestionScoreFinPartie(ListeScores,nbCoups,niveau);
+
+}
+
+
+/**
+ * @brief gère l'ajout de notre score à la fin d'une partie
+ * @param ListeScores pour être donné au différentes fonction nécéssaire à l'ajout de notre score en fin de partie, notamment ajouterScore,triListeScore,sauvegarderScores
+ * @param nbCoups nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
+ * @param niveau une string étant le nom du fichier d'ou viens le niveau ou un nom si généré par aléatoire <randXxY>
+ */
+void gestionScoreFinPartie(vector<score> & ListeScores,const ushort & nbCoups,const string & niveau)
+{
     string pseudo;
     // il faut une gestion du pseudo pour éviter aussi une taille trop grande
     cout << "donner un pseudo(sans espace):" << endl;
@@ -291,7 +305,5 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
     triListeScore(ListeScores);
 
     sauvegarderScores("scores.yaml" ,ListeScores);
-
-    afficherTop10(ListeScores);
 }
 

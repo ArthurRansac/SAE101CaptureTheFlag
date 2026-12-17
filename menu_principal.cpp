@@ -236,7 +236,7 @@ unsigned recupererUnUnsignedImpaireDeUtilisateur(const string & kTextDemande)
 {
     afficherDansUneBox(kTextDemande,2,1,kNoir,kCyan); // pas de couleur en base
     string Tmp;
-    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1; cin >> Tmp)
+    for (cin >> Tmp;!isStringDigit(Tmp) || unsigned(stoi(Tmp))%2!=1 || unsigned(stoi(Tmp)) < 5; cin >> Tmp)
         cout << "faut donner un nbr impaire enft" << endl;
     return unsigned(stoi(Tmp));
 }

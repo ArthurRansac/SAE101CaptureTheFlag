@@ -236,6 +236,7 @@ unsigned calculerDistanceEntre2Position(const position & p1, const position & p2
  * @param mat la grille du jeu / labyrinthe
  * @param params pour récuprérer la config yaml et le symboleVide choisit par l'utilisateur ou celui par defaut
  * @param posJoueur la position du joueur sur la grille
+ * @bug factoriser tt ça
  */
 void ajouterDesPorteEtCleDansLeLabyrinthe(matrice2D & mat,const parametres & params,const position & posJoueur)
 {

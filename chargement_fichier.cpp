@@ -14,6 +14,8 @@
 #include <jeu.h>
 #include <labyrinthe.h>
 
+using namespace std;
+
 /**
  * @brief permet crée une map / dictionnaire cle: valeur depuis un fichier config.yaml
  * @param nomFichier le nom du fichier config en .yaml avec le format 'cle: valeur' par ligne dedans
@@ -56,7 +58,7 @@ map<string, char> chargerConfigYAML (const string & nomFichier,
         }
     }
 
-
+    ifs.close();
     return configResult;
 }
 
@@ -188,7 +190,6 @@ bool rempliMat(const unsigned nbrL, const unsigned nbrC,ifstream & ifs, matrice2
  * @param posDrapeau la position du drapeau qui va être modifié avec le fichier niveauX.yaml
  * @param params la config récupérer depuis config.yaml pour pouvoir la transférer à différentes fonctions qui en on besoin
  * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
- * @return vrai si on a réussi chargé depuis le fichier on peut donc lancer le jeu sinon faux et on redemande un nom de fichier
  */
 bool initJeuFichier (const string & nomFichier,
                     matrice2D & mat,
@@ -197,7 +198,6 @@ bool initJeuFichier (const string & nomFichier,
                     const parametres & params,
                     Teleporteurs & mapTp)
 {
-
     ifstream ifs;
     ifs.open(nomFichier);
     if (!ifs.is_open())
@@ -207,18 +207,81 @@ bool initJeuFichier (const string & nomFichier,
     }
 
     string ligneCourante;
+    // recup les info de la taille de la grille
     // nbr ligne
     unsigned nbrL;
+    unsigned nbrC;
+    if (!recupInfoTailleGrille(nbrL,nbrC,ifs)) return false;
+
+    // recup la position du joueur et drapeau
+    if (!recupPositionJoueurDrapeau(posJoueur,posDrapeau, ifs)) return false;
+
+    // recup la position des couple cle porte
+    vector<position> vecCle;
+    vector<position> vecPorte;
+    if (!recupPositionDesCouplesClePorte(vecCle,vecPorte,ifs)) return false;
+
+    // recup la position des couples de teleporteurs
+    if (!recupLesCoupleTeleporteur(mapTp,ifs)) return false;
+
+    // grille chargement
+    if (!recupLaGrille(mat,ifs,nbrC,nbrL,params)) return false;
+
+    // après avoir rempli la matrice
+    // placement du joueur et drapeau
+    placerUnElementDansMat(mat, posJoueur, params.symboleJoueur);
+    placerUnElementDansMat(mat, posDrapeau, params.symboleDrapeau);
+
+
+    // placement cle et porte
+    for (unsigned i (0); i < vecCle.size(); ++i)
+    {
+        placerUnElementDansMat(mat, vecCle[i], params.symboleCle);
+        placerUnElementDansMat(mat, vecPorte[i], params.symbolePorte);
+    }
+
+    // placement teleporteurs
+    for (const pair<const position,position> & val : mapTp) // const sinon warning car on change pas la cle je suppose
+    {
+        placerUnElementDansMat(mat,val.first, params.symboleTeleporteur);
+        placerUnElementDansMat(mat,val.second, params.symboleTeleporteur);
+    }
+
+    ifs.close();
+
+    return true;
+}
+
+/**
+ * @brief récupéré la taille de la grille ligne colonne depuis un fichier yaml nbLignes: X
+ *                                                                             nbColonnes: Y
+ * @param nbrL le nombre de ligne de la grille
+ * @param nbrC le nombre de colonne de la grille
+ * @param ifs le lecteur du fichier pour pouvoir transféré à recupUnsignedNbrDepuisLigne
+ * @return vrai si tout va bien lors de la récupération et faux sinon
+ */
+bool recupInfoTailleGrille(unsigned & nbrL, unsigned & nbrC, ifstream & ifs)
+{
     if (!recupUnsignedNbrDepuisLigne(nbrL, ifs , "nbLignes"))
         return false;
 
     // nbr colonnes
-    unsigned nbrC;
+
     if (!recupUnsignedNbrDepuisLigne(nbrC, ifs , "nbColonnes"))
         return false;
+    return true;
+}
 
-
-
+/**
+ * @brief permet de récupérer la position de joueur et drapeau depuis un fichier yaml
+ * @param posJoueur la position du joueur qui va être modifié avec le fichier niveauX.yaml
+ * @param posDrapeau la position du drapeau qui va être modifié avec le fichier niveauX.yaml
+ * @param ifs le lecteur du fichier pour pouvoir transféré à recupUnsignedNbrDepuisLigne
+ * @return vrai si tout va bien lors de la récupération et faux sinon
+*/
+bool recupPositionJoueurDrapeau(position & posJoueur, position & posDrapeau, ifstream & ifs)
+{
+    string ligneCourante; // peut être redéfini plutôt que donner en parametre , porté des variables ok
     // joueur
     getline(ifs, ligneCourante);
     if (estCorrompu("joueur", ligneCourante) || !recupUnePosition(posJoueur, ifs))
@@ -228,19 +291,30 @@ bool initJeuFichier (const string & nomFichier,
     getline(ifs, ligneCourante);
     if (estCorrompu("drapeau", ligneCourante) || !recupUnePosition(posDrapeau, ifs))
         return false;
+    return true;
+}
 
-    // nbrClePorte
+/**
+ * @brief permet de récupérer la position de chaque  couple cle porte dans une liste pour pouvoir les ajouter tous à la grille du labyrinthe plus tard
+ * @param vecCle la liste des cles qui va être rempli
+ * @param vecPorte la liste des portes qui va être rempli
+ * @param ifs le lecteur du fichier pour pouvoir transféré à recupUnsignedNbrDepuisLigne
+ * @return vrai si tout va bien lors de la récupération et faux sinon
+*/
+bool recupPositionDesCouplesClePorte(vector<position> & vecCle, vector<position> & vecPorte, ifstream & ifs)
+{
+    string ligneCourante; // peut être redéfini plutôt que donner en parametre , porté des variables ok
     unsigned nbrClePorte;
     if (!recupUnsignedNbrDepuisLigne(nbrClePorte, ifs , "nbClePorte"))
         return false;
-    vector<position> VecCle (nbrClePorte);
-    vector<position> VecPorte (nbrClePorte);
+    vecCle.resize(nbrClePorte);
+    vecPorte.resize(nbrClePorte);
 
     // cle
     for (unsigned i (0); i < nbrClePorte; ++i)
     {
         getline(ifs, ligneCourante);
-        if (estCorrompu("cle", ligneCourante) || !recupUnePosition(VecCle[i], ifs))
+        if (estCorrompu("cle", ligneCourante) || !recupUnePosition(vecCle[i], ifs))
             return false;
     }
 
@@ -248,10 +322,21 @@ bool initJeuFichier (const string & nomFichier,
     for (unsigned i (0); i < nbrClePorte; ++i)
     {
         getline(ifs, ligneCourante);
-        if (estCorrompu("porte", ligneCourante) || !recupUnePosition(VecPorte[i], ifs))
+        if (estCorrompu("porte", ligneCourante) || !recupUnePosition(vecPorte[i], ifs))
             return false;
     }
+    return true;
+}
 
+/**
+ * @brief permet de récupérer la position de chaque  couple de téléporteur et les mettre dans notre map gérant les Téléporteur, et les ajouter tous à la grille du labyrinthe plus tard
+ * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
+ * @param ifs le lecteur du fichier pour pouvoir transféré à recupUnsignedNbrDepuisLigne
+ * @return vrai si tout va bien lors de la récupération et faux sinon
+*/
+bool recupLesCoupleTeleporteur(Teleporteurs & mapTp, ifstream & ifs)
+{
+    string ligneCourante;  // peut être redéfini plutôt que donner en parametre , porté des variables ok
     // nbrTeleporteur
     unsigned nbrCoupleTeleporteur; // donc si on en a 4 ça fait 2 car c'est que par 2
     if (!recupUnsignedNbrDepuisLigne(nbrCoupleTeleporteur, ifs , "nbTeleporteur"))
@@ -273,42 +358,30 @@ bool initJeuFichier (const string & nomFichier,
         mapTp[tp1] = tp2;
         mapTp[tp2] = tp1;
     }
+    return true;
+}
 
-    // grille chargement
+/**
+ * @brief permet de récupérer la grille du fichier yaml et de la stocker dans mat
+ * @param mat la grille du jeu qui va être initialisé et rempli depuis le fichier niveauX.yaml
+ * @param params la config récupérer depuis config.yaml pour pouvoir la transférer à différentes fonctions qui en on besoin
+ * @param ifs le lecteur du fichier pour pouvoir transféré à recupUnsignedNbrDepuisLigne
+ * @param nbrL le nombre de ligne de la grille
+ * @param nbrC le nombre de colonne de la grille
+ * @param ifs le lecteur du fichier pour pouvoir transféré à recupUnsignedNbrDepuisLigne
+ * @return vrai si tout va bien lors de la récupération et faux sinon
+ */
+bool recupLaGrille(matrice2D & mat, ifstream & ifs, const unsigned & nbrC, const unsigned & nbrL, const parametres & params)
+{
+    string ligneCourante;// peut être redéfini plutôt que donner en parametre , porté des variables ok
     getline(ifs, ligneCourante);
     if (estCorrompu("grille", ligneCourante))
         return false;
     initMatVide(mat,nbrL,nbrC);
     if (!rempliMat(nbrL, nbrC, ifs, mat,  params))
         return false;
-
-    // placement du joueur après avoir rempli la matrice
-    //vérification de la position
-    placerUnElementDansMat(mat, posJoueur, params.symboleJoueur);
-    placerUnElementDansMat(mat, posDrapeau, params.symboleDrapeau);
-
-    // placement cle et porte
-    //vérification de la position
-    for (unsigned i (0); i < nbrClePorte; ++i)
-    {
-        placerUnElementDansMat(mat, VecCle[i], params.symboleCle);
-        placerUnElementDansMat(mat, VecPorte[i], params.symbolePorte);
-    }
-
-    for (const pair<const position,position> & val : mapTp) // const sinon warning car on change pas la cle je suppose
-    {
-        //cout << val.first.abscisse << val.second.abscisse << endl;
-        placerUnElementDansMat(mat,val.first, params.symboleTeleporteur);
-        placerUnElementDansMat(mat,val.second, params.symboleTeleporteur);
-    }
-
-    ifs.close();
-
     return true;
 }
-
-
-
 
 /**
  * @brief le chargement des scores vérifie plein d'erreur et récupère
@@ -330,7 +403,7 @@ vector<score> chargerScores (const string & nomFichier)
 
     // verif first line
     getline(ifs, ligneCourante);
-    if (ligneCourante != "scores:")
+    if (estCorrompu("scores:", ligneCourante))
     {
         cout << "fichier corompu aucun score lu" << endl;
         return VecScore;
@@ -355,6 +428,7 @@ vector<score> chargerScores (const string & nomFichier)
         VecScore.push_back(score{pseudo,nbCoup,niveau});
 
     }
+    ifs.close();
 
     return VecScore;
 }
@@ -379,4 +453,5 @@ void lireEtAfficherUnFichier(const string & nomFichier)
         getline(ifs,ligneCourante);
         cout << ligneCourante << endl;
     }
+    ifs.close();
 }

@@ -38,8 +38,8 @@ bool estCorrompu(const string strCheck,string & ligneCourante)
  * @author Alain Casali
  */
 bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonnes) {
-    return (ordonnee > 0 && ordonnee < static_cast<int>(nbLignes) - 1 &&
-            abscisse > 0 && abscisse < static_cast<int>(nbColonnes) - 1);
+    return (ordonnee > 0 && (ordonnee < static_cast<int>(nbLignes) - 1) &&
+            abscisse > 0 && (abscisse < static_cast<int>(nbColonnes)) - 1);
 }
 
 /**

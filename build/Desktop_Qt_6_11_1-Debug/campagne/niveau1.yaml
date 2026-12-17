@@ -19,6 +19,7 @@ porte:
 porte:
   ordonnee: 6
   abscisse: 3
+nbTeleporteur: 0
 grille:
   ###########
   #   #     #

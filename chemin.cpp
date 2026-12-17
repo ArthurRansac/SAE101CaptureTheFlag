@@ -16,7 +16,6 @@
 
 using namespace std;
 
-// pas opti au max mais ça semble bien marcher explication énorme à venir
 /**
  * @brief permet de vérifier si il existe au moins un chemin entre un point A et B en partant du point Depart sur la grille du labyrinthe et va recusivement
  *  aller dans chaque chemin possible tout en notant par ou elle est passé pour évtier de revenir sur son chemin et être beaucoup trop long
@@ -52,7 +51,7 @@ bool chercheSiIlExisteUnCheminEntrePointAetB(const parametres & params,matrice2D
     // récupérer les 4 case adjacente à posDepart
     vector<position> listeCaseAdjacenteVide;
 
-
+    // factoriser un peu ptetre ?
     if (posDepart.abscisse+1 < matModif[0].size() && matModif[posDepart.ordonnee][posDepart.abscisse+1] == params.symboleVide) // case à droite
     {
         listeCaseAdjacenteVide.push_back(position{posDepart.abscisse+1,posDepart.ordonnee});

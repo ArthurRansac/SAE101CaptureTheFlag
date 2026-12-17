@@ -64,6 +64,7 @@ int main () {
     vector<score> ListeScores;
     ListeScores = chargerScores("scores.yaml");
 
+    // le ppal en gros
     for (;;)
     {
         string choixMenu = menuPrincipal(params);

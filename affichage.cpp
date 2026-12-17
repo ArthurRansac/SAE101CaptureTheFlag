@@ -64,7 +64,6 @@ void couleurFond (const unsigned & coul) // changement des couleurs du fond sur 
         cout << "\033[" << coul+10 <<"m";
 }
 
-
 /**
  * @brief permet d'afficher une ligne de la taille que l'on veut avec le symbole que l'on veut avec plusieurs parametres <decalageAdroite prefix car*nbrCar suffix>
  * @param nbrCar le nombre de caractère à afficher
@@ -82,7 +81,6 @@ void afficherLigneSymbole(const unsigned nbrCar,char car,string decalageAdroite,
         cout << car;
     cout << suffix;
 }
-
 
 /**
  * @brief affichage de la matrice du jeu et gestion du brouillard de guerre en fonction de la posduJoueur et de son rayon
@@ -133,7 +131,6 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
 
 }
 
-
 /**
  * @brief permet d'afficher de manière modulaire et stylé du texte pour faire des zones de texte ou des boutons
  * @param Ktext le texte qui va être affiché dans la box
@@ -181,14 +178,14 @@ void afficherDansUneBox(const string Ktext, const unsigned KbordureW,const unsig
 
 }
 
-
 /**
- * @briefpermet d'afficher de manière modulaire et stylé du texte pour faire des si on veut une ou plus zones de texte et boutons les un après les autres (compliqué d'avoir ce résultat sur un terminal)
- * @param VecKtext les textes qui vont être affichés dans les centre des boxs dans l'ordre
+ * @brief permet d'afficher de manière modulaire et stylé du texte pour faire des si on veut une ou plus zones de texte et boutons les un après les autres (compliqué d'avoir ce résultat sur un terminal pour ça que la fonction est interminable )
+ * @param VecKtext les textes qui vont être affichés dans les centre des boxs dans l'ordre (0 accent dans VecKtext)
  * @param VecKbordureW les bordures en épaisseurs, donc combien de caractère de chaque coté des Ktext, la largeur totale de chaque box est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou -
  * @param VecKbordureH les bordures en largeurs, donc combien de caractère de chaque coté des Ktext, la hauteur totale de chaque box est donc *2+Ktext.size(), + 2 avec les bordures délimitantes en | ou -
  * @param VecKcoulPolice les couleur des mots Ktext au centre de la box dans l'ordre
  * @param VecKcoulFond les couleurs des fonds de chaque box et des mots Ktext mais pas des bordures délimitantes en | ou -
+ * @bug factoriser tt ça
  **/
 void afficherPlusieursBoxCoteACote(const vector<string> VecKtext,  vector<unsigned> VecKbordureW, vector<unsigned> VecKbordureH,
                                           const vector<unsigned> VecKcoulPolice, const vector<unsigned> VecKcoulFond,const string decalageAdroit)
