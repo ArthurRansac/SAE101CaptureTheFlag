@@ -15,7 +15,7 @@
 
 
 
-void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup,unsigned & nbrCle, Teleporteurs & mapTp);
+void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const std::string niveau, const parametres & params, std::vector<score> & ListeScores,Teleporteurs & mapTp);
 
 void actualiseJoueur(matrice2D & mat, position & pos, int x, int y, const parametres & params, unsigned & nbrCle);
 
@@ -29,11 +29,12 @@ void lancerModeCampagne(const parametres & params, std::vector<score> & ListeSco
 void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups,
                           const std::string niveau, const parametres & params, std::vector<score> & ListeScores, Teleporteurs & mapTp);
 
-void lancerModeAleatoire(const parametres & params, std::vector<score> & ListeScores);
+void lancerModeAleatoire(const parametres & params, std::vector<score> & ListeScores,const std::string & choix);
 
 void lancerModeDepuisFichier(const parametres & params, std::vector<score> & ListeScores);
 
 void gestionScoreFinPartie(std::vector<score> & ListeScores,const ushort & nbCoups,const std::string & niveau);
 
+void lancementJeu2joueur(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const std::string niveau, const parametres & params, std::vector<score> & ListeScores,Teleporteurs & mapTp);
 
 #endif // JEU_H

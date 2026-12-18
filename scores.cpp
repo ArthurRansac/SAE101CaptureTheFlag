@@ -131,7 +131,7 @@ void afficherTop10 (const vector<score> & listeScores)
     clearScreen();
     // faut trouver les meilleurs doit afficher proprement
     {
-
+        //cout << listeScores.size() << endl; // bug si listeScore.size() = 0
         // affichage la ligne des rangs
         vector<string> rangsTexte (listeScores.size());
         vector<unsigned> couleursFond {kJaune,kCyan,kMagenta,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc,kBlanc};

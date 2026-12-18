@@ -34,7 +34,9 @@ int main () {
 
     // charger les parametres depuis yaml
     parametres params;
-    initParams(params, "config.yaml");
+
+    //initParams(params, "config.yaml");    // bug avec l'init depuis config.yaml  ...
+
 
 
     /*
@@ -61,14 +63,13 @@ int main () {
 
 
     // chager les scores
-    vector<score> ListeScores;
-    ListeScores = chargerScores("scores.yaml");
-
+    vector<score> listeScores;
+    listeScores = chargerScores("scores.yaml");
     // le ppal en gros
     for (;;)
     {
         string choixMenu = menuPrincipal(params);
-        gestionMenuPrincipal(choixMenu, params,ListeScores);
+        gestionMenuPrincipal(choixMenu, params,listeScores);
     }
 
     return 0;

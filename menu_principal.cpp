@@ -157,10 +157,10 @@ void menuTop10(const vector<score> & ListeScores)
  */
 void menuSelectionModeDeJeu(const parametres & params, vector<score> & ListeScores)
 {
-    vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2)};
-    vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1)};
-    vector<unsigned> CouleursPolice {kMagenta,kRouge,kCyan,kBlanc};
-    vector<unsigned> CouleursFond {kVert,kCyan,kRouge,kNoir};
+    vector<unsigned> BorduresW {unsigned(rand()%13+6),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2),unsigned(rand()%8+2)};
+    vector<unsigned> BorduresH {unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+1),unsigned(rand()%8+2)};
+    vector<unsigned> CouleursPolice {kMagenta,kRouge,kCyan,kBlanc,kBlanc};
+    vector<unsigned> CouleursFond {kVert,kCyan,kRouge,kBleu,kNoir};
 
     unsigned posCurseur (0);
 
@@ -203,7 +203,7 @@ bool GestionMenuChoixMode(const string choix,const parametres & params, vector<s
     if (choix == TextsBoutonModeJeu[0])
     {
         // lancement du jeu en mode aléatoire
-        lancerModeAleatoire(params,ListeScores);
+        lancerModeAleatoire(params,ListeScores, choix);
         return false;
     }
     if (choix == TextsBoutonModeJeu[1])
@@ -219,6 +219,11 @@ bool GestionMenuChoixMode(const string choix,const parametres & params, vector<s
         return false;
     }
     if (choix == TextsBoutonModeJeu[3])
+    {
+        lancerModeAleatoire(params,ListeScores, choix);
+        return false;
+    }
+    if (choix == TextsBoutonModeJeu[4])
     {
         // faut revenir au menu principale
         return false;

@@ -38,16 +38,22 @@ const char kToucheGaucheDefaut = 'q';
 const char kToucheDroiteDefaut = 'd';
 const char kToucheSelectDefaut = 'h';
 
+
+const char kToucheGaucheDefaut2 = 'k';
+const char kToucheDroiteDefaut2 = 'm';
+const char kToucheHautDefaut2 = 'o';
+const char kToucheBasDefaut2 = 'l';
+
 const unsigned kNbrLigneDefaut = 31;
 const unsigned kNbrColonneDefaut = 161;
 const unsigned kNbrPorteMax = 12;
-const unsigned kRayonBrouillardDeGuerreJourDefaut = 300;
-const unsigned kRayonBrouillardDeGuerreNuitDefaut = 100;
+const unsigned kRayonBrouillardDeGuerreJourDefaut = 30;
+const unsigned kRayonBrouillardDeGuerreNuitDefaut = 10;
 
 const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi
 
 const std::vector<std::string> TextsBoutonMenuPrincipale {"selection mode de jeu", "choix taille grille", "consulter top10", "consulter regles"};
-const std::vector<std::string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne", "revenir au menu pricipal"};
+const std::vector<std::string> TextsBoutonModeJeu {"aleatoire","charge depuis fichier", "campagne","2 joueur", "revenir au menu pricipal"};
 
 const std::vector<std::string> TextsNomFichiersCampagne {"campagne/niveau1.yaml", "campagne/niveau2.yaml", "campagne/niveau3.yaml", "campagne/niveau4.yaml", "campagne/niveau5.yaml"};
 

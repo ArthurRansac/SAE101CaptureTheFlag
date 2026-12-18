@@ -31,26 +31,58 @@ using namespace std;
  * @param nbrCle le nombre de cle posséder par le joueur pour pouvoir savoir si on peut passer la porte et transférer à actualiseJoueur
  * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
  */
-void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup,unsigned & nbrCle, Teleporteurs & mapTp)
+void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup,unsigned & nbrCle, Teleporteurs & mapTp, position & posJoueur2)
 {
-    // on a 4 cas
+    char toucheHaut = tolower(params.toucheHaut);
+    char toucheBas = tolower(params.toucheBas);
+    char toucheGauche = tolower(params.toucheGauche);
+    char toucheDroite = tolower(params.toucheDroite);
 
-    if (deplacement == tolower(params.toucheHaut))
+    cout << "bouge 2" << posJoueur2.abscisse << posJoueur2.ordonnee << deplacement << params.toucheHaut2 << params.toucheBas2 << endl;
+    char toucheHaut2 = tolower(params.toucheHaut2);
+    char toucheBas2 = tolower(params.toucheBas2);
+    char toucheGauche2 = tolower(params.toucheGauche2);
+    char toucheDroite2 = tolower(params.toucheDroite2);
+
+
+    // on a 4 cas
+    if (deplacement == toucheHaut)
     {
         gestionCollisionEtInteractionObjet(mat,posJoueur,0,-1,params,nbrCle,mat.size(),0,nbCoup,compteurCoup,mapTp, posJoueur.ordonnee);
     }
-    else if (deplacement == tolower(params.toucheBas))
+    else if (deplacement == toucheBas)
     {
-        cout << "bas" << endl;
         gestionCollisionEtInteractionObjet(mat,posJoueur,0,+1,params,nbrCle,mat.size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur.ordonnee);
     }
-    else if (deplacement == tolower(params.toucheGauche))
+    else if (deplacement == toucheGauche)
     {
         gestionCollisionEtInteractionObjet(mat,posJoueur,-1,0,params,nbrCle,mat[0].size(),0,nbCoup,compteurCoup,mapTp,posJoueur.abscisse);
     }
-    else if (deplacement == tolower(params.toucheDroite))
+    else if (deplacement == toucheDroite)
     {
         gestionCollisionEtInteractionObjet(mat,posJoueur,1,0,params,nbrCle,mat[0].size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur.abscisse);
+    }
+
+    if (!(posJoueur2.abscisse == 0 && posJoueur2.ordonnee == 0))
+    {
+        // on a 4 cas
+        if (deplacement == toucheHaut2)
+        {
+            gestionCollisionEtInteractionObjet(mat,posJoueur2,0,-1,params,nbrCle,mat.size(),0,nbCoup,compteurCoup,mapTp, posJoueur2.ordonnee);
+        }
+        else if (deplacement == toucheBas2)
+        {
+            cout << "touche bas 2" << endl;
+            gestionCollisionEtInteractionObjet(mat,posJoueur2,0,+1,params,nbrCle,mat.size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur2.ordonnee);
+        }
+        else if (deplacement == toucheGauche2)
+        {
+            gestionCollisionEtInteractionObjet(mat,posJoueur2,-1,0,params,nbrCle,mat[0].size(),0,nbCoup,compteurCoup,mapTp,posJoueur2.abscisse);
+        }
+        else if (deplacement == toucheDroite2)
+        {
+            gestionCollisionEtInteractionObjet(mat,posJoueur2,1,0,params,nbrCle,mat[0].size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur2.abscisse);
+        }
     }
 }
 
@@ -124,7 +156,6 @@ void gestionCollisionEtInteractionObjet(matrice2D & mat, position & posJoueur, i
         }
         else if (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] != params.symbolePorte)
         {
-            cout << "dep base" << endl;
             actualiseJoueur(mat, posJoueur, x, y, params,nbrCle );
             ++nbCoup;
             ++compteurCoup;
@@ -138,7 +169,7 @@ void gestionCollisionEtInteractionObjet(matrice2D & mat, position & posJoueur, i
  * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
  * @param ListeScores pour être transféré dans la fonction lancementJeuOriginal
  */
-void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
+void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores,const string & choix)
 {
     couleurPolice (kNoir);
     couleurFond(kBlanc);
@@ -159,9 +190,11 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores)
     mapTp = ajouterDesTeleporteursDansLeLabyrinthe(mat,params);
     ajouterDesBonusDansLeLabyrinthe(mat,params);
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
-    lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
+    if (choix == TextsBoutonModeJeu[3])
+        lancementJeu2joueur(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
+    else
+        lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
 }
-
 
 /**
  * @brief Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/
@@ -272,14 +305,14 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
     bool estJour = true;
     //clearScreen();
     afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params, rayonBrouillardDeGuerre,estJour,nbrCle);
-
+    position joueur2 {0,0};
 
     unsigned compteurCoup (0); // car le nbCoups va être réduit ou modifié en fonction de pénalités donc il faut un autre compteur
     for (;!(joueur == drapeau);)
     {
 
         char c =getch();
-        bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup, nbrCle,mapTp);
+        bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup, nbrCle,mapTp,joueur2);
         gestionCycleJourNuit(compteurCoup, estJour, rayonBrouillardDeGuerre);
         clearScreen();
         afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params,rayonBrouillardDeGuerre,estJour,nbrCle);
@@ -290,7 +323,6 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
 
     // part score
     gestionScoreFinPartie(ListeScores,nbCoups,niveau);
-
 }
 
 
@@ -316,3 +348,43 @@ void gestionScoreFinPartie(vector<score> & ListeScores,const ushort & nbCoups,co
     sauvegarderScores("scores.yaml" ,ListeScores);
 }
 
+/**
+ * @brief lance le jeu de base en fonction de plusieurs paramêtre, est une fonction générique permettant
+ * @param mat la grille de notre labyrtinthe pour qui va être reset et initilisée
+ * @param joueur position du joueur sur la grille
+ * @param drapeau position du drapeau sur la grille
+ * @param nbCoups nombre de coup joueur peut être actualiser selon les pénalité donc son nom est plutot le score final en vrai
+ * @param niveau une string étant le nom du fichier d'ou viens le niveau ou un nom si généré par aléatoire <randXxY>
+ * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param ListeScores pour être transféré dans gestionScoreFinPartie
+ * @param mapTp une map avec de couple de position permettant de gérer les téléporteur de la meilleur manière avec chaque couple qui a tp1 -> tp2 et tp2 -> tp1
+ */
+void lancementJeu2joueur(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const string niveau, const parametres & params, vector<score> & ListeScores,Teleporteurs & mapTp)
+{
+
+    unsigned rayonBrouillardDeGuerre = kRayonBrouillardDeGuerreJourDefaut;
+    unsigned nbrCle = 0;
+    bool estJour = true;
+    //clearScreen();
+    afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params, rayonBrouillardDeGuerre,estJour,nbrCle);
+
+    position joueur2 {1,1};
+    ushort nbCoups2 (0);
+    unsigned nbrCle2 (0); // symbole j 2
+    cout << params.toucheBas2 << "  jaosn" << endl;
+    unsigned compteurCoup (0); // car le nbCoups va être réduit ou modifié en fonction de pénalités donc il faut un autre compteur
+    for (;!(joueur == drapeau) && !(joueur2 == drapeau);)
+    {
+        char c =getch();
+        bougeJeton(mat,c ,joueur, nbCoups, params, compteurCoup, nbrCle,mapTp, joueur2);
+        gestionCycleJourNuit(compteurCoup, estJour, rayonBrouillardDeGuerre);
+        clearScreen();
+        afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params,rayonBrouillardDeGuerre,estJour,nbrCle, joueur2);
+        cout << c << endl;
+    }
+    clearScreen();
+    cout << "gagné" << endl;
+
+    // part score
+    gestionScoreFinPartie(ListeScores,nbCoups,niveau);
+}

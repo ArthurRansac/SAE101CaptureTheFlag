@@ -89,7 +89,7 @@ void afficherLigneSymbole(const unsigned nbrCar,char car,string decalageAdroite,
  * @param rayonBrouillardDeGuerre le rayon auquel on peut voir qui est géré dans le jeu directement ça fait un rond autours du joueur
  * @param posJoueur avec le rayonBrouillardDeGuerre et la position du joueur on va pouvoir comparer les 2 et afficher les élements seulement à une certaines distance du joueur
  **/
-void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur)
+void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur, const position & posJoueur2)
 {
     afficherLigneSymbole(mat[0].size(),'-', "                      ","|","|");
     cout << endl;
@@ -104,7 +104,7 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
 
             if (mat[i][j] == params.symboleMur)
                 couleurPolice(params.couleurMur);
-            else if (mat[i][j] == params.symboleJoueur || (posJoueur.abscisse == j && posJoueur.ordonnee == i)) // faudrait look la position plutôt
+            else if (mat[i][j] == params.symboleJoueur || ( (posJoueur.abscisse == j && posJoueur.ordonnee == i) || ( posJoueur2.abscisse == j && posJoueur2.ordonnee == i ) ) ) // faudrait look la position plutôt
             {
                 couleurFond(kVert);
                 couleurPolice(params.couleurJoueur);
@@ -117,7 +117,8 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
                 couleurPolice(params.couleurCle);
             else if (mat[i][j] == params.symboleBonus)
                 couleurPolice(kJaune);
-            if (unsigned(abs(int(posJoueur.ordonnee)-int(i))+abs(int(posJoueur.abscisse)-int(j))) <= rayonBrouillardDeGuerre)
+            if ( ( unsigned(abs(int(posJoueur.ordonnee)-int(i))+abs(int(posJoueur.abscisse)-int(j))) <= rayonBrouillardDeGuerre ) ||
+                ( posJoueur2.abscisse != 0 && posJoueur2.ordonnee != 0 && ( unsigned(abs(int(posJoueur2.ordonnee)-int(i))+abs(int(posJoueur2.abscisse)-int(j))) <= rayonBrouillardDeGuerre ) ) )
                 cout << mat[i][j];
             else
             {
@@ -278,10 +279,10 @@ void afficherPlusieursBoxCoteACote(const vector<string> VecKtext,  vector<unsign
  * @param nbrCle le nombbre de cle détenu par le joueur pour pouvoir lui afficher
  */
 void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const string niveau,
-                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle)
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle, const position & posJoueur2)
 {
     cout << "niveau : " << niveau << endl;
-    afficheMatrice2D(mat, params, rayonBrouillardDeGuerre, joueur);
+    afficheMatrice2D(mat, params, rayonBrouillardDeGuerre, joueur, posJoueur2);
     cout << "nb coup: " << nbCoups << endl;
     //cout << "compteurJourNuit :" << compteurCoup << endl;
     cout << "est Jour: " << estJour << endl;

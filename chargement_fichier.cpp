@@ -430,7 +430,7 @@ vector<score> chargerScores (const string & nomFichier)
 
     // verif first line
     getline(ifs, ligneCourante);
-    if (estCorrompu("scores:", ligneCourante))
+    if (estCorrompu("scores", ligneCourante))
     {
         cout << "fichier corompu aucun score lu" << endl;
         return VecScore;
@@ -455,6 +455,7 @@ vector<score> chargerScores (const string & nomFichier)
         VecScore.push_back(score{pseudo,nbCoup,niveau});
 
     }
+
     ifs.close();
 
     return VecScore;

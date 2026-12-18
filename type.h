@@ -30,12 +30,12 @@ struct parametres {
     char toucheDroite = kToucheDroiteDefaut; // ex: 'e'
     char toucheSelect = kToucheSelectDefaut;
 
+    char symboleCle     = kCle;
+    char symbolePorte   = kPorte;
     char symboleJoueur  = kSymboleJoueur1;
     char symboleDrapeau = kSymboleArrivee;
     char symboleMur     = kMur;
     char symboleVide    = kEmpty;
-    char symboleCle     = kCle;
-    char symbolePorte   = kPorte;
     char symboleTeleporteur = kTeleporteur;
     char symboleBonus   = kBonus;
 
@@ -48,6 +48,10 @@ struct parametres {
     unsigned nbrL = kNbrLigneDefaut;
     unsigned nbrC = kNbrColonneDefaut;
 
+    char toucheHaut2   = kToucheHautDefaut2;   // ex: 'o'
+    char toucheBas2    = kToucheBasDefaut2;    // ex: 'l'
+    char toucheGauche2 = kToucheGaucheDefaut2; // ex: 'k'
+    char toucheDroite2 = kToucheDroiteDefaut2; // ex: 'm'
 
 };
 

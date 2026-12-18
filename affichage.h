@@ -18,7 +18,7 @@ void couleurPolice (const unsigned & coul) ;
 
 void couleurFond (const unsigned & coul);
 
-void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur);
+void afficheMatrice2D (const matrice2D & mat, const parametres & params,const unsigned rayonBrouillardDeGuerre, const position & posJoueur, const position & posJoueur2 = {0,0});
 
 void afficherDansUneBox(const std::string Ktext, const unsigned KbordureW,const unsigned KbordureH, const unsigned KcoulPolice, const unsigned KcoulFond);
 
@@ -28,6 +28,6 @@ void afficherPlusieursBoxCoteACote(const std::vector<std::string> VecKtext,  std
 void afficherLigneSymbole(const unsigned nbrCar,char car,std::string decalageAdroite, std::string prefix,std::string suffix);
 
 void afficherUiEtLabyrinthe(const matrice2D & mat,const position & joueur,const ushort & nbCoups, const std::string niveau,
-                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle);
+                            const parametres & params, const unsigned rayonBrouillardDeGuerre, const bool & estJour, const unsigned & nbrCle, const position & posJoueur2 = {0,0});
 
 #endif // AFFICHAGE_H
