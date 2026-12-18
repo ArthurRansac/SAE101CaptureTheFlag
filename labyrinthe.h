@@ -33,4 +33,7 @@ position choisirUnePositionAleatoireDansLeLabyrinthe(const matrice2D & mat);
 
 std::vector<position> ajouterDesBonusDansLeLabyrinthe(matrice2D & mat, const parametres & params);
 
+double calculerDistanceEntre2Position(const position & p1, const position & p2);
+
+
 #endif // LABYRINTHE_H

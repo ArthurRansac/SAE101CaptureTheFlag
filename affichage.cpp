@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <cmath> // abs
 #include <predicat.h>
+#include <labyrinthe.h>
 
 using namespace std;
 
@@ -117,8 +118,10 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params,const un
                 couleurPolice(params.couleurCle);
             else if (mat[i][j] == params.symboleBonus)
                 couleurPolice(kJaune);
-            if ( ( unsigned(abs(int(posJoueur.ordonnee)-int(i))+abs(int(posJoueur.abscisse)-int(j))) <= rayonBrouillardDeGuerre ) ||
-                ( posJoueur2.abscisse != 0 && posJoueur2.ordonnee != 0 && ( unsigned(abs(int(posJoueur2.ordonnee)-int(i))+abs(int(posJoueur2.abscisse)-int(j))) <= rayonBrouillardDeGuerre ) ) )
+            position posCel {j,i};
+            //cout <<  calculerDistanceEntre2Position(posJoueur,posCel) << endl;
+            if ( calculerDistanceEntre2Position(posJoueur,posCel) <= double(rayonBrouillardDeGuerre)  ||
+                (( (posJoueur2.abscisse != 0 || posJoueur2.ordonnee != 0) && calculerDistanceEntre2Position(posJoueur2,posCel) <= double(rayonBrouillardDeGuerre) ))  )
                 cout << mat[i][j];
             else
             {

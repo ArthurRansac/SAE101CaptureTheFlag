@@ -45,10 +45,10 @@ const char kToucheHautDefaut2 = 'o';
 const char kToucheBasDefaut2 = 'l';
 
 const unsigned kNbrLigneDefaut = 31;
-const unsigned kNbrColonneDefaut = 161;
+const unsigned kNbrColonneDefaut = 41;
 const unsigned kNbrPorteMax = 12;
-const unsigned kRayonBrouillardDeGuerreJourDefaut = 30;
-const unsigned kRayonBrouillardDeGuerreNuitDefaut = 10;
+const unsigned kRayonBrouillardDeGuerreJourDefaut = 9;
+const unsigned kRayonBrouillardDeGuerreNuitDefaut = 6;
 
 const unsigned kTailleMaxDuPseudo = 13; // ps liée avec l'affichage des pseudo dans le classement aussi
 

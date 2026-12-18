@@ -38,7 +38,6 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
     char toucheGauche = tolower(params.toucheGauche);
     char toucheDroite = tolower(params.toucheDroite);
 
-    cout << "bouge 2" << posJoueur2.abscisse << posJoueur2.ordonnee << deplacement << params.toucheHaut2 << params.toucheBas2 << endl;
     char toucheHaut2 = tolower(params.toucheHaut2);
     char toucheBas2 = tolower(params.toucheBas2);
     char toucheGauche2 = tolower(params.toucheGauche2);
@@ -48,19 +47,19 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
     // on a 4 cas
     if (deplacement == toucheHaut)
     {
-        gestionCollisionEtInteractionObjet(mat,posJoueur,0,-1,params,nbrCle,mat.size(),0,nbCoup,compteurCoup,mapTp, posJoueur.ordonnee);
+        gestionCollisionEtInteractionObjet(mat,posJoueur,0,-1,params,nbrCle,mat.size(),0,nbCoup,compteurCoup,mapTp, posJoueur.ordonnee, posJoueur2);
     }
     else if (deplacement == toucheBas)
     {
-        gestionCollisionEtInteractionObjet(mat,posJoueur,0,+1,params,nbrCle,mat.size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur.ordonnee);
+        gestionCollisionEtInteractionObjet(mat,posJoueur,0,+1,params,nbrCle,mat.size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur.ordonnee,posJoueur2);
     }
     else if (deplacement == toucheGauche)
     {
-        gestionCollisionEtInteractionObjet(mat,posJoueur,-1,0,params,nbrCle,mat[0].size(),0,nbCoup,compteurCoup,mapTp,posJoueur.abscisse);
+        gestionCollisionEtInteractionObjet(mat,posJoueur,-1,0,params,nbrCle,mat[0].size(),0,nbCoup,compteurCoup,mapTp,posJoueur.abscisse,posJoueur2);
     }
     else if (deplacement == toucheDroite)
     {
-        gestionCollisionEtInteractionObjet(mat,posJoueur,1,0,params,nbrCle,mat[0].size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur.abscisse);
+        gestionCollisionEtInteractionObjet(mat,posJoueur,1,0,params,nbrCle,mat[0].size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur.abscisse,posJoueur2);
     }
 
     if (!(posJoueur2.abscisse == 0 && posJoueur2.ordonnee == 0))
@@ -68,20 +67,20 @@ void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort
         // on a 4 cas
         if (deplacement == toucheHaut2)
         {
-            gestionCollisionEtInteractionObjet(mat,posJoueur2,0,-1,params,nbrCle,mat.size(),0,nbCoup,compteurCoup,mapTp, posJoueur2.ordonnee);
+            gestionCollisionEtInteractionObjet(mat,posJoueur2,0,-1,params,nbrCle,mat.size(),0,nbCoup,compteurCoup,mapTp, posJoueur2.ordonnee, posJoueur);
         }
         else if (deplacement == toucheBas2)
         {
             cout << "touche bas 2" << endl;
-            gestionCollisionEtInteractionObjet(mat,posJoueur2,0,+1,params,nbrCle,mat.size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur2.ordonnee);
+            gestionCollisionEtInteractionObjet(mat,posJoueur2,0,+1,params,nbrCle,mat.size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur2.ordonnee,posJoueur);
         }
         else if (deplacement == toucheGauche2)
         {
-            gestionCollisionEtInteractionObjet(mat,posJoueur2,-1,0,params,nbrCle,mat[0].size(),0,nbCoup,compteurCoup,mapTp,posJoueur2.abscisse);
+            gestionCollisionEtInteractionObjet(mat,posJoueur2,-1,0,params,nbrCle,mat[0].size(),0,nbCoup,compteurCoup,mapTp,posJoueur2.abscisse,posJoueur);
         }
         else if (deplacement == toucheDroite2)
         {
-            gestionCollisionEtInteractionObjet(mat,posJoueur2,1,0,params,nbrCle,mat[0].size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur2.abscisse);
+            gestionCollisionEtInteractionObjet(mat,posJoueur2,1,0,params,nbrCle,mat[0].size()-1,-1,nbCoup,compteurCoup,mapTp,posJoueur2.abscisse,posJoueur);
         }
     }
 }
@@ -129,7 +128,7 @@ void actualiseJoueur(matrice2D & mat, position & posJoueur, int x, int y, const 
  * @param posElemAVerif la position qui va être vérifier avec le seuilFin et seuilDeb car ça peut être ordonnee ou abscisse en fonction d'aller haut bad ou gauche droite
  */
 void gestionCollisionEtInteractionObjet(matrice2D & mat, position & posJoueur, int x, int y, const parametres & params, unsigned & nbrCle, const unsigned & seuilFin,
-                                        const int & seuilDeb, ushort & nbCoup, unsigned & compteurCoup, Teleporteurs & mapTp,const unsigned & posElemAVerif)
+                                        const int & seuilDeb, ushort & nbCoup, unsigned & compteurCoup, Teleporteurs & mapTp,const unsigned & posElemAVerif,position & autrePosJoueur)
 {
     if (int(posElemAVerif) > seuilDeb && posElemAVerif < seuilFin && (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] != params.symboleMur) )
     {
@@ -160,6 +159,15 @@ void gestionCollisionEtInteractionObjet(matrice2D & mat, position & posJoueur, i
             ++nbCoup;
             ++compteurCoup;
         }
+        else if (mat[posJoueur.ordonnee+y][posJoueur.abscisse+x] == params.symboleJoueur)
+        {
+            actualiseJoueur(mat, posJoueur,x, y, params, nbrCle);
+            ++nbCoup;
+            ++compteurCoup;
+            mat[posJoueur.ordonnee-y][posJoueur.abscisse-x] = params.symboleJoueur;
+        }
+        if (posJoueur == autrePosJoueur)
+            mat[posJoueur.ordonnee-y][posJoueur.abscisse-x] = params.symboleJoueur;
 
     }
 }
@@ -191,10 +199,30 @@ void lancerModeAleatoire(const parametres & params, vector<score> & ListeScores,
     ajouterDesBonusDansLeLabyrinthe(mat,params);
     // lancement du jeu en fonction du mode later car en aléatoire ptetre on aura plusieur sous mode à voir.
     if (choix == TextsBoutonModeJeu[3])
+    {
+        // il faut cut la ligne du haut du labyrinth
+        mettreVideLigneLabyrinthe(mat, 1, params);
         lancementJeu2joueur(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
+    }
     else
         lancementJeuOriginal(mat,joueur,drapeau, nbCoups, niveau,params, ListeScores, mapTp);
 }
+
+/**
+ * @brief Permet de remplir une ligne de vide sans casser les bordure et enlever les joueur
+ * @param params la config par défaut et chargée depuis config.yaml pour accéder au différentes touches et symboles configurés
+ * @param lin le numéro de la ligne à enelever en partant de 0
+ * @param mat la grille du labyrtinthe que l'on va modifier
+ */
+void mettreVideLigneLabyrinthe(matrice2D & mat , const unsigned & lin, const parametres & params)
+{
+    for (unsigned i (1); i < mat[0].size()-1 ; ++i)
+    {
+        if (mat[lin][i] != params.symboleJoueur)
+            mat[lin][i] = params.symboleVide;
+    }
+}
+
 
 /**
  * @brief Permet de lancer le jeu avec le mode campagne qui va lancer plusieur niveau à la suite qui sont prédéfinis dans un dossier campagne/
@@ -304,9 +332,9 @@ void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau,
     unsigned nbrCle = 0;
     bool estJour = true;
     //clearScreen();
+
     afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params, rayonBrouillardDeGuerre,estJour,nbrCle);
     position joueur2 {0,0};
-
     unsigned compteurCoup (0); // car le nbCoups va être réduit ou modifié en fonction de pénalités donc il faut un autre compteur
     for (;!(joueur == drapeau);)
     {
@@ -366,12 +394,13 @@ void lancementJeu2joueur(matrice2D & mat,position & joueur, position & drapeau, 
     unsigned nbrCle = 0;
     bool estJour = true;
     //clearScreen();
-    afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params, rayonBrouillardDeGuerre,estJour,nbrCle);
+    position joueur2 {1,0};
+    mat[joueur2.ordonnee][joueur2.abscisse] = params.symboleJoueur;
 
-    position joueur2 {1,1};
+    afficherUiEtLabyrinthe(mat, joueur, nbCoups, niveau, params, rayonBrouillardDeGuerre,estJour,nbrCle, joueur2);
+
     ushort nbCoups2 (0);
     unsigned nbrCle2 (0); // symbole j 2
-    cout << params.toucheBas2 << "  jaosn" << endl;
     unsigned compteurCoup (0); // car le nbCoups va être réduit ou modifié en fonction de pénalités donc il faut un autre compteur
     for (;!(joueur == drapeau) && !(joueur2 == drapeau);)
     {

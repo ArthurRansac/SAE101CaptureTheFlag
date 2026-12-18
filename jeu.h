@@ -15,12 +15,12 @@
 
 
 
-void lancementJeuOriginal(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const std::string niveau, const parametres & params, std::vector<score> & ListeScores,Teleporteurs & mapTp);
+void bougeJeton (matrice2D & mat, char deplacement, position & posJoueur, ushort & nbCoup,const parametres & params, unsigned & compteurCoup,unsigned & nbrCle, Teleporteurs & mapTp, position & posJoueur2);
 
 void actualiseJoueur(matrice2D & mat, position & pos, int x, int y, const parametres & params, unsigned & nbrCle);
 
 void gestionCollisionEtInteractionObjet(matrice2D & mat, position & posJoueur, int x, int y, const parametres & params, unsigned & nbrCle, const unsigned & seuilFin,
-                                        const int & seuilDeb, ushort & nbCoup, unsigned & compteurCoup, Teleporteurs & mapTp,const unsigned & posElemAVerif);
+                                        const int & seuilDeb, ushort & nbCoup, unsigned & compteurCoup, Teleporteurs & mapTp,const unsigned & posElemAVerif,position & autrePosJoueur);
 
 void gestionCycleJourNuit(unsigned & compteurCoup, bool & estJour);
 
@@ -36,5 +36,7 @@ void lancerModeDepuisFichier(const parametres & params, std::vector<score> & Lis
 void gestionScoreFinPartie(std::vector<score> & ListeScores,const ushort & nbCoups,const std::string & niveau);
 
 void lancementJeu2joueur(matrice2D & mat,position & joueur, position & drapeau, ushort & nbCoups, const std::string niveau, const parametres & params, std::vector<score> & ListeScores,Teleporteurs & mapTp);
+
+void mettreVideLigneLabyrinthe(matrice2D & mat , const unsigned & lin, const parametres & params);
 
 #endif // JEU_H

@@ -71,6 +71,7 @@ void initParams (parametres & params, const string & nomFichierConfig)
 {
     map <string, char> config;
     config = chargerConfigYAML(nomFichierConfig, kConfigDefaut);
+
     params.toucheHaut = config["toucheHaut"];
     params.toucheBas = config["toucheBas"];
     params.toucheGauche = config["toucheGauche"];

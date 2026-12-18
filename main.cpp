@@ -35,7 +35,7 @@ int main () {
     // charger les parametres depuis yaml
     parametres params;
 
-    //initParams(params, "config.yaml");    // bug avec l'init depuis config.yaml  ...
+    initParams(params, "config.yaml");
 
 
 

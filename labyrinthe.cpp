@@ -227,9 +227,9 @@ position choisirUnePositionAleatoireDansLeLabyrinthe(const matrice2D & mat)
  * @param p2 position 2
  * @return la distance en entieur naturel entre p1 et p2
  */
-unsigned calculerDistanceEntre2Position(const position & p1, const position & p2)
+double calculerDistanceEntre2Position(const position & p1, const position & p2)
 {
-    return sqrt(pow(p1.ordonnee-p2.ordonnee,2)+pow(p1.abscisse-p2.abscisse,2) );
+    return sqrt(pow(double(p1.ordonnee)-double(p2.ordonnee),2)+pow(double(p1.abscisse)-double(p2.abscisse),2) );
 }
 
 /**
@@ -310,7 +310,7 @@ Teleporteurs ajouterDesTeleporteursDansLeLabyrinthe(matrice2D & mat,const parame
     {
         position posTp1 = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
         position posTp2 = choisirUnePositionAleatoireDansLeLabyrinthe(mat);
-        if (calculerDistanceEntre2Position(posTp1, posTp2) >= distanceMinEntreTp && mat[posTp1.ordonnee][posTp1.abscisse] == params.symboleVide && mat[posTp2.ordonnee][posTp2.abscisse] == params.symboleVide) // faudrait check que il y ait 0 tp autours en vrai de vrai aussi des portes  car flemme d'être bloqué entre 2 porte mdr
+        if (calculerDistanceEntre2Position(posTp1, posTp2) >= double(distanceMinEntreTp) && mat[posTp1.ordonnee][posTp1.abscisse] == params.symboleVide && mat[posTp2.ordonnee][posTp2.abscisse] == params.symboleVide) // faudrait check que il y ait 0 tp autours en vrai de vrai aussi des portes  car flemme d'être bloqué entre 2 porte mdr
         {
             placerUnElementDansMat(mat,posTp1,params.symboleTeleporteur);
             placerUnElementDansMat(mat,posTp2,params.symboleTeleporteur);
