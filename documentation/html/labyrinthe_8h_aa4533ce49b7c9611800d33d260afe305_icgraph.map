@@ -1,9 +1,0 @@
-<map id="recupUnsignedNbrDepuisLigne" name="recupUnsignedNbrDepuisLigne">
-<area shape="rect" id="Node000001" title="permet de récupérer un nombre entier naturel sur la prochaine ligne avec vérification du prefix mais ..." alt="" coords="271,31,493,56"/>
-<area shape="rect" id="Node000002" href="$scores_8cpp.html#a0490ac0797b841ff30a29f9259702cb1" title="le chargement des scores vérifie plein d&#39;erreur et récupère le plus de scores valide possible sans s&#39;..." alt="" coords="108,5,223,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,32,223,27,223,22,260,26"/>
-<area shape="rect" id="Node000004" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="va initialiser si on a les bon nom (ex: si &lt;JOueur&gt; au lieu de &lt;joueur:&gt; on accepte pas)...." alt="" coords="112,55,219,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="257,60,219,64,219,59,257,55"/>
-<area shape="rect" id="Node000003" href="$main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="La boucle principale du jeu qui lance le menu principal et charge depuis les fichier config le reste ..." alt="" coords="5,5,60,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
-</map>

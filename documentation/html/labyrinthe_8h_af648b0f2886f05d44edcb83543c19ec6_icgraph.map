@@ -1,5 +1,0 @@
-<map id="rempliMat" name="rempliMat">
-<area shape="rect" id="Node000001" title="on remplit la matrice en évitant tout débordement mais sans return false si jamais on a des lignes pa..." alt="" coords="160,5,249,31"/>
-<area shape="rect" id="Node000002" href="$labyrinthe_8cpp.html#a47933e9570e85528960275a988461c91" title="va initialiser si on a les bon nom (ex: si &lt;JOueur&gt; au lieu de &lt;joueur:&gt; on accepte pas)...." alt="" coords="5,5,112,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,21,112,21,112,15,147,15"/>
-</map>
